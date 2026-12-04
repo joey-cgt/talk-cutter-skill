@@ -73,14 +73,17 @@ export const CalloutOverlay: React.FC<CalloutOverlayProps> = ({ callouts, styleS
             ? item.text.slice(0, Math.max(1, Math.floor((localFrame / Math.max(1, fps * 0.45)) * item.text.length)))
             : item.text;
 
+        const isCentered = alignSelf === 'center';
+        const symmetricEdgePct = Math.max(safeZone.leftPct, safeZone.rightPct);
+
         return (
           <div
             key={item.id}
             style={{
               position: 'absolute',
               top: PLACEMENT_TOP[item.placement] ?? '18%',
-              left: `${safeZone.leftPct}%`,
-              right: `${safeZone.rightPct}%`,
+              left: `${isCentered ? symmetricEdgePct : safeZone.leftPct}%`,
+              right: `${isCentered ? symmetricEdgePct : safeZone.rightPct}%`,
               display: 'flex',
               flexDirection: 'column',
               alignItems: alignSelf,

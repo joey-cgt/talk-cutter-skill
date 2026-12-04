@@ -200,8 +200,8 @@ export const EditorialStageRenderer: React.FC<EditorialStageRendererProps> = ({
               style={{
                 position: 'absolute',
                 top: '55%',
-                left: '8%',
-                right: '18%',
+                left: 0,
+                right: 0,
                 display: 'flex',
                 justifyContent: 'center',
                 opacity: Math.min(enter, exitFade),
@@ -273,8 +273,8 @@ export const EditorialStageRenderer: React.FC<EditorialStageRendererProps> = ({
               style={{
                 position: 'absolute',
                 top: '57%',
-                left: '8%',
-                right: '18%',
+                left: 0,
+                right: 0,
                 display: 'flex',
                 justifyContent: 'center',
                 opacity: Math.min(enter, exitFade),
@@ -348,7 +348,7 @@ export const EditorialStageRenderer: React.FC<EditorialStageRendererProps> = ({
           );
         }
 
-        // 10. 实拍互动反问轻收尾（无黑屏片尾）
+        // 10. 实拍互动反问轻收尾（无黑屏结尾）
         if (st.kind === 'interactive_outro') {
           const enter = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 230 } });
           return (
@@ -357,8 +357,8 @@ export const EditorialStageRenderer: React.FC<EditorialStageRendererProps> = ({
               style={{
                 position: 'absolute',
                 top: '56%',
-                left: '8%',
-                right: '18%',
+                left: 0,
+                right: 0,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',

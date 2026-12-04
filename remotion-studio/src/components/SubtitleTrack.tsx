@@ -30,7 +30,7 @@ function splitHighlightedText(text: string, highlights: string[] = []): Array<{ 
 
 export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSpec }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width } = useVideoConfig();
   const nowSec = frame / fps;
 
   const active = subtitles.find((s) => nowSec >= s.startSec && nowSec <= s.endSec);
@@ -68,6 +68,12 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
 
   const useBottomAnchor = typeof subtitlePreset.bottomAnchorPct === 'number';
   const maxWidthPx = subtitlePreset.maxWidthPx ?? 680;
+  // 严格以画布中轴（X = 50%）视觉居中，同时按右侧最大安全留白对称约束最大宽度，确保右缘永不侵入右侧互动栏
+  const symmetricSafeMaxWidth = Math.max(
+    360,
+    Math.round(width * (1 - (2 * Math.max(safeZone.leftPct, safeZone.rightPct)) / 100))
+  );
+  const finalMaxWidthPx = Math.min(maxWidthPx, symmetricSafeMaxWidth);
 
   return (
     <AbsoluteFill
@@ -83,8 +89,8 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
           ...(useBottomAnchor
             ? { bottom: `${subtitlePreset.bottomAnchorPct}%` }
             : { top: `${subtitlePreset.positionY_Pct}%` }),
-          left: `${safeZone.leftPct}%`,
-          right: `${safeZone.rightPct}%`,
+          left: 0,
+          right: 0,
           display: 'flex',
           justifyContent: 'center',
           transform: `${useBottomAnchor ? '' : 'translateY(-50%) '}${transform}`.trim() || 'none',
@@ -93,7 +99,7 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
       >
         <div
           style={{
-            maxWidth: maxWidthPx,
+            maxWidth: finalMaxWidthPx,
             textAlign: 'center',
             lineHeight: isSerifBar ? 1.38 : 1.32,
             whiteSpace: 'pre-wrap',

@@ -107,8 +107,8 @@ export const EditorialChapterIntro: React.FC<{
         style={{
           position: 'absolute',
           top: '56%',
-          left: '8%',
-          right: '18%',
+          left: 0,
+          right: 0,
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'center',
@@ -122,6 +122,7 @@ export const EditorialChapterIntro: React.FC<{
             display: 'inline-flex',
             alignItems: 'baseline',
             justifyContent: 'center',
+            maxWidth: 720,
             gap: 14,
             padding: '12px 40px',
             borderRadius: 999,
