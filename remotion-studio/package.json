@@ -1,0 +1,29 @@
+{
+  "name": "talk-cutter-remotion-studio",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Remotion 4 programmatic talking-head video packaging renderer",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render src/index.ts TalkingHeadVideo out/video.mp4",
+    "still": "remotion still src/index.ts TalkingHeadVideo",
+    "versions": "remotion versions",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/shapes": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

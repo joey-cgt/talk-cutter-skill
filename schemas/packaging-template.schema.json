@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talk-cutter.local/schemas/packaging-template.schema.json",
+  "title": "TalkCutter Packaging Reference Template",
+  "description": "结构化口播视频包装参考模板：沉淀视觉规范、五大包装特征库与内容语义触发规则（When & Why）。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "templateId",
+    "name",
+    "designTokens",
+    "featureLibrary",
+    "semanticRules",
+    "rhythmProfile"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "templateId": { "type": "string", "pattern": "^[a-z0-9-_]+$" },
+    "name": { "type": "string" },
+    "summary": { "type": "string" },
+    "sourceReference": {
+      "type": "object",
+      "properties": {
+        "origin": { "type": "string" },
+        "orientation": { "type": "string", "enum": ["portrait", "landscape", "square"] },
+        "durationSec": { "type": "number" },
+        "styleTags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "designTokens": {
+      "type": "object",
+      "required": ["canvas", "palette", "typography"],
+      "properties": {
+        "canvas": {
+          "type": "object",
+          "required": ["width", "height", "fps", "safeZone"],
+          "properties": {
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "fps": { "type": "integer" },
+            "safeZone": {
+              "type": "object",
+              "description": "防遮挡安全区占比（适配抖音/小红书/B站等端内UI及人脸区域）",
+              "properties": {
+                "topPct": { "type": "number" },
+                "bottomPct": { "type": "number" },
+                "leftPct": { "type": "number" },
+                "rightPct": { "type": "number" },
+                "speakerFaceBoxPct": {
+                  "type": "object",
+                  "description": "人物面部主区域，文字和卡片默认避让",
+                  "properties": {
+                    "x": { "type": "number" },
+                    "y": { "type": "number" },
+                    "w": { "type": "number" },
+                    "h": { "type": "number" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "palette": {
+          "type": "object",
+          "required": ["primary", "accent", "textMain", "stroke", "surfaceDark"],
+          "properties": {
+            "primary": { "type": "string" },
+            "accent": { "type": "string" },
+            "emphasis": { "type": "string" },
+            "textMain": { "type": "string" },
+            "textMuted": { "type": "string" },
+            "stroke": { "type": "string" },
+            "surfaceDark": { "type": "string" },
+            "surfaceLight": { "type": "string" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "required": ["fontFamily", "subtitleSizePx", "calloutSizePx"],
+          "properties": {
+            "fontFamily": { "type": "string" },
+            "displayFontFamily": { "type": "string" },
+            "subtitleSizePx": { "type": "integer" },
+            "calloutSizePx": { "type": "integer" },
+            "cardTitleSizePx": { "type": "integer" },
+            "strokeWidthPx": { "type": "number" },
+            "shadowCss": { "type": "string" }
+          }
+        }
+      }
+    },
+    "featureLibrary": {
+      "type": "object",
+      "required": [
+        "textAnimations",
+        "cameraAndMotionEffects",
+        "transitions",
+        "portraitEffects",
+        "visualLayouts"
+      ],
+      "properties": {
+        "textAnimations": {
+          "type": "object",
+          "description": "文字动画特征库（主字幕、关键词高亮、强调花字、标题卡、进度列表）",
+          "properties": {
+            "subtitlePreset": {
+              "type": "object",
+              "properties": {
+                "positionY_Pct": { "type": "number" },
+                "maxCharsPerLine": { "type": "integer" },
+                "animation": { "type": "string", "enum": ["pop", "karaoke", "fade_up", "slide", "none"] },
+                "keywordHighlightMode": { "type": "string", "enum": ["color_scale", "bg_pill", "underline", "none"] },
+                "backgroundPill": { "type": "boolean" }
+              }
+            },
+            "calloutPresets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "style", "entryAnimation", "placement"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "description": { "type": "string" },
+                  "style": { "type": "string", "enum": ["impact_center", "hook_banner", "badge_pill", "step_counter", "quote_card"] },
+                  "entryAnimation": { "type": "string", "enum": ["spring_pop", "slam_in", "slide_left", "typewriter", "fade_up"] },
+                  "placement": { "type": "string", "enum": ["top", "upper_third", "center", "lower_third", "side_left", "side_right"] }
+                }
+              }
+            }
+          }
+        },
+        "cameraAndMotionEffects": {
+          "type": "array",
+          "description": "画面动效特征库（推拉缩放、跳切放大、微震等）",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "scaleFrom", "scaleTo"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "type": { "type": "string", "enum": ["zoom_in", "zoom_out", "punch_in", "subtle_drift", "micro_shake"] },
+              "scaleFrom": { "type": "number" },
+              "scaleTo": { "type": "number" },
+              "easing": { "type": "string" }
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "description": "转场特效特征库",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "durationSec"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "type": { "type": "string", "enum": ["hard_cut", "flash_white", "zoom_pulse", "wipe_slide", "glitch_rgb", "dim_focus"] },
+              "durationSec": { "type": "number" },
+              "sfxHint": { "type": "string" }
+            }
+          }
+        },
+        "portraitEffects": {
+          "type": "array",
+          "description": "人物特效特征库（压暗聚焦、画中画退让、边缘光、情绪贴纸等）",
+          "items": {
+            "type": "object",
+            "required": ["id", "type"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "type": { "type": "string", "enum": ["backdrop_dim", "pip_shrink", "rim_glow", "bw_contrast", "sticker_reaction", "none"] },
+              "params": { "type": "object" }
+            }
+          }
+        },
+        "visualLayouts": {
+          "type": "array",
+          "description": "图文排版特征库（数据大字报、上部图文卡、分屏对比、要点清单等）",
+          "items": {
+            "type": "object",
+            "required": ["id", "layoutType"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "layoutType": { "type": "string", "enum": ["top_card_overlay", "center_stat_card", "bullet_list_card", "split_compare", "broll_with_pip", "highlight_box"] },
+              "regionPct": {
+                "type": "object",
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "w": { "type": "number" },
+                  "h": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "semanticRules": {
+      "type": "array",
+      "description": "内容语义 × 包装效果映射规则（核心沉淀：在什么时刻加什么效果、以及为什么要加）",
+      "items": {
+        "type": "object",
+        "required": ["ruleId", "triggerType", "when", "why", "effects"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "triggerType": {
+            "type": "string",
+            "enum": [
+              "hook_opening",
+              "pain_point",
+              "number_stat",
+              "key_concept",
+              "list_enumeration",
+              "contrast_turn",
+              "case_example",
+              "quote_takeaway",
+              "cta_ending"
+            ]
+          },
+          "when": { "type": "string", "description": "触发时机与口播信号" },
+          "why": { "type": "string", "description": "包装目的与视听心理逻辑" },
+          "referenceExamples": {
+            "type": "array",
+            "description": "在参考视频中实际观察到的时间点证据",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timecode": { "type": "string" },
+                "spokenText": { "type": "string" },
+                "observedEffect": { "type": "string" }
+              }
+            }
+          },
+          "effects": {
+            "type": "object",
+            "properties": {
+              "calloutPresetId": { "type": ["string", "null"] },
+              "cameraPresetId": { "type": ["string", "null"] },
+              "transitionPresetId": { "type": ["string", "null"] },
+              "portraitEffectId": { "type": ["string", "null"] },
+              "visualLayoutId": { "type": ["string", "null"] },
+              "highlightKeywords": { "type": "boolean" },
+              "sfxHint": { "type": ["string", "null"] }
+            }
+          },
+          "pacingConstraints": {
+            "type": "object",
+            "properties": {
+              "minDurationSec": { "type": "number" },
+              "maxDurationSec": { "type": "number" },
+              "cooldownSec": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "rhythmProfile": {
+      "type": "object",
+      "description": "全片节奏与视觉变化密度约束",
+      "properties": {
+        "visualBeatIntervalSec": { "type": "number", "description": "平均每多少秒有一次视觉刷新" },
+        "hookWindowSec": { "type": "number", "description": "黄金开头高能时长" },
+        "maxSimultaneousOverlays": { "type": "integer", "description": "同屏最多叠加的包装元素数量（防杂乱）" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

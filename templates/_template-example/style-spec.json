@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "example-knowledge-fast",
+  "name": "高节奏知识口播（示例骨架）",
+  "summary": "用于验证工具链的标准示例模板，展示视觉规范、五大特征库与 When/Why 语义触发规则结构。",
+  "sourceReference": {
+    "origin": "builtin-example",
+    "orientation": "portrait",
+    "durationSec": 60,
+    "styleTags": ["口播", "知识科普", "高节奏", "竖屏"]
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 10,
+        "bottomPct": 18,
+        "leftPct": 6,
+        "rightPct": 12,
+        "speakerFaceBoxPct": { "x": 25, "y": 20, "w": 50, "h": 35 }
+      }
+    },
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#FFE033",
+      "emphasis": "#FF4D4F",
+      "textMain": "#FFFFFF",
+      "textMuted": "#CBD5E1",
+      "stroke": "#0B0D14",
+      "surfaceDark": "rgba(14, 16, 24, 0.86)",
+      "surfaceLight": "rgba(255, 255, 255, 0.94)"
+    },
+    "typography": {
+      "fontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "displayFontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "subtitleSizePx": 54,
+      "calloutSizePx": 76,
+      "cardTitleSizePx": 46,
+      "strokeWidthPx": 6,
+      "shadowCss": "0 6px 20px rgba(0, 0, 0, 0.65)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 78,
+        "maxCharsPerLine": 14,
+        "animation": "pop",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": false
+      },
+      "calloutPresets": [
+        {
+          "id": "hook_banner",
+          "description": "黄金前3秒主题钩子大字，弹跳入场",
+          "style": "hook_banner",
+          "entryAnimation": "spring_pop",
+          "placement": "upper_third"
+        },
+        {
+          "id": "step_counter",
+          "description": "左上角编号进度胶囊（第 1 点 / 01）",
+          "style": "step_counter",
+          "entryAnimation": "slide_left",
+          "placement": "top"
+        },
+        {
+          "id": "impact_center",
+          "description": "转折/情绪金句重击花字",
+          "style": "impact_center",
+          "entryAnimation": "slam_in",
+          "placement": "lower_third"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "slow_zoom_in",
+        "description": "陈述核心观点时平滑推进聚焦",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.12,
+        "easing": "ease_out"
+      },
+      {
+        "id": "punch_in",
+        "description": "转折/重音词瞬间跳切放大",
+        "type": "punch_in",
+        "scaleFrom": 1.08,
+        "scaleTo": 1.08,
+        "easing": "step"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "flash_white",
+        "description": "章节切换轻闪白",
+        "type": "flash_white",
+        "durationSec": 0.18,
+        "sfxHint": "whoosh_soft"
+      },
+      {
+        "id": "zoom_pulse",
+        "description": "节奏断点短促缩放脉冲",
+        "type": "zoom_pulse",
+        "durationSec": 0.22,
+        "sfxHint": "pop_hit"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "backdrop_dim",
+        "description": "弹出数据/清单卡片时轻微压暗人物背景",
+        "type": "backdrop_dim",
+        "params": { "opacity": 0.35 }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "center_stat_card",
+        "description": "上部悬浮数据大字报卡片",
+        "layoutType": "center_stat_card",
+        "regionPct": { "x": 8, "y": 12, "w": 84, "h": 24 }
+      },
+      {
+        "id": "bullet_list_card",
+        "description": "上部悬浮要点清单卡片",
+        "layoutType": "bullet_list_card",
+        "regionPct": { "x": 8, "y": 11, "w": 84, "h": 28 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_hook_opening",
+      "triggerType": "hook_opening",
+      "when": "视频 0~3 秒抛出核心悬念、痛点或反常识结论",
+      "why": "在前 3 秒建立视觉锚点并打断划走惯性，明确本条视频价值",
+      "effects": {
+        "calloutPresetId": "hook_banner",
+        "cameraPresetId": "slow_zoom_in",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "pop_in"
+      },
+      "pacingConstraints": { "minDurationSec": 1.8, "maxDurationSec": 3.5, "cooldownSec": 15 }
+    },
+    {
+      "ruleId": "rule_number_stat",
+      "triggerType": "number_stat",
+      "when": "口播中出现明确数字、比例、金额或时间跨度",
+      "why": "把抽象听觉数字转化为视觉锚点，提高记忆度和说服力",
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "punch_in",
+        "transitionPresetId": null,
+        "portraitEffectId": "backdrop_dim",
+        "visualLayoutId": "center_stat_card",
+        "highlightKeywords": true,
+        "sfxHint": "ding"
+      },
+      "pacingConstraints": { "minDurationSec": 1.5, "maxDurationSec": 4.0, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_list_enum",
+      "triggerType": "list_enumeration",
+      "when": "出现第一/第二/第三、步骤一/二/三等结构化列举词",
+      "why": "帮助观众建立清晰结构预期，提升完播率",
+      "effects": {
+        "calloutPresetId": "step_counter",
+        "cameraPresetId": null,
+        "transitionPresetId": "flash_white",
+        "portraitEffectId": "backdrop_dim",
+        "visualLayoutId": "bullet_list_card",
+        "highlightKeywords": true,
+        "sfxHint": "whoosh_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 5.0, "cooldownSec": 4 }
+    },
+    {
+      "ruleId": "rule_contrast_turn",
+      "triggerType": "contrast_turn",
+      "when": "出现‘但是/其实/真正的原因/恰恰相反’等强转折语句",
+      "why": "通过景别跳变和脉冲转场制造情绪拐点，重新抓回注意力",
+      "effects": {
+        "calloutPresetId": "impact_center",
+        "cameraPresetId": "punch_in",
+        "transitionPresetId": "zoom_pulse",
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "pop_hit"
+      },
+      "pacingConstraints": { "minDurationSec": 1.2, "maxDurationSec": 2.8, "cooldownSec": 6 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 4.0,
+    "hookWindowSec": 3.0,
+    "maxSimultaneousOverlays": 2,
+    "notes": "保持每3~5秒至少一次视觉刷新（运镜、花字、卡片或转场），避免同屏文字堆叠遮挡人物面部。"
+  }
+}

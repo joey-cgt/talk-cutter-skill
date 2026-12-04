@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talk-cutter.local/schemas/timeline-plan.schema.json",
+  "title": "TalkCutter Director Timeline Plan",
+  "description": "由指定包装模板 + 口播对齐结果生成的单条视频可执行分镜计划，直接驱动 Remotion 渲染。",
+  "type": "object",
+  "required": ["planVersion", "templateId", "video", "style", "subtitles"],
+  "properties": {
+    "planVersion": { "type": "string", "const": "1.0.0" },
+    "templateId": { "type": "string" },
+    "video": {
+      "type": "object",
+      "required": ["src", "width", "height", "fps", "durationSec"],
+      "properties": {
+        "src": { "type": "string", "description": "Remotion public/ 相对路径，例如 media/input.mp4" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "fps": { "type": "integer" },
+        "durationSec": { "type": "number" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "description": "从 style-spec.json 注入的 Design Tokens 与字幕默认样式"
+    },
+    "subtitles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "text"],
+        "properties": {
+          "id": { "type": "integer" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "text": { "type": "string" },
+          "highlightWords": { "type": "array", "items": { "type": "string" } },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "start", "end"],
+              "properties": {
+                "text": { "type": "string" },
+                "start": { "type": "number" },
+                "end": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "callouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "text", "style", "entryAnimation", "placement"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "text": { "type": "string" },
+          "subtext": { "type": "string" },
+          "badge": { "type": "string" },
+          "style": { "type": "string" },
+          "entryAnimation": { "type": "string" },
+          "placement": { "type": "string" },
+          "accentColor": { "type": "string" }
+        }
+      }
+    },
+    "cameraMotions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "type", "scaleFrom", "scaleTo"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "type": { "type": "string" },
+          "scaleFrom": { "type": "number" },
+          "scaleTo": { "type": "number" },
+          "originX": { "type": "number" },
+          "originY": { "type": "number" }
+        }
+      }
+    },
+    "visualCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "layoutType", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "layoutType": { "type": "string" },
+          "title": { "type": "string" },
+          "metric": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } },
+          "imageSrc": { "type": "string" },
+          "dimBackdrop": { "type": "boolean" }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "atSec", "type", "durationSec"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "atSec": { "type": "number" },
+          "type": { "type": "string" },
+          "durationSec": { "type": "number" }
+        }
+      }
+    }
+  }
+}

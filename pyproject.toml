@@ -1,0 +1,16 @@
+[project]
+name = "talk-cutter"
+version = "3.0.0"
+description = "AI talking-head video style extraction, template packaging, and Remotion-driven production pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "torchaudio",
+    "qwen-asr",
+    "modelscope",
+    "opencv-python",
+    "pillow",
+    "scenedetect",
+    "soundfile",
+    "librosa",
+]

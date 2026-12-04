@@ -1,0 +1,95 @@
+---
+name: talk-cutter
+description: >-
+  Use this skill when the user wants to (1) dissect a new reference talking-head
+  video into a reusable visual packaging template (text animations, camera/motion
+  effects, transitions, portrait effects, visual layouts, and content-driven
+  When & Why rules), or (2) package and edit a raw talking-head video by
+  replicating a chosen packaging template using Remotion, Hyperframes,
+  Qwen3-ForcedAligner, FFmpeg, and yt-dlp.
+---
+
+# TalkCutter — AI 口播风格拆解与模板化包装剪辑 Skill
+
+本 Skill 固化了一套经过端到端验收的双阶段 AI 口播剪辑工作流，支持**持续新增参考视频包装模板**与**按指定模板一键复刻包装剪辑**。
+
+> **必读参考文档（按需加载）**：
+> - 9:16 抖音/小红书安全区与单/双行字幕规范：[references/safe-zone-spec.md](./references/safe-zone-spec.md)
+> - 参考视频五大维度拆解与模板验收标准：[references/template-extraction-guide.md](./references/template-extraction-guide.md)
+> - 工具链避坑与工程硬约束：[references/production-constraints.md](./references/production-constraints.md)
+
+---
+
+## 环境与入口速查
+
+- **Python 工具环境**：工作区 `.venv`（Windows: `.venv\Scripts\python.exe`，macOS/Linux: `.venv/bin/python`，含 `torch`、`qwen-asr`、`modelscope`、`opencv-python`、`pillow`、`scenedetect`）。首次执行前可用 `python scripts/check_env.py` 体检。
+- **主渲染引擎**：`remotion-studio/`（Remotion 4 + React 参数化组件）。
+- **轻量动效原型辅助**：`hyperframes-lab/`（需要快速验证纯 HTML/CSS/GSAP 局部动效草图时，可用 `npx hyperframes` 原型验证后再沉淀为 Remotion 组件）。
+- **大视频素材接收原则**：聊天附件有 20MB 限制；超过 20MB 的原视频或参考视频，请引导用户直接提供**本机文件路径**或放入 `workspace/projects/` / `workspace/refs/`，或直接提供视频链接由 `yt-dlp` 下载。
+- **已有正式模板库目录**：`templates/<template-id>/`（每次执行前先列出该目录确认当前可用模板），内置已验收正式模板：
+  1. `cream-knowledge-host`：奶油知性“小黑板课件流”——细宋体底条字幕 + 高斯模糊奶白板书 + 圆形/虚线人物 PIP + 拟物 UI + 黑底头像片尾卡，适合结构化笔记/避坑清单口播。
+  2. `editorial-kinetic-serif`：高定杂志“动态排版流”——95% 保留实拍手势 + 左上角常驻荧光黄笔刷书签 + 超大斜体衬线序号 + 无底条鹅黄高亮动效字幕 + 双肩 `*标签` + 右侧柔雾大数字 + 反义词字形变形 + 无黑屏互动轻收尾，适合多招数快节奏教学口播。
+
+---
+
+## 模式 A：新增参考视频包装模板（持续扩展模板库）
+
+每当用户上传或指定一条**新的参考视频**要求学习其包装风格时，严格执行以下 6 步：
+
+1. **采集音视频与元数据**
+   ```powershell
+   .venv\Scripts\python.exe scripts\ingest_video.py --source "<本地路径或URL>" --out-dir workspace\refs\<ref-id> --copy-local
+   ```
+2. **镜头突变检测 + 分层抽帧与时间码网格图**
+   ```powershell
+   .venv\Scripts\python.exe scripts\extract_frames.py --video workspace\refs\<ref-id>\media\source.mp4 --out-dir workspace\refs\<ref-id> --interval 1.0 --scene-threshold 20.0 --min-gap 0.25 --max-frames 120
+   ```
+3. **本地音文对齐（ModelScope 优先）**
+   ```powershell
+   .venv\Scripts\python.exe scripts\align_audio.py --audio workspace\refs\<ref-id>\media\audio_16k.wav --out-dir workspace\refs\<ref-id> --language Chinese --model-source modelscope
+   ```
+   > 若参考视频已有逐字稿，追加 `--text-file <txt>` 跳过 ASR 直接走 `Qwen3-ForcedAligner`。
+4. **画面 × 文案时间轴联合拆解**
+   - 逐张阅读 `workspace/refs/<ref-id>/contact_sheets/sheet_*.jpg` 宏观把握全片节奏，并对代表性特效单帧（`frames/*.jpg`）做高清特写查看。
+   - 结合 `subtitles.srt` / `alignment.json` 按 [references/template-extraction-guide.md](./references/template-extraction-guide.md) 拆解 **5 大特征**（文字动画、画面动效、转场特效、人物特效、图文排版）与每处效果的 **`When`（触发时机）和 `Why`（视听目的）**，以及**节奏留白规律**。
+5. **沉淀候选模板与组件**
+   - 在 `templates/<template-id>/` 下生成：
+     - `template.md`（人类与 Agent 可读的风格拆解书 + When & Why 映射表）
+     - `style-spec.json`（严格符合 `schemas/packaging-template.schema.json`，并套用 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的双平台安全区）
+   - 若该模板包含新的标志性视觉形态，在 `remotion-studio/src/components/` 中沉淀对应的参数化 React 组件，并通过 `npm run typecheck`。
+6. **测试与验收门禁（必须通过才算正式入库）**
+   - 用至少一条口播素材（或测试片段）走模式 B 渲染关键帧/测试片并交由用户验收；
+   - 依据用户反馈修订 `template.md` / `style-spec.json` / Remotion 组件，**确认验收通过后**即成为后续可直接指定的正式包装模板。
+
+---
+
+## 模式 B：指定模板复刻口播包装剪辑
+
+每当用户提供**原始口播素材**并指定 `templates/<template-id>/` 时，严格执行以下 7 步：
+
+1. **读取目标模板与原片诊断**
+   - 先完整阅读 `templates/<template-id>/template.md` 与 `style-spec.json`。
+   - 运行 `ingest_video.py` 探测原片分辨率、帧率、编码（`video_codec`）并抽取 16kHz WAV。
+   - 抽取 6~16 张原片构图检查图（`extract_frames.py --interval 8.0`）并**目视测量人物面部坐标 `faceFocusY` 及手部活动区**，确保后续排版零遮脸。
+2. **编码归一化（硬约束）**
+   - 检查 `meta.json`：若 `video_codec` 非 `h264`（如 `hevc` / `prores`）或帧率非整数 CFR，**必须**用 FFmpeg 转为 CFR `h264 + yuv420p + faststart` 放入 `remotion-studio/public/media/<project>.mp4`。详见 [references/production-constraints.md](./references/production-constraints.md)。
+3. **高精度字词级对齐**
+   - 若用户提供 `字幕.srt` 或逐字稿：先提取纯净文本，再运行 `align_audio.py --text-file ... --model-source modelscope`，实现**零错别字 + 毫秒级对齐**。
+   - 若无文稿：先跑 `Qwen3-ASR + Qwen3-ForcedAligner`，**务必人工或语义复核一遍专业名词同音字**后再锁死字幕文本。
+4. **生成分镜导演表与 `props.json`**
+   - 严格遵循模板的 `semanticRules`（When & Why）与 `rhythmProfile`（高密包装与纯净实拍留白交替），并强制执行 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的**抖音/小红书安全区与单/双行字幕规范**。
+   - 输出人类可读的 `workspace/projects/<proj>/storyboard.md` 与 Remotion 渲染输入 `workspace/projects/<proj>/props.json`。
+   - 若模板含片尾头像关注卡且用户未单独给头像，可自动从原片微笑正脸帧裁切 `512×512` 头像至 `remotion-studio/public/media/` 并目视核验。
+5. **Preflight 关键帧预检（全量渲染前必做）**
+   - 先在 `remotion-studio/` 运行 `npm run typecheck`，再使用 `npx remotion still` 渲染 **3~5 张最具代表性的状态静帧**（痛点圆框、总纲花字、最满的板书+PIP、片尾卡）。
+   - 用 `read_file` 逐张目视检查：人脸是否居中、文字是否遮脸/撞边、双行字幕是否掉入底部 25% 危险区、右侧是否撞进点赞栏。发现问题立刻调样式，**预检全过再全量渲染**。
+6. **全量渲染成片**
+   ```powershell
+   Set-Location remotion-studio
+   npx remotion render src/index.ts TalkingHeadVideo "../workspace/projects/<proj>/out/<name>.mp4" --props="../workspace/projects/<proj>/props.json" --codec=h264 --crf=18 --pixel-format=yuv420p
+   ```
+7. **全片自动视觉 QA 终检与交付**
+   ```powershell
+   .venv\Scripts\python.exe scripts\verify_render.py --video "workspace/projects/<proj>/out/<name>.mp4" --plan "workspace/projects/<proj>/props.json" --out-dir "workspace/projects/<proj>/qa"
+   ```
+   - 逐张阅读生成的 `qa/qa_sheets/sheet_*.jpg` 巡检全部触发点；若发现任何文字触碰、越界或遮挡，修复后重新渲染并复检，**全部达标后再交付成片路径、分镜表与 QA 网格图请用户验收**。

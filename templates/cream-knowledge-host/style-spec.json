@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "cream-knowledge-host",
+  "name": "奶油知性干货口播流",
+  "summary": "低饱和奶油暖灰高级干货口播风格：克制宋体半透明底条字幕 + 高斯模糊白板板书 + 人物虚线抠像/圆形画中画 + 场景拟物 UI + 张弛有度的实拍留白节奏。",
+  "sourceReference": {
+    "origin": "builtin-reference-cream-host",
+    "orientation": "portrait",
+    "durationSec": 96.2,
+    "styleTags": [
+      "奶油风",
+      "知性干货",
+      "主持人教学",
+      "小红书口播",
+      "奶白板书",
+      "虚线抠像",
+      "圆形画中画",
+      "张弛有度"
+    ]
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 11,
+        "bottomPct": 25,
+        "leftPct": 8.5,
+        "rightPct": 18.5,
+        "speakerFaceBoxPct": { "x": 26, "y": 22, "w": 48, "h": 34 }
+      }
+    },
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#EBBAC0",
+      "emphasis": "#F6F4C8",
+      "textMain": "#FFFFFF",
+      "textMuted": "#E5E2DE",
+      "stroke": "#1E1E1E",
+      "surfaceDark": "rgba(90, 88, 86, 0.56)",
+      "surfaceLight": "rgba(255, 252, 248, 0.80)"
+    },
+    "typography": {
+      "fontFamily": "'Songti SC', 'SimSun', 'Noto Serif SC', serif",
+      "displayFontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "subtitleSizePx": 42,
+      "calloutSizePx": 68,
+      "cardTitleSizePx": 52,
+      "strokeWidthPx": 2.5,
+      "shadowCss": "0 3px 10px rgba(0, 0, 0, 0.35)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 73,
+        "bottomAnchorPct": 25,
+        "maxWidthPx": 680,
+        "maxCharsPerLine": 13,
+        "maxLines": 2,
+        "animation": "none",
+        "keywordHighlightMode": "none",
+        "backgroundPill": true,
+        "visualStyle": "serif_glass_bar",
+        "fontWeight": 500
+      },
+      "calloutPresets": [
+        {
+          "id": "hero_behind_person",
+          "description": "顶部渐变暗角 + 人物头顶后方白→半透明渐变超大粗体（如「3种方法」）",
+          "style": "hook_banner",
+          "entryAnimation": "fade_up",
+          "placement": "upper_third"
+        },
+        {
+          "id": "arc_warning_yellow",
+          "description": "黑底圆形人物顶缘弧形环绕奶黄粗体（如「僵硬」「不协调」）",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "upper_third"
+        },
+        {
+          "id": "pink_mantra_text",
+          "description": "樱花粉 #EBBAC0 + 细黑描边粗体口诀花字（如「提打挺松：」「不赶语速 自然有力」）",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        },
+        {
+          "id": "chapter_blur_bar",
+          "description": "全屏高斯模糊 + 居中灰底白字黑描边章节过场条（如「知识二：肢体动作」）",
+          "style": "quote_card",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "blur_stage_bg",
+        "description": "原视频退至底层重度高斯模糊(blur 22px)并微放大1.08作为白板舞台背景",
+        "type": "subtle_drift",
+        "scaleFrom": 1.06,
+        "scaleTo": 1.09,
+        "easing": "ease_in_out"
+      },
+      {
+        "id": "polaroid_tilt_frame",
+        "description": "画面微缩至0.84并轻倾斜带纯黑外框（心理潜台词/反面警示）",
+        "type": "punch_in",
+        "scaleFrom": 0.84,
+        "scaleTo": 0.84,
+        "easing": "step"
+      },
+      {
+        "id": "gentle_emphasis_zoom",
+        "description": "实拍重点句轻微缓推 1.0 -> 1.06",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.06,
+        "easing": "ease_out"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "chapter_blur_interstitial",
+        "description": "全屏高斯模糊 + 居中章节灰条，停留约 1.5s",
+        "type": "dim_focus",
+        "durationSec": 1.5,
+        "sfxHint": "whoosh_soft"
+      },
+      {
+        "id": "iris_circle_black",
+        "description": "纯黑背景圆形虹膜遮罩聚光切入/切出",
+        "type": "hard_cut",
+        "durationSec": 0.25,
+        "sfxHint": "pop_soft"
+      },
+      {
+        "id": "spotlight_dim",
+        "description": "全屏压暗 75% 仅留局部羽化圆形聚光灯",
+        "type": "dim_focus",
+        "durationSec": 0.3,
+        "sfxHint": "spotlight_switch"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "cutout_white_solid",
+        "description": "人物抠像下沉 + 手绘白色实线毛边描边（背景群像讲解）",
+        "type": "rim_glow",
+        "params": { "strokeStyle": "solid_handdrawn", "color": "#FFFFFF", "widthPx": 8 }
+      },
+      {
+        "id": "cutout_white_dashed",
+        "description": "人物抠像缩至中下/右下 + 白色手绘虚线剪贴纸描边（干货板书模式）",
+        "type": "rim_glow",
+        "params": { "strokeStyle": "dashed_handdrawn", "color": "#FFFFFF", "widthPx": 7 }
+      },
+      {
+        "id": "pip_circle_bottom_right",
+        "description": "人物裁剪为右下角圆形画中画，让出左上 65% 超大奶白知识面板",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "bottom_right", "diameterPct": 42 }
+      },
+      {
+        "id": "pip_circle_top_left",
+        "description": "人物裁剪为左上角圆形画中画，让出右下竖屏对标案例视频窗",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "top_left", "diameterPct": 44 }
+      },
+      {
+        "id": "stone_bw_crack",
+        "description": "人物黑白去饱和石化 + 黑色闪电裂纹特效（反面行为幽默警示）",
+        "type": "bw_contrast",
+        "params": { "saturation": 0, "crackOverlay": true }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "dual_circle_icons_to_hero",
+        "description": "模糊底 + 下方抠像人物 + 上方左右双白圆插画卡 -> 中央主题大圆角方卡",
+        "layoutType": "top_card_overlay",
+        "regionPct": { "x": 8, "y": 14, "w": 84, "h": 36 }
+      },
+      {
+        "id": "cream_knowledge_board",
+        "description": "超大圆角(64px)半透明奶白知识面板，左列灰胶囊要点逐条弹入 + 右侧提炼词 + 樱花粉口诀",
+        "layoutType": "bullet_list_card",
+        "regionPct": { "x": 9, "y": 11, "w": 82, "h": 46 }
+      },
+      {
+        "id": "cream_do_dont_board",
+        "description": "同款奶白面板 + 顶部灰胶囊小标题 + 圆形图标/Emoji + ❌错误 / ✅正确两行对比",
+        "layoutType": "split_compare",
+        "regionPct": { "x": 9, "y": 11, "w": 82, "h": 42 }
+      },
+      {
+        "id": "benchmark_case_pip",
+        "description": "左上圆形博主画中画 + 右下竖屏对标案例视频/截图窗 + 引导标签",
+        "layoutType": "broll_with_pip",
+        "regionPct": { "x": 30, "y": 36, "w": 62, "h": 54 }
+      },
+      {
+        "id": "diegetic_ui_layer",
+        "description": "实拍画面叠加拟物UI（camera_rec / phone_camera / audio_meter / spotlight / hand_arrows）",
+        "layoutType": "highlight_box",
+        "regionPct": { "x": 0, "y": 0, "w": 100, "h": 100 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_topic_entities",
+      "triggerType": "hook_opening",
+      "when": "开场 1~4 秒点出目标人群或核心行业现象名词",
+      "why": "实现“听到即看到”，用圆卡插画与真实截图迅速建立受众代入感与社会认同",
+      "referenceExamples": [
+        {
+          "timecode": "00:01.08 - 00:03.43",
+          "spokenText": "很多企业高管和老板都在做个人号",
+          "observedEffect": "背景高斯模糊 + 白色实线描边抠像 + 左右双圆卡(老板/企业高管) + 居中大圆角方卡(个人IP号+案例拼图)"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "blur_stage_bg",
+        "transitionPresetId": null,
+        "portraitEffectId": "cutout_white_solid",
+        "visualLayoutId": "dual_circle_icons_to_hero",
+        "highlightKeywords": false,
+        "sfxHint": "pop_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 1.8, "maxDurationSec": 4.0, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_pain_point_spotlight",
+      "triggerType": "pain_point",
+      "when": "转折词（但是/问题在于）引出核心痛点并并列 2 个典型症状",
+      "why": "用纯黑底+居中圆形人物制造高反差视觉断层，瞬间放大痛点共鸣",
+      "referenceExamples": [
+        {
+          "timecode": "00:04.05 - 00:06.16",
+          "spokenText": "但是表情特别僵硬，肢体也不协调",
+          "observedEffect": "纯黑底圆形人物 + 顶部弧形奶黄大字(僵硬/不协调) + 下方双圆 Emoji 痛点卡"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "arc_warning_yellow",
+        "cameraPresetId": null,
+        "transitionPresetId": "iris_circle_black",
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "pop_double"
+      },
+      "pacingConstraints": { "minDurationSec": 1.5, "maxDurationSec": 3.5, "cooldownSec": 15 }
+    },
+    {
+      "ruleId": "rule_scene_diegetic_ui",
+      "triggerType": "key_concept",
+      "when": "口播提到具体拍摄场景、设备或物理媒介（拍摄团队/镜头/音量）",
+      "why": "用极简拟物 UI 将抽象场景具象化，增强沉浸感且不破坏奶油知性美感",
+      "referenceExamples": [
+        {
+          "timecode": "00:08.18 - 00:10.40",
+          "spokenText": "拍摄团队和下属都看在眼里",
+          "observedEffect": "叠加摄像机 REC 闪烁取景框 + 3D 群像小人图标"
+        },
+        {
+          "timecode": "00:33.35 - 00:34.70",
+          "spokenText": "要把镜头当成咱们聊天的对象",
+          "observedEffect": "叠加手机相机拍摄底栏 UI，随后顶部飘过夸赞弹幕"
+        },
+        {
+          "timecode": "01:10.00 - 01:11.68",
+          "spokenText": "咱们不靠音量去带节奏",
+          "observedEffect": "实拍叠放白色动态音频波形 + 右侧胶囊音量滑块"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": "diegetic_ui_layer",
+        "highlightKeywords": false,
+        "sfxHint": "ui_click"
+      },
+      "pacingConstraints": { "minDurationSec": 1.2, "maxDurationSec": 3.0, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_method_overview_hero",
+      "triggerType": "number_stat",
+      "when": "从痛点切入干货总纲，给出明确数量的方法/技巧承诺（如“3种方法”）",
+      "why": "用人物后置立体大字制造杂志封面级高光，强化价值预期与留存动机",
+      "referenceExamples": [
+        {
+          "timecode": "00:15.36 - 00:18.72",
+          "spokenText": "给大家分享三个马上就可以用的上镜上台技巧",
+          "observedEffect": "顶部渐变暗角 + 人物头顶后方白→透明渐变超大粗体「3种方法」+ 底部磨砂胶囊【上镜】【上台】"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "hero_behind_person",
+        "cameraPresetId": "gentle_emphasis_zoom",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "whoosh_impact"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 4.0, "cooldownSec": 25 }
+    },
+    {
+      "ruleId": "rule_chapter_divider",
+      "triggerType": "list_enumeration",
+      "when": "进入新的大章节编号（知识二/知识三/第二点/第三点）",
+      "why": "通过 1.5 秒高斯模糊过场提供清晰的段落切换呼吸感与结构导航",
+      "referenceExamples": [
+        {
+          "timecode": "00:49.38 - 00:50.80",
+          "spokenText": "（二）肢体动作",
+          "observedEffect": "全屏重度高斯模糊 + 居中灰底白字黑描边条「知识二：肢体动作」"
+        },
+        {
+          "timecode": "01:08.24 - 01:09.60",
+          "spokenText": "三，声音和气场",
+          "observedEffect": "全屏重度高斯模糊 + 居中灰底白字黑描边条「知识三：声音和气场」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "chapter_blur_bar",
+        "cameraPresetId": "blur_stage_bg",
+        "transitionPresetId": "chapter_blur_interstitial",
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "whoosh_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 1.1, "maxDurationSec": 2.0, "cooldownSec": 10 }
+    },
+    {
+      "ruleId": "rule_knowledge_board",
+      "triggerType": "quote_takeaway",
+      "when": "连续输出 2~4 个可复用的口诀、步骤或核心方法论要点",
+      "why": "把听觉干货转化为结构化奶白板书，降低认知负担并强烈激发收藏行为",
+      "referenceExamples": [
+        {
+          "timecode": "00:19.08 - 00:22.90",
+          "spokenText": "一表情和眼神，做好提打挺松",
+          "observedEffect": "模糊底 + 虚线抠像人物 + 顶部毛玻璃板(知识一：表情/眼神) + 左侧樱花粉口诀「提打挺松：」"
+        },
+        {
+          "timecode": "00:24.52 - 00:28.50",
+          "spokenText": "提颧肌、打牙关、挺软腭、松下巴",
+          "observedEffect": "模糊底 + 右下圆形人物 PIP + 超大圆角奶白板4条灰底胶囊逐条弹入"
+        },
+        {
+          "timecode": "01:14.00 - 01:23.20",
+          "spokenText": "找好停顿重音，关键信息要慢下来稳下来",
+          "observedEffect": "模糊底 + 虚线抠像人物 + 超大圆角奶白板(·停顿/·重音 + 关键信息：慢稳 + 樱花粉「不赶语速 自然有力」+ 红色三箭头)"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "pink_mantra_text",
+        "cameraPresetId": "blur_stage_bg",
+        "transitionPresetId": null,
+        "portraitEffectId": "cutout_white_dashed",
+        "visualLayoutId": "cream_knowledge_board",
+        "highlightKeywords": false,
+        "sfxHint": "pop_item"
+      },
+      "pacingConstraints": { "minDurationSec": 3.0, "maxDurationSec": 10.0, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_do_dont_compare",
+      "triggerType": "contrast_turn",
+      "when": "明确指出常见错误做法与推荐正解（“不要…最好/应该…”）",
+      "why": "用 ❌/✅ 极简二元对比 1 秒建立是非判断，连续要点支持白板原地翻页无割裂感",
+      "referenceExamples": [
+        {
+          "timecode": "00:35.61 - 00:44.03",
+          "spokenText": "提词器不要放逐字逐句最好放关键词；眼神不要飘忽不定要找好落点",
+          "observedEffect": "模糊底 + 虚线抠像 + 顶部奶白对比卡(提词器 ❌逐字逐句 ✅关键词 -> 原地翻页 眼神 ❌飘忽不定 ✅找落点位)"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "blur_stage_bg",
+        "transitionPresetId": null,
+        "portraitEffectId": "cutout_white_dashed",
+        "visualLayoutId": "cream_do_dont_board",
+        "highlightKeywords": false,
+        "sfxHint": "ding_compare"
+      },
+      "pacingConstraints": { "minDurationSec": 2.5, "maxDurationSec": 8.5, "cooldownSec": 5 }
+    },
+    {
+      "ruleId": "rule_action_warning_metaphor",
+      "triggerType": "contrast_turn",
+      "when": "点出具体肢体坏习惯或形象比喻（“变成木桩一动不动 / 抠手小动作”）",
+      "why": "用石化裂纹或局部聚光灯把错误行为戏剧化具象化，增加趣味记忆点",
+      "referenceExamples": [
+        {
+          "timecode": "00:52.68 - 00:54.80",
+          "spokenText": "不要变成木桩一动不动",
+          "observedEffect": "黑框微缩 + 人物黑白去饱和石化 + 黑色闪电裂纹特效"
+        },
+        {
+          "timecode": "00:55.75 - 00:56.50",
+          "spokenText": "也不要抠手这种小动作",
+          "observedEffect": "全屏压暗 75% + 双手区域羽化圆形聚光灯"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "polaroid_tilt_frame",
+        "transitionPresetId": "spotlight_dim",
+        "portraitEffectId": "stone_bw_crack",
+        "visualLayoutId": "diegetic_ui_layer",
+        "highlightKeywords": false,
+        "sfxHint": "crack_or_switch"
+      },
+      "pacingConstraints": { "minDurationSec": 0.8, "maxDurationSec": 2.6, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_case_pip",
+      "triggerType": "case_example",
+      "when": "展示对标视频、正确示范案例或过往爆款素材",
+      "why": "保持真人解说陪伴感的同时直观演示标准动作，兼具教学说服力与站内引流",
+      "referenceExamples": [
+        {
+          "timecode": "01:04.85 - 01:07.68",
+          "spokenText": "这样也会看出来比较紧张，只会一个手势动作",
+          "observedEffect": "模糊底 + 左上圆形博主 PIP(顶弧粉字「消除紧张大法」) + 右下竖屏「对标视频👇」案例演示窗"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "pink_mantra_text",
+        "cameraPresetId": "blur_stage_bg",
+        "transitionPresetId": null,
+        "portraitEffectId": "pip_circle_top_left",
+        "visualLayoutId": "benchmark_case_pip",
+        "highlightKeywords": false,
+        "sfxHint": "pop_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 5.0, "cooldownSec": 15 }
+    },
+    {
+      "ruleId": "rule_outro_follow_cta",
+      "triggerType": "cta_ending",
+      "when": "视频最后 2~3 秒引导关注/点赞/收藏",
+      "why": "建立统一的品牌结尾定格资产，触发一键三连动作",
+      "referenceExamples": [
+        {
+          "timecode": "01:33.18 - 01:36.20",
+          "spokenText": "关注我我们学习更多的技巧",
+          "observedEffect": "黑底圆形紫晕收束 -> 居中圆形职业头像 + 红+变粉心/白勾动效 + 居中白粗体「记得 关注 收藏 点赞」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "iris_circle_black",
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "chime_outro"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 3.5, "cooldownSec": 60 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 3.3,
+    "hookWindowSec": 6.2,
+    "maxSimultaneousOverlays": 1,
+    "notes": "核心秘诀是“高密结构化板书(8~15s) + 纯净实拍留白(4~9s)”交替推进。身份背书、讲故事模仿、结尾真诚引导段坚决不做多余花字干扰；主字幕全程保持克制细宋体半透明底条。"
+  }
+}

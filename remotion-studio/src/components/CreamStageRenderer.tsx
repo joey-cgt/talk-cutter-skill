@@ -1,0 +1,733 @@
+import React from 'react';
+import {
+  AbsoluteFill,
+  Img,
+  OffthreadVideo,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { ArcText, ChapterBlurCard, DiegeticUiOverlay } from './CreamStyleComponents';
+import type { CreamStageItem } from '../types/plan';
+
+interface CreamStageRendererProps {
+  stages: CreamStageItem[];
+  videoSrc: string;
+  faceFocusY?: number;
+}
+
+const FONT_DISPLAY = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif";
+
+/** 渲染圆形居中人脸的视频窗（复用 muted OffthreadVideo，确保零回声） */
+const CircularVideoPip: React.FC<{
+  videoSrc: string;
+  diameter: number;
+  faceFocusY: number;
+  zoom?: number;
+  dashedRing?: boolean;
+}> = ({ videoSrc, diameter, faceFocusY, zoom = 1.48, dashedRing = false }) => {
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: diameter,
+        height: diameter,
+        borderRadius: '50%',
+      }}
+    >
+      {dashedRing ? (
+        <div
+          style={{
+            position: 'absolute',
+            inset: -12,
+            borderRadius: '50%',
+            border: '6px dashed rgba(255, 255, 255, 0.92)',
+            boxShadow: '0 8px 26px rgba(0,0,0,0.18)',
+          }}
+        />
+      ) : null}
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          borderRadius: '50%',
+          overflow: 'hidden',
+          boxShadow: '0 16px 42px rgba(0, 0, 0, 0.34)',
+          border: dashedRing ? '4px solid rgba(255,255,255,0.85)' : 'none',
+          backgroundColor: '#18181B',
+        }}
+      >
+        {videoSrc ? (
+          <OffthreadVideo
+            src={staticFile(videoSrc)}
+            muted
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: `50% ${faceFocusY}%`,
+              transform: `scale(${zoom})`,
+              transformOrigin: `50% ${faceFocusY}%`,
+            }}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
+  stages,
+  videoSrc,
+  faceFocusY = 18,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const nowSec = frame / fps;
+
+  const active = stages.find((s) => nowSec >= s.startSec && nowSec < s.endSec);
+  if (!active) {
+    return null;
+  }
+
+  const startFrame = Math.round(active.startSec * fps);
+  const endFrame = Math.round(active.endSec * fps);
+  const localFrame = Math.max(0, frame - startFrame);
+  const durationFrames = Math.max(1, endFrame - startFrame);
+  const framesLeft = Math.max(0, endFrame - frame);
+
+  // 1. 纯黑底圆形人物痛点聚焦 + 弧形奶黄警示字 + 双圆 Emoji 痛点卡
+  if (active.kind === 'pain_circle_dark') {
+    const circleEnter = spring({
+      frame: localFrame,
+      fps,
+      config: { damping: 16, stiffness: 200, mass: 0.7 },
+    });
+    const cards = active.painCards ?? [];
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#000000' }}>
+        {/* 居中大圆人物 + 顶缘左右弧形警示字 */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '23%',
+            left: '50%',
+            transform: `translateX(-50%) scale(${0.88 + 0.12 * circleEnter})`,
+            opacity: circleEnter,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          {/* 顶部左右双弧形奶黄大字 */}
+          <div style={{ position: 'absolute', top: -150, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+            {cards[0] && nowSec >= cards[0].appearAtSec ? (
+              <div style={{ position: 'absolute', left: -330, top: 0 }}>
+                <ArcText
+                  text={cards[0].arcText}
+                  radius={310}
+                  startAngleDeg={-138}
+                  endAngleDeg={-96}
+                  fontSize={62}
+                  fill="#F6F4C8"
+                  stroke="#111111"
+                  strokeWidth={3}
+                  width={660}
+                  height={320}
+                />
+              </div>
+            ) : null}
+            {cards[1] && nowSec >= cards[1].appearAtSec ? (
+              <div style={{ position: 'absolute', left: -330, top: 0 }}>
+                <ArcText
+                  text={cards[1].arcText}
+                  radius={310}
+                  startAngleDeg={-84}
+                  endAngleDeg={-42}
+                  fontSize={62}
+                  fill="#F6F4C8"
+                  stroke="#111111"
+                  strokeWidth={3}
+                  width={660}
+                  height={320}
+                />
+              </div>
+            ) : null}
+          </div>
+
+          <CircularVideoPip videoSrc={videoSrc} diameter={600} faceFocusY={faceFocusY} zoom={1.45} />
+        </div>
+
+        {/* 下方双圆白底 Emoji 痛点卡 */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '60%',
+            left: '10%',
+            right: '10%',
+            display: 'flex',
+            justifyContent: 'center',
+            gap: 64,
+          }}
+        >
+          {cards.map((card, idx) => {
+            if (nowSec < card.appearAtSec) return <div key={idx} style={{ width: 250, height: 250 }} />;
+            const cFrame = Math.max(0, frame - Math.round(card.appearAtSec * fps));
+            const pop = spring({ frame: cFrame, fps, config: { damping: 14, stiffness: 250 } });
+            return (
+              <div
+                key={idx}
+                style={{
+                  width: 250,
+                  height: 250,
+                  borderRadius: '50%',
+                  backgroundColor: '#FFFFFF',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 10,
+                  transform: `scale(${0.55 + 0.45 * pop})`,
+                  opacity: pop,
+                  boxShadow: '0 14px 34px rgba(255,255,255,0.14)',
+                }}
+              >
+                <div style={{ fontSize: 104, lineHeight: 1 }}>{card.emoji}</div>
+                <div
+                  style={{
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 32,
+                    fontWeight: 900,
+                    color: '#111111',
+                    letterSpacing: '0.02em',
+                  }}
+                >
+                  {card.label}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // 2. 干货总纲杂志大字 + 底部并排奶油双胶囊（安全避让顶部人脸区）
+  if (active.kind === 'hero_title_bar') {
+    const enter = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 190 } });
+    const exit = interpolate(framesLeft, [0, 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const pills = active.heroSubPills ?? [];
+    return (
+      <AbsoluteFill style={{ pointerEvents: 'none' }}>
+        {/* 柔和上下暗角提升电影质感 */}
+        <AbsoluteFill
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(12,12,16,0.34) 0%, rgba(12,12,16,0) 20%, rgba(12,12,16,0) 56%, rgba(12,12,16,0.42) 100%)',
+            opacity: Math.min(enter, exit),
+          }}
+        />
+        {active.heroTitle ? (
+          <div
+            style={{
+              position: 'absolute',
+              top: '55%',
+              left: '8%',
+              right: '8%',
+              display: 'flex',
+              justifyContent: 'center',
+              opacity: Math.min(enter, exit),
+              transform: `translateY(${(1 - enter) * 28}px) scale(${0.92 + 0.08 * enter})`,
+            }}
+          >
+            <div
+              style={{
+                padding: '20px 44px',
+                borderRadius: 24,
+                backgroundColor: 'rgba(20, 18, 18, 0.50)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
+                border: '2px solid rgba(255, 255, 255, 0.25)',
+                boxShadow: '0 18px 44px rgba(0, 0, 0, 0.35)',
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: FONT_DISPLAY,
+                  fontSize: 96,
+                  fontWeight: 900,
+                  letterSpacing: '0.06em',
+                  background: 'linear-gradient(180deg, #FFFFFF 45%, #D6D3D1 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))',
+                }}
+              >
+                {active.heroTitle}
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {pills.length > 0 ? (
+          <div
+            style={{
+              position: 'absolute',
+              top: '70%',
+              left: '8%',
+              right: '8%',
+              display: 'flex',
+              justifyContent: 'center',
+              gap: 32,
+            }}
+          >
+            {pills.map((pill, idx) => {
+              if (nowSec < pill.appearAtSec) return null;
+              const pFrame = Math.max(0, frame - Math.round(pill.appearAtSec * fps));
+              const pPop = spring({ frame: pFrame, fps, config: { damping: 16, stiffness: 240 } });
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    transform: `scale(${0.78 + 0.22 * pPop})`,
+                    opacity: Math.min(pPop, exit),
+                    backgroundColor: 'rgba(255, 252, 248, 0.86)',
+                    color: '#1E1E1E',
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 44,
+                    fontWeight: 900,
+                    padding: '14px 36px',
+                    borderRadius: 18,
+                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.28)',
+                    border: '2px solid rgba(235, 186, 192, 0.9)',
+                  }}
+                >
+                  {pill.text}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  // 3. 章节全屏高斯模糊过场条
+  if (active.kind === 'chapter_blur') {
+    return (
+      <ChapterBlurCard
+        title={active.chapterTitle ?? ''}
+        localFrame={localFrame}
+        durationFrames={durationFrames}
+      />
+    );
+  }
+
+  // 4. 高斯模糊背景 + 超大圆角奶白干货板书 + 右下角虚线环圆形人物 PIP
+  if (active.kind === 'cream_board_pip') {
+    const enter = spring({ frame: localFrame, fps, config: { damping: 18, stiffness: 185 } });
+    const exit = interpolate(framesLeft, [0, 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const opacity = Math.min(enter, exit);
+    const bullets = active.bullets ?? [];
+
+    return (
+      <AbsoluteFill>
+        {/* 重度高斯模糊底层原视频 */}
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          {videoSrc ? (
+            <OffthreadVideo
+              src={staticFile(videoSrc)}
+              muted
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'blur(26px) brightness(0.95)',
+                transform: 'scale(1.12)',
+              }}
+            />
+          ) : null}
+          <AbsoluteFill style={{ backgroundColor: 'rgba(245, 240, 234, 0.14)' }} />
+        </AbsoluteFill>
+
+        {/* 左上方超大圆角奶白半透明干货白板 */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '7.5%',
+            left: '7.5%',
+            right: '7.5%',
+            opacity,
+            transform: `translateY(${(1 - enter) * -28}px) scale(${0.95 + 0.05 * enter})`,
+            backgroundColor: 'rgba(255, 252, 248, 0.84)',
+            borderRadius: 60,
+            padding: '38px 44px 40px',
+            boxShadow: '0 24px 64px rgba(38, 32, 28, 0.16)',
+            border: '2px solid rgba(255, 255, 255, 0.72)',
+            fontFamily: FONT_DISPLAY,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
+            {active.headerBadge ? (
+              <div
+                style={{
+                  backgroundColor: 'rgba(128, 125, 122, 0.80)',
+                  color: '#FFFFFF',
+                  fontSize: 38,
+                  fontWeight: 800,
+                  padding: '10px 28px',
+                  borderRadius: 14,
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {active.headerBadge}
+              </div>
+            ) : <div />}
+            {active.boardEmoji ? <div style={{ fontSize: 66, lineHeight: 1 }}>{active.boardEmoji}</div> : null}
+          </div>
+
+          {active.boardTitle ? (
+            <div
+              style={{
+                fontSize: 56,
+                fontWeight: 900,
+                color: '#FFFFFF',
+                WebkitTextStroke: '3px #1E1E1E',
+                paintOrder: 'stroke fill',
+                marginBottom: 24,
+              }}
+            >
+              {active.boardTitle}
+            </div>
+          ) : null}
+
+          {/* 胶囊要点逐条弹出 */}
+          {bullets.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {bullets.map((b, idx) => {
+                if (nowSec < b.appearAtSec) return null;
+                const bFrame = Math.max(0, frame - Math.round(b.appearAtSec * fps));
+                const bPop = spring({ frame: bFrame, fps, config: { damping: 15, stiffness: 240 } });
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      transform: `translateX(${(1 - bPop) * -28}px) scale(${0.9 + 0.1 * bPop})`,
+                      opacity: bPop,
+                      backgroundColor: 'rgba(130, 128, 126, 0.82)',
+                      color: '#FFFFFF',
+                      fontSize: 44,
+                      fontWeight: 800,
+                      padding: '11px 28px',
+                      borderRadius: 16,
+                      width: 'fit-content',
+                      boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
+                    }}
+                  >
+                    · {b.text}
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {/* ❌ / ✅ 对错对比 */}
+          {active.doDont ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 26, marginTop: 8 }}>
+              {nowSec >= active.doDont.wrongAtSec ? (
+                <div
+                  style={{
+                    fontSize: 50,
+                    fontWeight: 900,
+                    color: '#FFFFFF',
+                    WebkitTextStroke: '3px #1E1E1E',
+                    paintOrder: 'stroke fill',
+                    opacity: spring({
+                      frame: Math.max(0, frame - Math.round(active.doDont.wrongAtSec * fps)),
+                      fps,
+                      config: { damping: 16, stiffness: 230 },
+                    }),
+                  }}
+                >
+                  <span style={{ color: '#EF4444', WebkitTextStroke: '0px', marginRight: 14 }}>❌</span>
+                  {active.doDont.wrong}
+                </div>
+              ) : null}
+              {nowSec >= active.doDont.rightAtSec ? (
+                <div
+                  style={{
+                    fontSize: 50,
+                    fontWeight: 900,
+                    color: '#FFFFFF',
+                    WebkitTextStroke: '3px #1E1E1E',
+                    paintOrder: 'stroke fill',
+                    opacity: spring({
+                      frame: Math.max(0, frame - Math.round(active.doDont.rightAtSec * fps)),
+                      fps,
+                      config: { damping: 16, stiffness: 230 },
+                    }),
+                  }}
+                >
+                  <span style={{ color: '#22C55E', WebkitTextStroke: '0px', marginRight: 14 }}>✅</span>
+                  {active.doDont.right}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* 底部樱花粉黑边金句口诀 + 红色强调三箭头 */}
+          {active.pinkHighlight && nowSec >= (active.pinkHighlightAtSec ?? active.startSec) ? (
+            <div
+              style={{
+                marginTop: 22,
+                textAlign: 'center',
+                opacity: spring({
+                  frame: Math.max(
+                    0,
+                    frame - Math.round((active.pinkHighlightAtSec ?? active.startSec) * fps)
+                  ),
+                  fps,
+                  config: { damping: 15, stiffness: 220 },
+                }),
+              }}
+            >
+              {active.showRedArrows ? (
+                <div style={{ color: '#E11D48', fontSize: 34, fontWeight: 900, letterSpacing: 10, marginBottom: 2 }}>
+                  ↘ ↓ ↙
+                </div>
+              ) : null}
+              <div
+                style={{
+                  fontSize: 54,
+                  fontWeight: 900,
+                  color: '#EBBAC0',
+                  WebkitTextStroke: '3px #1E1E1E',
+                  paintOrder: 'stroke fill',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {active.pinkHighlight}
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        {/* 右下角虚线环圆形人物画中画（完美避开主字幕 Y=82% 与上方白板） */}
+        <div
+          style={{
+            position: 'absolute',
+            right: '8%',
+            top: '55.5%',
+            opacity,
+            transform: `scale(${0.86 + 0.14 * enter})`,
+          }}
+        >
+          {active.pipArcLabel ? (
+            <div style={{ position: 'absolute', top: -102, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+              <ArcText
+                text={active.pipArcLabel}
+                radius={220}
+                startAngleDeg={-130}
+                endAngleDeg={-50}
+                fontSize={42}
+                fill="#EBBAC0"
+                stroke="#1E1E1E"
+                strokeWidth={2.5}
+                width={460}
+                height={220}
+              />
+            </div>
+          ) : null}
+          <CircularVideoPip
+            videoSrc={videoSrc}
+            diameter={396}
+            faceFocusY={faceFocusY}
+            zoom={1.52}
+            dashedRing
+          />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // 5. 场景拟物 UI / 反面警示 / 暖心弹幕
+  if (active.kind === 'diegetic_ui') {
+    const variant = active.uiVariant ?? 'audio_meter';
+    if (variant === 'audio_meter' || variant === 'camera_rec' || variant === 'spotlight') {
+      return <DiegeticUiOverlay kind={variant} />;
+    }
+
+    if (variant === 'warning_tilt') {
+      const pop = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 260 } });
+      return (
+        <AbsoluteFill style={{ pointerEvents: 'none' }}>
+          <div
+            style={{
+              position: 'absolute',
+              top: '63%',
+              left: '8%',
+              right: '8%',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 18,
+              opacity: pop,
+              transform: `scale(${0.75 + 0.25 * pop}) rotate(-2deg)`,
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: 'rgba(18, 18, 22, 0.72)',
+                border: '3px solid #EBBAC0',
+                padding: '16px 34px',
+                borderRadius: 20,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 16,
+                boxShadow: '0 14px 36px rgba(0,0,0,0.42)',
+              }}
+            >
+              <span style={{ fontSize: 52 }}>⚠️</span>
+              <span
+                style={{
+                  fontFamily: FONT_DISPLAY,
+                  fontSize: 54,
+                  fontWeight: 900,
+                  color: '#EBBAC0',
+                  WebkitTextStroke: '2.5px #1E1E1E',
+                  paintOrder: 'stroke fill',
+                }}
+              >
+                {active.warningText ?? ''}
+              </span>
+            </div>
+          </div>
+        </AbsoluteFill>
+      );
+    }
+
+    if (variant === 'danmaku_rain') {
+      const items = active.danmakuItems ?? [];
+      return (
+        <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
+          {items.map((dm, idx) => {
+            const elapsed = nowSec - (active.startSec + dm.delaySec);
+            if (elapsed < 0) return null;
+            const xPct = interpolate(elapsed, [0, 3.2], [105, -75]);
+            return (
+              <div
+                key={idx}
+                style={{
+                  position: 'absolute',
+                  top: `${2.5 + dm.row * 3.4}%`,
+                  left: `${xPct}%`,
+                  whiteSpace: 'nowrap',
+                  fontFamily: FONT_DISPLAY,
+                  fontSize: 34,
+                  fontWeight: 800,
+                  color: dm.color ?? '#FFFBEB',
+                  opacity: 0.78,
+                  textShadow: '0 3px 10px rgba(0,0,0,0.45)',
+                }}
+              >
+                {dm.text}
+              </div>
+            );
+          })}
+        </AbsoluteFill>
+      );
+    }
+  }
+
+  // 6. 片尾纯黑底圆形头像关注 CTA 卡
+  if (active.kind === 'outro_follow_cta') {
+    const enter = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 190 } });
+    const checked = localFrame > fps * 0.45;
+    const badgePop = spring({
+      frame: Math.max(0, localFrame - Math.round(fps * 0.45)),
+      fps,
+      config: { damping: 12, stiffness: 280 },
+    });
+
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: '#000000',
+          justifyContent: 'center',
+          alignItems: 'center',
+          opacity: interpolate(localFrame, [0, 5], [0, 1], { extrapolateRight: 'clamp' }),
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 44,
+            transform: `scale(${0.84 + 0.16 * enter})`,
+          }}
+        >
+          {/* 居中圆形微笑头像 + 紫微光 + 动态关注角标 */}
+          <div style={{ position: 'relative' }}>
+            <div
+              style={{
+                width: 280,
+                height: 280,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                border: '6px solid #FFFFFF',
+                boxShadow: '0 0 68px rgba(196, 165, 255, 0.45)',
+              }}
+            >
+              {active.avatarSrc ? (
+                <Img
+                  src={staticFile(active.avatarSrc)}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : null}
+            </div>
+            <div
+              style={{
+                position: 'absolute',
+                bottom: -24,
+                left: '50%',
+                transform: `translateX(-50%) scale(${checked ? 0.85 + 0.25 * badgePop : 1})`,
+                width: 78,
+                height: 78,
+                borderRadius: '50%',
+                backgroundColor: checked ? '#EBBAC0' : '#F43F5E',
+                border: '5px solid #000000',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#FFFFFF',
+                fontSize: 44,
+                fontWeight: 900,
+                fontFamily: FONT_DISPLAY,
+              }}
+            >
+              {checked ? '✓' : '+'}
+            </div>
+          </div>
+
+          <div
+            style={{
+              marginTop: 18,
+              color: '#FFFFFF',
+              fontFamily: FONT_DISPLAY,
+              fontSize: 50,
+              fontWeight: 900,
+              letterSpacing: '0.18em',
+            }}
+          >
+            {active.ctaText ?? '记得 关注 收藏 点赞'}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  return null;
+};

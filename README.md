@@ -1,0 +1,177 @@
+# TalkCutter Skill — AI 口播视觉风格拆解与模板化剪辑工作流
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Remotion 4](https://img.shields.io/badge/Renderer-Remotion%204-0B84F3.svg)](https://www.remotion.dev/)
+[![Qwen3-ForcedAligner](https://img.shields.io/badge/Alignment-Qwen3--ForcedAligner-7C3AED.svg)](https://github.com/QwenLM/Qwen3-ASR)
+[![Agent Skill](https://img.shields.io/badge/Agent-Skill%20Ready-10B981.svg)](./.agents/skills/talk-cutter/SKILL.md)
+
+**TalkCutter Skill** 是一套面向 AI Coding Agent（支持 **Antigravity / Claude Code / Cursor / Codex**）的开源口播视频包装技能包与完整执行工具链。
+
+它解决的核心痛点是：**如何把优秀参考视频的视觉包装和编排心法沉淀成可复用模板，下次只需上传一条新口播素材并指定模板，就能稳定复刻同款包装风格？**
+
+```mermaid
+flowchart LR
+    A["参考视频 / URL<br/>(yt-dlp + FFmpeg)"] --> B["镜头切分 + 分层抽帧<br/>Qwen3-ASR + ForcedAligner"]
+    B --> C["画面 × 文案联合拆解<br/>五大特征 + When & Why"]
+    C --> D["包装参考模板库<br/>template.md + style-spec.json<br/>+ Remotion 组件"]
+    E["新口播原片<br/>(+可选逐字稿/SRT)"] --> F["对齐 + 构图测距<br/>生成分镜表 & props.json"]
+    D --> F
+    F --> G["Preflight 静帧预检<br/>→ Remotion 1080p 渲染<br/>→ 全片自动 QA 巡检"]
+```
+
+---
+
+## 核心特性
+
+- **双阶段闭环工作流（持续可扩展模板库）**
+  - **模式 A（新增参考视频模板）**：传入任意参考视频（本地大文件或在线链接），自动抽帧生成时间码网格图 + `Qwen3-ForcedAligner` 字词级对齐，拆解 **文字动画、画面动效、转场特效、人物特效、图文排版** 五大维度与每处效果的 **`When & Why`** 语义触发规则，测试验收后沉淀为正式模板。
+  - **模式 B（指定模板一键复刻）**：传入新口播素材并指定模板，自动完成编码归一化（HEVC/VFR → CFR H.264）、字词对齐、人脸避让排版、Preflight 静帧预检、Remotion 全量渲染与全片视觉 QA 巡检。
+- **开箱即用内置 2 套已验收实战模板**
+  | 模板 ID | 风格定位 | 标志性视觉特征 | 适用场景 |
+  | :--- | :--- | :--- | :--- |
+  | [`cream-knowledge-host`](./templates/cream-knowledge-host/template.md) | 奶油知性“小黑板课件流” | 克制细宋体底条字幕、高斯模糊超大圆角奶白板书、`❌/✅` 对比卡、虚线环圆形人物 PIP、拟物音量条/REC 框、黑底头像片尾卡 | 结构化干货笔记、避坑清单、坐姿知识口播 |
+  | [`editorial-kinetic-serif`](./templates/editorial-kinetic-serif/template.md) | 高定杂志“动态排版流” | 95% 保留实拍手势、左上角常驻荧光黄笔刷书签、超大斜体衬线序号入场、无底条鹅黄高亮动效字幕、双肩 `*标签`、右侧柔雾大数字、反义词字形变形、无黑屏互动轻收尾 | 多招数快节奏教学（3~6 招）、手势丰富、时尚知性口播 |
+- **内置抖音 / 小红书 9:16（1080×1920）双平台安全区规范**
+  - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：主字幕采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏），单行优先（≤ 13 字），双行上限且禁止孤儿字。
+- **纯本地 CPU 即可运行**：无 NVIDIA 独显环境下也可本地运行 `Qwen3-ASR-0.6B` + `Qwen3-ForcedAligner-0.6B`（默认走 ModelScope 国内高速源并自动缓存，提供逐字稿/SRT 时约 25 秒完成 1 分钟音频精准对齐）。
+- **双层视觉 QA 防翻车**：全量渲染前强制先跑 3~5 张 Preflight 静帧预检，渲染后自动抽取全片所有特效触发点拼装 QA 网格图目视巡检。
+
+---
+
+## 环境依赖
+
+| 工具 | 最低版本建议 | 用途 |
+| :--- | :--- | :--- |
+| **Node.js & npm** | `>= 20.x` | 运行 Remotion 4 主渲染引擎与可选 Hyperframes 原型 |
+| **Python** | `>= 3.11` | 运行视频采集、对齐、抽帧与 QA 脚本（推荐使用 [`uv`](https://docs.astral.sh/uv/)） |
+| **FFmpeg / ffprobe** | 任意最新完整版（需加入 `PATH`） | 音轨抽取、HEVC/VFR 转 CFR H.264、混流封装 |
+| **yt-dlp** | 最新版（需加入 `PATH`） | 可选，用于直接下载在线参考视频链接 |
+
+---
+
+## 快速安装
+
+### 1. 克隆仓库
+```bash
+git clone https://github.com/joey-cgt/talk-cutter-skill.git
+cd talk-cutter-skill
+```
+
+### 2. 安装 Python 工具链（推荐 `uv`）
+```bash
+# 创建虚拟环境
+uv venv .venv --python 3.11
+
+# 安装 PyTorch（无独显 CPU 用户推荐使用 CPU wheel，体积小且安装快）
+# Windows:
+uv pip install --python .venv/Scripts/python.exe --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+uv pip install --python .venv/Scripts/python.exe qwen-asr modelscope opencv-python pillow scenedetect soundfile librosa
+
+# macOS / Linux:
+# uv pip install --python .venv/bin/python torch torchaudio
+# uv pip install --python .venv/bin/python qwen-asr modelscope opencv-python pillow scenedetect soundfile librosa
+```
+
+> 有 NVIDIA GPU 的用户可去掉 `--index-url .../cpu`，安装对应 CUDA 版 PyTorch 以获得更快对齐速度。
+
+### 3. 安装 Remotion 4 渲染底座
+```bash
+cd remotion-studio
+npm install
+npx remotion versions   # 确认所有 Remotion 包版本完全对齐
+cd ..
+```
+
+### 4. 一键环境体检
+```bash
+# Windows
+.venv\Scripts\python.exe scripts/check_env.py
+
+# macOS / Linux
+.venv/bin/python scripts/check_env.py
+```
+
+---
+
+## 如何在 AI Agent 中使用本 Skill
+
+### 方式一：直接使用本仓库作为工作区（推荐）
+直接在 **Antigravity / Claude Code / Cursor** 中打开本仓库目录。Agent 会自动发现 [.agents/skills/talk-cutter/SKILL.md](./.agents/skills/talk-cutter/SKILL.md) 并在你提出口播拆解或剪辑需求时按需激活。
+
+### 方式二：将 Skill 复用到你的其他项目
+将 `.agents/skills/talk-cutter/` 目录复制到目标项目的 `.agents/skills/`（或全局配置目录），同时保持 `scripts/`、`schemas/`、`templates/`、`remotion-studio/` 与之同工作区即可。
+
+---
+
+## 对话使用示例
+
+### 示例 1：新增一条参考视频包装模板（模式 A）
+> 直接把本地参考视频路径（超过 20MB 建议直传本地路径）或视频链接发给 Agent：
+```text
+"D:\Videos\reference_style.mp4"
+新增参考视频模板
+```
+Agent 会自动执行：采集音视频 → 镜头切分与智能抽帧 → `Qwen3-ASR + Qwen3-ForcedAligner` 字词对齐 → 逐帧分析五大包装特征与 `When & Why` 规则 → 生成 `templates/<new-id>/template.md` + `style-spec.json` + Remotion 组件 → 用测试片渲染并由你验收后正式入库。
+
+### 示例 2：指定已有模板复刻包装新口播（模式 B）
+```text
+原片路径："D:\Videos\my_talk.mp4"
+字幕文件："D:\Videos\my_talk.srt"（可选，有逐字稿可做到零错别字）
+请套用 editorial-kinetic-serif 模板进行口播包装剪辑
+```
+Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人脸测距 → `Qwen3-ForcedAligner` 毫秒级对齐 → 输出分镜导演表与 `props.json` → **Preflight 静帧预检** → 全量 1080p 渲染 → 全片自动 QA 网格图巡检 → 交付最终 MP4。
+
+---
+
+## 命令行脚本一览（也可脱离 Agent 独立运行）
+
+| 脚本 | 作用 | 示例命令 |
+| :--- | :--- | :--- |
+| [scripts/check_env.py](./scripts/check_env.py) | 一键检查 Python、FFmpeg、yt-dlp、Node、Remotion 状态 | `python scripts/check_env.py` |
+| [scripts/ingest_video.py](./scripts/ingest_video.py) | 采集本地视频或 URL（`yt-dlp`），输出 `meta.json` 与 16kHz WAV | `python scripts/ingest_video.py --source "<path-or-url>" --out-dir workspace/refs/demo --copy-local` |
+| [scripts/extract_frames.py](./scripts/extract_frames.py) | 镜头突变检测 + 分层抽帧 + 自动拼装带时间码 Contact Sheet | `python scripts/extract_frames.py --video workspace/refs/demo/media/source.mp4 --out-dir workspace/refs/demo` |
+| [scripts/align_audio.py](./scripts/align_audio.py) | `Qwen3-ASR` + `Qwen3-ForcedAligner` 本地字词对齐（支持 `--text-file` 跳过 ASR） | `python scripts/align_audio.py --audio workspace/refs/demo/media/audio_16k.wav --out-dir workspace/refs/demo --model-source modelscope` |
+| [scripts/plan_builder.py](./scripts/plan_builder.py) | 合并 `meta.json`、`alignment.json` 与指定模板生成初始 Remotion `props.json` | `python scripts/plan_builder.py --meta ... --alignment ... --template templates/cream-knowledge-host/style-spec.json --video-src media/input.mp4 --out props.json` |
+| [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
+
+---
+
+## 项目目录结构
+
+```text
+talk-cutter-skill/
+├── .agents/skills/talk-cutter/         # Agent Skill 规范目录
+│   ├── SKILL.md                        # 主运行手册（模式 A 新增模板 / 模式 B 复刻剪辑）
+│   └── references/
+│       ├── safe-zone-spec.md           # 9:16 抖音/小红书安全区与单/双行字幕规范
+│       ├── template-extraction-guide.md# 五大视觉维度拆解与模板验收门禁
+│       └── production-constraints.md   # 编码、对齐、音轨、双层 QA 硬约束
+├── scripts/                            # Python 音视频采集、对齐、抽帧与质检脚本
+├── schemas/                            # packaging-template & timeline-plan JSON Schema
+├── templates/                          # 可持续扩展的包装参考模板库
+│   ├── _template-example/              # 模板结构示例
+│   ├── cream-knowledge-host/           # 内置正式模板 1：奶油知性干货板书流
+│   └── editorial-kinetic-serif/        # 内置正式模板 2：高定杂志动态排版流
+├── remotion-studio/                    # Remotion 4 主渲染工程与参数化组件库
+├── hyperframes-lab/                    # 可选 Hyperframes (HTML/GSAP) 局部动效原型区
+├── workspace/                          # 运行时产物目录（默认 gitignore 媒体大文件）
+├── pyproject.toml
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 贡献新模板
+
+欢迎通过 PR 分享你拆解并验收通过的口播包装模板！新增模板只需包含：
+1. `templates/<your-template-id>/template.md`（视觉规范、五大特征与 `When & Why` 触发规则）
+2. `templates/<your-template-id>/style-spec.json`（通过 `schemas/packaging-template.schema.json` 校验并遵循 9:16 安全区）
+3. 若含新视觉组件，附带 `remotion-studio/src/components/` 下的参数化 React 组件并确保 `npm run typecheck` 通过。
+4. **请勿提交任何包含他人肖像、原片视频或个人隐私路径的媒体文件**。
+
+---
+
+## License
+
+本项目基于 [MIT License](./LICENSE) 开源。

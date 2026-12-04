@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "editorial-kinetic-serif",
+  "name": "高定杂志动态排版流",
+  "summary": "零笨重白板的时尚杂志级动能排版口播风：95%保留真人实拍与手势表现，核心依赖左上角常驻荧光黄笔刷章节书签、超大斜体衬线序号入场、胸前鹅黄关键词高亮字幕、双肩*标签、景深大宋体与反义词字形变形。",
+  "sourceReference": {
+    "origin": "builtin-reference-editorial-serif",
+    "orientation": "portrait",
+    "durationSec": 54.683,
+    "styleTags": [
+      "杂志风",
+      "动态排版",
+      "常驻书签",
+      "荧光黄笔刷",
+      "衬线宋体",
+      "高节奏多要点",
+      "手势教学",
+      "实拍为主"
+    ]
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 11,
+        "bottomPct": 25,
+        "leftPct": 8.5,
+        "rightPct": 18.5,
+        "speakerFaceBoxPct": { "x": 26, "y": 20, "w": 48, "h": 34 }
+      }
+    },
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#F8E378",
+      "emphasis": "#F5B8C0",
+      "textMain": "#FFFFFF",
+      "textMuted": "#E7DFD8",
+      "stroke": "#1C1917",
+      "surfaceDark": "rgba(28, 25, 23, 0.72)",
+      "surfaceLight": "rgba(168, 176, 170, 0.82)"
+    },
+    "typography": {
+      "fontFamily": "'Songti SC', 'SimSun', 'STSong', 'Noto Serif SC', Georgia, serif",
+      "displayFontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "subtitleSizePx": 48,
+      "calloutSizePx": 78,
+      "cardTitleSizePx": 54,
+      "strokeWidthPx": 3,
+      "shadowCss": "0 5px 16px rgba(0, 0, 0, 0.45)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 72,
+        "bottomAnchorPct": 25,
+        "maxWidthPx": 680,
+        "maxCharsPerLine": 12,
+        "maxLines": 2,
+        "animation": "pop",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": false,
+        "visualStyle": "bold_stroke",
+        "fontWeight": 800
+      },
+      "calloutPresets": [
+        {
+          "id": "chapter_serif_intro",
+          "description": "胸前超大斜体衬线数字(168px) + 优雅宋体章节名，闪现1.2s后收纳至左上角荧光黄书签",
+          "style": "hook_banner",
+          "entryAnimation": "fade_up",
+          "placement": "lower_third"
+        },
+        {
+          "id": "persistent_highlighter_bookmark",
+          "description": "左上角常驻斜体粗白字 + 奶油荧光黄 #F8E378 笔刷底条（top: 11.2%, left: 6%）",
+          "style": "step_counter",
+          "entryAnimation": "slide_left",
+          "placement": "top"
+        },
+        {
+          "id": "shoulder_spark_tags",
+          "description": "人物双肩两侧微倾斜 *自信 / *从容 俏皮白字黑边小标",
+          "style": "badge_pill",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        },
+        {
+          "id": "pink_glow_quote",
+          "description": "日系杂志风樱花粉渐变括号金句「最好的姿势」+ 水平柔光晕",
+          "style": "quote_card",
+          "entryAnimation": "spring_pop",
+          "placement": "lower_third"
+        },
+        {
+          "id": "backdrop_arc_serif",
+          "description": "人物头顶后方超大弧形半透明衬线大字（如「临危不乱」）或左右竖排半透明大宋体",
+          "style": "impact_center",
+          "entryAnimation": "fade_up",
+          "placement": "upper_third"
+        },
+        {
+          "id": "contrast_morph_pair",
+          "description": "反义词语义字形变形（长纵向拉长 vs 短横向压扁、大放大变黄 vs 小缩小）",
+          "style": "impact_center",
+          "entryAnimation": "slam_in",
+          "placement": "center"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "crisp_beat_cut",
+        "description": "随章节/小节在中景与微推近景间干脆切换(1.0 -> 1.05)",
+        "type": "punch_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.05,
+        "easing": "step"
+      },
+      {
+        "id": "gentle_hook_zoom",
+        "description": "开场承诺句与金句段柔和缓推",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.06,
+        "easing": "ease_out"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "bookmark_snap_cut",
+        "description": "无拖沓转场，依靠胸前巨型斜体序号闪现+左上角荧光黄书签刷新驱动换章",
+        "type": "hard_cut",
+        "durationSec": 0.15,
+        "sfxHint": "whoosh_crisp"
+      },
+      {
+        "id": "pain_scene_circle_cut",
+        "description": "开场痛点短促切入模糊实景底+居中圆形人物窗(约1.5s)",
+        "type": "dim_focus",
+        "durationSec": 0.2,
+        "sfxHint": "pop_drop"
+      },
+      {
+        "id": "antonym_vignette_focus",
+        "description": "左右纯黑暗角压暗聚光对比反义词",
+        "type": "dim_focus",
+        "durationSec": 0.25,
+        "sfxHint": "hit_soft"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "full_live_action_priority",
+        "description": "95% 全程保留实拍人物与自然手势表达，包装环绕头顶/双肩/胸下展开",
+        "type": "none",
+        "params": { "preserveGestures": true }
+      },
+      {
+        "id": "pain_circle_blur_scene",
+        "description": "开场痛点短切：模糊实景办公室背景 + 居中圆形人物窗 + 手绘蓝冷汗水滴",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "center", "diameterPct": 58, "sweatDrops": true }
+      },
+      {
+        "id": "depth_text_behind_head",
+        "description": "人物头顶后方景深层次叠放巨幅时钟/弧形大字/数学公式",
+        "type": "rim_glow",
+        "params": { "layerBehindSpeaker": true }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "opening_symbol_hook",
+        "description": "背景巨幅时钟/主题符号 + 顶部大白宋体 + 胸下樱花粉核心承诺数字",
+        "layoutType": "top_card_overlay",
+        "regionPct": { "x": 6, "y": 11, "w": 84, "h": 62 }
+      },
+      {
+        "id": "right_mist_scenario_stack",
+        "description": "右侧 35% 灰白柔雾渐变幕布 + 3 枚垂直圆形场景案例图 + 竖排总结大字",
+        "layoutType": "broll_with_pip",
+        "regionPct": { "x": 58, "y": 14, "w": 36, "h": 62 }
+      },
+      {
+        "id": "right_mist_vertical_numerals",
+        "description": "右侧柔雾幕布 + 逐拍下落由大到小的超大斜体衬线数字 1/2/3/4",
+        "layoutType": "bullet_list_card",
+        "regionPct": { "x": 62, "y": 20, "w": 32, "h": 54 }
+      },
+      {
+        "id": "bookmark_kinetic_stage",
+        "description": "左上常驻荧光黄书签 + 胸前鹅黄关键词动效字幕 + 按需叠加双肩标签/景深大宋体",
+        "layoutType": "highlight_box",
+        "regionPct": { "x": 6, "y": 11, "w": 82, "h": 64 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_time_promise_hook",
+      "triggerType": "hook_opening",
+      "when": "开场 0~1.5 秒抛出低耗时+量化招数的价值承诺（如“一分钟 6个手势”）",
+      "why": "用巨物符号和白/粉宋体大字 1 秒锁住前 3 秒完播，制造极强获得感",
+      "referenceExamples": [
+        {
+          "timecode": "00:00.00 - 00:01.40",
+          "spokenText": "一分钟六个手势",
+          "observedEffect": "背景巨幅白色时钟表盘 + 顶部白宋体「一分钟」+ 胸下樱花粉宋体「6个手势」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "backdrop_arc_serif",
+        "cameraPresetId": "gentle_hook_zoom",
+        "transitionPresetId": null,
+        "portraitEffectId": "depth_text_behind_head",
+        "visualLayoutId": "opening_symbol_hook",
+        "highlightKeywords": true,
+        "sfxHint": "clock_tick_pop"
+      },
+      "pacingConstraints": { "minDurationSec": 1.0, "maxDurationSec": 2.2, "cooldownSec": 40 }
+    },
+    {
+      "ruleId": "rule_pain_scene_circle",
+      "triggerType": "pain_point",
+      "when": "紧接开场点出要解决的尴尬痛点或焦虑症状（如“告别上台紧张扭捏”）",
+      "why": "用模糊实景+圆框人物+冷汗水滴在 1.5 秒内具象化痛点共鸣，绝不拖慢节奏",
+      "referenceExamples": [
+        {
+          "timecode": "00:01.40 - 00:03.17",
+          "spokenText": "告别上台紧张扭捏",
+          "observedEffect": "模糊办公室背景 + 居中圆形人物 + 顶弧「上台恐惧症」+ 蓝冷汗水滴 + 下方鹅黄「紧张扭捏|||」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "pain_scene_circle_cut",
+        "portraitEffectId": "pain_circle_blur_scene",
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "pop_drop"
+      },
+      "pacingConstraints": { "minDurationSec": 1.2, "maxDurationSec": 2.5, "cooldownSec": 25 }
+    },
+    {
+      "ruleId": "rule_multi_scenario_sidebar",
+      "triggerType": "case_example",
+      "when": "连续列举 2~3 个典型适用场景或受众（如“演讲、主持、汇报，任何场合都适用”）",
+      "why": "保留真人表达的同时，用右侧柔雾幕布依次呈现真实场景圆图，大幅增强实用可信度",
+      "referenceExamples": [
+        {
+          "timecode": "00:03.17 - 00:05.90",
+          "spokenText": "演讲主持汇报，任何场合都适用",
+          "observedEffect": "右侧柔雾渐变 + 3枚竖排圆形场景照片(演讲/主持/汇报) + 竖排「任何场合」+ 顶鹅黄「都适用」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "right_mist_scenario_stack",
+        "highlightKeywords": true,
+        "sfxHint": "pop_triple"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 4.0, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_chapter_numeral_to_bookmark",
+      "triggerType": "list_enumeration",
+      "when": "进入第 1~N 个新要点/方法编号",
+      "why": "胸前超大斜体序号制造杂志级节奏断点，随后常驻左上荧光黄书签提供零干扰进度导航",
+      "referenceExamples": [
+        {
+          "timecode": "00:05.90 / 00:13.87 / 00:19.07 / 00:26.40 / 00:35.68 / 00:47.10",
+          "spokenText": "1切西瓜大法 / 2单切大西瓜 / 3单分大西瓜 / 4自信三角固定法 / 5笨蛋还原法 / 6大力法",
+          "observedEffect": "胸前巨型斜体衬线数字+宋体标题闪现约1.2s -> 飞至左上角变常驻荧光黄底纹斜体书签"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "chapter_serif_intro",
+        "cameraPresetId": "crisp_beat_cut",
+        "transitionPresetId": "bookmark_snap_cut",
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": false,
+        "sfxHint": "whoosh_crisp"
+      },
+      "pacingConstraints": { "minDurationSec": 1.0, "maxDurationSec": 1.8, "cooldownSec": 4 }
+    },
+    {
+      "ruleId": "rule_gesture_metaphor_props",
+      "triggerType": "key_concept",
+      "when": "使用具象比喻、形象口诀或强调记忆/提升效果时",
+      "why": "竖排半透明大宋体 + 轻量意象贴图/箭头/公式灯泡与手势同步，将听觉比喻转化为直观记忆点",
+      "referenceExamples": [
+        {
+          "timecode": "00:06.97 - 00:10.77",
+          "spokenText": "一个大西瓜一刀切两半一半给你一半给你",
+          "observedEffect": "左右竖排半透明大宋体 + 手势同步西瓜切半传递贴图"
+        },
+        {
+          "timecode": "00:37.00 - 00:38.64",
+          "spokenText": "方便记忆还能够强调重点",
+          "observedEffect": "人物身后淡入粉笔数学公式 + 头顶亮起小灯泡 + 胸前鹅黄「方便记忆📝」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "backdrop_arc_serif",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "depth_text_behind_head",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": true,
+        "sfxHint": "ding_light"
+      },
+      "pacingConstraints": { "minDurationSec": 1.5, "maxDurationSec": 4.0, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_shoulder_spark_and_quote",
+      "triggerType": "quote_takeaway",
+      "when": "给出高价值状态形容词或核心结论金句（如“自信从容、最好的姿势”）",
+      "why": "双肩 *标签 轻盈造氛围，胸前鹅黄关键词 + 樱花粉光晕引号形成杂志感高收藏金句画面",
+      "referenceExamples": [
+        {
+          "timecode": "00:28.30 - 00:30.97",
+          "spokenText": "这是站立演讲不尴尬最好的姿势了",
+          "observedEffect": "双肩两侧倾斜 *自信 *从容 + 胸前「站着演讲不尴尬」鹅黄高亮 + 樱花粉光晕「最好的姿势」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "pink_glow_quote",
+        "cameraPresetId": "gentle_hook_zoom",
+        "transitionPresetId": null,
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": true,
+        "sfxHint": "sparkle_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 1.8, "maxDurationSec": 3.5, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_hero_arc_atmosphere",
+      "triggerType": "quote_takeaway",
+      "when": "输出 4 字成语或强气场气质描述（如“一点也不慌乱 -> 临危不乱”）",
+      "why": "用头顶大弧形半透明衬线字升华提炼 4 字气质词，兼顾高级审美与记忆深度",
+      "referenceExamples": [
+        {
+          "timecode": "00:30.97 - 00:33.10",
+          "spokenText": "表面看起来你一点儿也不慌乱",
+          "observedEffect": "人物头顶后方超大弧形半透明衬线字「临危不乱」+ 胸前鹅黄高亮主句"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "backdrop_arc_serif",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "depth_text_behind_head",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": true,
+        "sfxHint": "whoosh_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 1.5, "maxDurationSec": 3.0, "cooldownSec": 10 }
+    },
+    {
+      "ruleId": "rule_vertical_numeral_enum",
+      "triggerType": "number_stat",
+      "when": "口播顺次报数或列举时间/维度序列（如“1、2、3、4”或“现在、过去、将来”）",
+      "why": "右侧柔雾幕布逐拍下落斜体大数字，强化节奏递进感与视觉秩序",
+      "referenceExamples": [
+        {
+          "timecode": "00:39.30 - 00:40.43",
+          "spokenText": "比如说一二三四",
+          "observedEffect": "右侧柔雾渐变幕布 + 超大斜体衬线数字 1/2/3/4 由大到小逐拍垂直弹出"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "right_mist_vertical_numerals",
+        "highlightKeywords": false,
+        "sfxHint": "pop_sequence"
+      },
+      "pacingConstraints": { "minDurationSec": 1.0, "maxDurationSec": 2.5, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_antonym_typographic_morph",
+      "triggerType": "contrast_turn",
+      "when": "出现成对反义词或强对比维度（大与小、长与短、高与矮、快与慢）",
+      "why": "直接用文字自身的缩放、拉伸、压扁和空间位置演绎语义，极具网感与专业设计张力",
+      "referenceExamples": [
+        {
+          "timecode": "00:40.43 - 00:43.80",
+          "spokenText": "大与小，长与短，高与矮",
+          "observedEffect": "大放大变黄 vs 小缩小；左右暗角压暗 + 左「长」纵向拉长 vs 右「短」横向压扁；「高」跃至左上高处"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "contrast_morph_pair",
+        "cameraPresetId": null,
+        "transitionPresetId": "antonym_vignette_focus",
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": true,
+        "sfxHint": "pop_contrast"
+      },
+      "pacingConstraints": { "minDurationSec": 1.2, "maxDurationSec": 3.5, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_interactive_outro_question",
+      "triggerType": "cta_ending",
+      "when": "片尾 1~2 秒口播轻巧反问互动（如“怎么样？学会了吗？”）",
+      "why": "不切黑屏片尾直接实拍收尾，配胸前大字互动反问，最大化完播率与评论互动率",
+      "referenceExamples": [
+        {
+          "timecode": "00:53.68 - 00:54.68",
+          "spokenText": "怎么样学会了吗",
+          "observedEffect": "保持左上书签与自然实拍微笑，胸前错落弹出大白粗体「怎么样？」+ 右下小字「学会了吗」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "full_live_action_priority",
+        "visualLayoutId": "bookmark_kinetic_stage",
+        "highlightKeywords": true,
+        "sfxHint": "pop_outro"
+      },
+      "pacingConstraints": { "minDurationSec": 1.0, "maxDurationSec": 2.5, "cooldownSec": 40 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 2.6,
+    "hookWindowSec": 3.2,
+    "maxSimultaneousOverlays": 2,
+    "notes": "全程由左上角荧光黄笔刷书签稳住主线，不放厚重白板卡片；95% 保留实拍人物与手势，在每章总结句留出 2~3 秒简洁实拍缓冲，片尾以自然互动反问收束。"
+  }
+}

@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node & Remotion
+node_modules/
+remotion-studio/node_modules/
+remotion-studio/out/
+remotion-studio/build/
+hyperframes-lab/node_modules/
+
+# Runtime workspace artifacts & media (never commit raw footage or private portraits)
+workspace/refs/*
+!workspace/refs/.gitkeep
+workspace/projects/*
+!workspace/projects/.gitkeep
+remotion-studio/public/media/*
+!remotion-studio/public/media/.gitkeep
+
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
