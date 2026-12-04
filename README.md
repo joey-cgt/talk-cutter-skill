@@ -35,6 +35,10 @@ flowchart LR
   - **增量缓存索引**：支持视频 + 图片、横竖屏混杂、杂乱文件名的 B-roll 素材目录；首次自动抽代表帧+多模态打标持久化至 `broll-index.json`，后续复用秒级选片。
   - **混合自适应呈现**：竖屏 B-roll 自动全屏切镜（保留人声 + 9:16 安全区字幕 + 左上常驻书签）；横屏 16:9 与静态图片自动转为无损圆角插窗（`top_card_with_pip` / `floating_window`）+ Ken Burns 缓动。
   - **专业节奏与审批流**：与模板包装互斥仲裁（大结构锚点走模板，具象场景/案例走 B-roll）、单段 `1.5~4s`、全片 `20%~35%`、单片防重、静音卡词边界、宁缺毋滥+自动输出素材缺口清单、默认先出分镜表审批再按需预裁转码出片。
+- **自动口播音效库、语义索引与多轨混音（NEW）**
+  - **一键波形切分与增量入库**：`scripts/build_sfx_library.py` 支持从合集音频 + 顺序清单自动两阶段波形切分、活跃 RMS 归一化（`-16 dBFS` / 峰值 `-1.5 dBFS`）、`5ms` 防爆音淡入淡出并导出 44.1kHz 16-bit WAV，同时支持单条新音效增量入库与关键词检索。
+  - **AI 双索引 + Remotion 精准卡点**：自动生成 `sfx-index.json` + `sfx-catalog.md`；Remotion `SfxTrack` 支持 `start` / `peak`（按 `peakOffsetSec` 自动前移起播）双卡点模式与 `80ms` 防截断淡出。
+  - **标准克制档默认启用**：遵循 [sfx-planning-guide.md](./.agents/skills/talk-cutter/references/sfx-planning-guide.md)（视觉事件优先 + 情绪点缀、间距 `≥ 2s`、按模板气质自动过滤风格，并在 `storyboard.md` 输出音效时间表）。
 - **内置抖音 / 小红书 9:16（1080×1920）双平台安全区规范**
   - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：主字幕采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏），单行优先（≤ 13 字），双行上限且禁止孤儿字。
 - **纯本地 CPU 即可运行**：无 NVIDIA 独显环境下也可本地运行 `Qwen3-ASR-0.6B` + `Qwen3-ForcedAligner-0.6B`（默认走 ModelScope 国内高速源并自动缓存，提供逐字稿/SRT 时约 25 秒完成 1 分钟音频精准对齐）。
@@ -139,6 +143,7 @@ Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人�
 | [scripts/plan_builder.py](./scripts/plan_builder.py) | 合并 `meta.json`、`alignment.json` 与指定模板生成初始 Remotion `props.json` | `python scripts/plan_builder.py --meta ... --alignment ... --template templates/cream-knowledge-host/style-spec.json --video-src media/input.mp4 --out props.json` |
 | [scripts/index_broll.py](./scripts/index_broll.py) | 混合 B-roll 文件夹增量扫描、代表帧网格图生成与语义标签持久化缓存 | `python scripts/index_broll.py --broll-dir "<B-roll路径>"` |
 | [scripts/prepare_broll.py](./scripts/prepare_broll.py) | 仅对分镜选中的 B-roll 按需裁剪、静音并转为 CFR H.264，自动回写 `props.json` | `python scripts/prepare_broll.py --props props.json --project-slug demo` |
+| [scripts/build_sfx_library.py](./scripts/build_sfx_library.py) | 音效合集波形自动切分、归一化、单条增量入库、双索引生成与关键词检索 | `python scripts/build_sfx_library.py split --audio "<合集音频>" --manifest "<清单txt>"` |
 | [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装与 B-roll 触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
 
 ---
@@ -153,6 +158,7 @@ talk-cutter-skill/
 │       ├── safe-zone-spec.md           # 9:16 抖音/小红书安全区与单/双行字幕规范
 │       ├── template-extraction-guide.md# 五大视觉维度拆解与模板验收门禁
 │       ├── broll-planning-guide.md     # 自动 B-roll 索引、选片、节奏与审批规范
+│       ├── sfx-planning-guide.md       # 自动音效编排、模板选声、卡点对齐与混音规范
 │       └── production-constraints.md   # 编码、对齐、音轨、双层 QA 硬约束
 ├── scripts/                            # Python 音视频采集、对齐、抽帧与质检脚本
 ├── schemas/                            # packaging-template & timeline-plan JSON Schema

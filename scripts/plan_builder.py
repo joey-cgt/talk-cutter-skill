@@ -61,6 +61,7 @@ def main() -> None:
         "cameraMotions": [],
         "visualCards": [],
         "transitions": [],
+        "sfxCues": [],
     }
 
     out_path = Path(args.out).resolve()

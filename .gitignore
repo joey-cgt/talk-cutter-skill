@@ -20,6 +20,8 @@ workspace/projects/*
 workspace/broll_indexes/
 remotion-studio/public/media/*
 !remotion-studio/public/media/.gitkeep
+remotion-studio/public/sfx/*
+!remotion-studio/public/sfx/.gitkeep
 
 *.mp4
 *.mov

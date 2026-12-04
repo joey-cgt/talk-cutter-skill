@@ -5,6 +5,7 @@ import { CalloutOverlay } from '../components/CalloutOverlay';
 import { CameraMotion } from '../components/CameraMotion';
 import { CreamStageRenderer } from '../components/CreamStageRenderer';
 import { EditorialStageRenderer } from '../components/EditorialStageRenderer';
+import { SfxTrack } from '../components/SfxTrack';
 import { SubtitleTrack } from '../components/SubtitleTrack';
 import { TransitionEffect } from '../components/TransitionEffect';
 import { VisualCard } from '../components/VisualCard';
@@ -25,6 +26,9 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
           <Audio src={staticFile(plan.video.src)} />
         </Sequence>
       ) : null}
+
+      {/* 0.5. 多轨自动音效层（支持 start/peak 卡点对齐与防截断平滑淡出） */}
+      {plan.sfxCues && plan.sfxCues.length > 0 ? <SfxTrack cues={plan.sfxCues} /> : null}
 
       {/* 1. 主视频与运镜动效层 */}
       <Sequence from={0} durationInFrames={mediaFrames}>

@@ -145,6 +145,28 @@
           "reason": { "type": "string" }
         }
       }
+    },
+    "sfxCues": {
+      "type": "array",
+      "description": "自动编排的多轨音效层（引用 remotion-studio/public/sfx/ 中归一化 WAV，支持 start/peak 卡点对齐）",
+      "items": {
+        "type": "object",
+        "required": ["id", "sfxId", "src", "atSec"],
+        "properties": {
+          "id": { "type": "string" },
+          "sfxId": { "type": "string" },
+          "src": { "type": "string" },
+          "atSec": { "type": "number" },
+          "alignMode": { "type": "string", "enum": ["start", "peak"] },
+          "peakOffsetSec": { "type": "number" },
+          "volume": { "type": "number", "minimum": 0, "maximum": 1.5 },
+          "playbackRate": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "maxDurationSec": { "type": "number" },
+          "category": { "type": "string" },
+          "bindTo": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
     }
   }
 }

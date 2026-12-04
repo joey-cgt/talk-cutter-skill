@@ -240,6 +240,29 @@ export interface BrollClipItem {
   reason?: string;
 }
 
+export interface SfxCueItem {
+  id: string;
+  /** 对应 remotion-studio/public/sfx/sfx-index.json 中的音效 ID */
+  sfxId: string;
+  /** Remotion public/ 相对路径，例如 sfx/19_quick_whoosh_shua.wav */
+  src: string;
+  /** 目标卡点时间（秒） */
+  atSec: number;
+  /** start: 音效起音对齐 atSec；peak: 音效峰值 peakOffsetSec 对齐 atSec（自动前移起播） */
+  alignMode?: 'start' | 'peak';
+  /** 峰值偏移（秒），与 alignMode='peak' 配合使用 */
+  peakOffsetSec?: number;
+  /** 线性音量系数（默认 0.38，建议范围 0.25~0.50 以免压过口播人声） */
+  volume?: number;
+  playbackRate?: number;
+  /** 可选最大播放时长（秒），截断末尾自动做 80ms 平滑淡出防爆音 */
+  maxDurationSec?: number;
+  category?: string;
+  /** 绑定的视觉元素或语义节点，例如 editorial:ch1 / transition:t1 */
+  bindTo?: string;
+  reason?: string;
+}
+
 export interface TimelinePlan {
   planVersion: string;
   templateId: string;
@@ -261,4 +284,5 @@ export interface TimelinePlan {
   creamStages?: CreamStageItem[];
   editorialStages?: EditorialStageItem[];
   brollClips?: BrollClipItem[];
+  sfxCues?: SfxCueItem[];
 }
