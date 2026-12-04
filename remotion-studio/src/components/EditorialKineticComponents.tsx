@@ -9,13 +9,12 @@ import {
 import { ArcText } from './CreamStyleComponents';
 
 /**
- * 高定杂志动态排版流（editorial-kinetic-serif）专属可复用组件库
- * 沉淀自高定杂志动态排版口播参考模板：
+ * 高定杂志动态排版流（editorial-kinetic-serif）专属可复用组件库：
  *  1. 左上角常驻荧光黄笔刷底纹章节书签（PersistentChapterBookmark）
  *  2. 胸前超大斜体衬线序号 + 宋体章节入场标题（EditorialChapterIntro）
  *  3. 双肩左右倾斜 *标签（ShoulderSparkTags）
  *  4. 竖排/弧形半透明杂志景深大宋体（BackdropEditorialText）
- *  5. 右侧柔雾竖排衬线大数字 1/2/3/4（VerticalNumeralColumn）
+ *  5. 右侧柔雾「斜体序号 + 关键词」逐拍高亮竖列（VerticalNumeralColumn；纯报数特例支持 1/2/3/4）
  *  6. 对比反义词字形变形排版（ContrastMorphPair：如 长/短、大/小）
  *  7. 胸前关键词鹅黄高亮 + 日系杂志引号金句字幕（EditorialKineticCaption）
  */
@@ -291,9 +290,9 @@ export const BackdropEditorialText: React.FC<{
   );
 };
 
-/** 5. 右侧柔雾幕布 + 逐拍下落超大斜体衬线数字（1 / 2 / 3 / 4） */
+/** 5. 右侧柔雾幕布 + 逐拍点亮杂志风「斜体序号 + 关键词」竖列（纯报数时可仅显示数字；排比/分点必带 text 关键词） */
 export const VerticalNumeralColumn: React.FC<{
-  items: Array<{ label: string; appearAtSec: number }>;
+  items: Array<{ label: string; text?: string; appearAtSec: number }>;
   startSec: number;
   endSec: number;
 }> = ({ items, startSec, endSec }) => {
@@ -302,50 +301,130 @@ export const VerticalNumeralColumn: React.FC<{
   const nowSec = frame / fps;
   if (nowSec < startSec || nowSec >= endSec) return null;
 
+  const hasKeywords = items.some((it) => Boolean(it.text && it.text.trim().length > 0));
+  const maxKeywordLen = items.reduce((m, it) => Math.max(m, (it.text || '').trim().length), 0);
+  const keywordFontSize = maxKeywordLen >= 4 ? 34 : maxKeywordLen === 3 ? 38 : 42;
+  const labelFontSize = maxKeywordLen >= 4 ? 40 : 44;
+
+  // 当前正在讲的最新一项（用于鹅黄高亮点亮）
+  let activeIdx = -1;
+  items.forEach((it, idx) => {
+    if (nowSec >= it.appearAtSec) activeIdx = idx;
+  });
+
+  const framesLeft = Math.max(0, Math.round(endSec * fps) - frame);
+  const exitFade = interpolate(framesLeft, [0, 5], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
-    <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      {/* 右侧半透明灰白柔雾幕布 */}
+    <AbsoluteFill style={{ pointerEvents: 'none', opacity: exitFade }}>
+      {/* 右侧半透明柔雾渐变幕布（仅轻柔托底右侧竖列，不覆盖人物面部） */}
       <div
         style={{
           position: 'absolute',
           top: 0,
           bottom: 0,
           right: 0,
-          width: '36%',
-          background: 'linear-gradient(90deg, rgba(168,176,170,0) 0%, rgba(168,176,170,0.74) 40%, rgba(168,176,170,0.88) 100%)',
+          width: hasKeywords ? '34%' : '30%',
+          background:
+            'linear-gradient(90deg, rgba(168,176,170,0) 0%, rgba(168,176,170,0.58) 44%, rgba(168,176,170,0.82) 100%)',
         }}
       />
+      {/* 置于画面右上方（Y ≈ 19%~40%），既避开近景人脸，又完全位于抖音/小红书右侧互动栏（Y ≥ 45%）之上 */}
       <div
         style={{
           position: 'absolute',
-          top: '22%',
-          right: '18%',
+          top: hasKeywords ? '19%' : '21%',
+          right: hasKeywords ? '5.5%' : '12%',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          gap: 24,
+          alignItems: hasKeywords ? 'stretch' : 'center',
+          gap: hasKeywords ? 18 : 22,
         }}
       >
         {items.map((it, idx) => {
           if (nowSec < it.appearAtSec) return null;
           const lFrame = Math.max(0, frame - Math.round(it.appearAtSec * fps));
-          const pop = spring({ frame: lFrame, fps, config: { damping: 14, stiffness: 220 } });
-          const fontSize = Math.max(72, 148 - idx * 20);
+          const pop = spring({ frame: lFrame, fps, config: { damping: 15, stiffness: 230 } });
+          const isActive = idx === activeIdx;
+
+          if (!hasKeywords) {
+            const fontSize = Math.max(72, 148 - idx * 20);
+            return (
+              <div
+                key={idx}
+                style={{
+                  fontFamily: 'Georgia, "Times New Roman", serif',
+                  fontStyle: 'italic',
+                  fontSize,
+                  lineHeight: 0.95,
+                  color: '#FFFFFF',
+                  opacity: pop,
+                  transform: `translateY(${(1 - pop) * -24}px)`,
+                  textShadow: '0 8px 24px rgba(0,0,0,0.38)',
+                }}
+              >
+                {it.label}
+              </div>
+            );
+          }
+
           return (
             <div
               key={idx}
               style={{
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                fontStyle: 'italic',
-                fontSize,
-                lineHeight: 0.95,
-                color: '#FFFFFF',
-                opacity: pop,
-                transform: `translateY(${(1 - pop) * -24}px)`,
-                textShadow: '0 8px 24px rgba(0,0,0,0.38)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                opacity: pop * (isActive ? 1 : 0.78),
+                transform: `translateX(${(1 - pop) * 28}px) scale(${isActive ? 1.05 : 0.97})`,
+                transformOrigin: 'right center',
+                padding: '9px 18px 9px 12px',
+                borderRadius: 14,
+                backgroundColor: isActive ? 'rgba(28, 25, 23, 0.62)' : 'rgba(28, 25, 23, 0.30)',
+                boxShadow: isActive ? '0 10px 26px rgba(0,0,0,0.28)' : 'none',
               }}
             >
-              {it.label}
+              <span
+                style={{
+                  width: isActive ? 5 : 3,
+                  height: Math.round(keywordFontSize * 0.82),
+                  borderRadius: 3,
+                  backgroundColor: isActive ? '#F8E378' : 'rgba(255,255,255,0.52)',
+                  flexShrink: 0,
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: 'Georgia, "Times New Roman", serif',
+                  fontStyle: 'italic',
+                  fontWeight: 700,
+                  fontSize: labelFontSize,
+                  lineHeight: 1,
+                  color: isActive ? '#F8E378' : 'rgba(255,255,255,0.88)',
+                  textShadow: '0 3px 10px rgba(0,0,0,0.42)',
+                }}
+              >
+                {it.label}
+              </span>
+              <span
+                style={{
+                  fontFamily: FONT_SERIF,
+                  fontWeight: 900,
+                  fontSize: keywordFontSize,
+                  lineHeight: 1.1,
+                  letterSpacing: '0.06em',
+                  whiteSpace: 'nowrap',
+                  color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.92)',
+                  WebkitTextStroke: '1.8px rgba(28,25,23,0.72)',
+                  paintOrder: 'stroke fill',
+                  textShadow: '0 3px 12px rgba(0,0,0,0.45)',
+                }}
+              >
+                {it.text}
+              </span>
             </div>
           );
         })}

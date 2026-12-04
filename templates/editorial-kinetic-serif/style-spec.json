@@ -186,9 +186,9 @@
       },
       {
         "id": "right_mist_vertical_numerals",
-        "description": "右侧柔雾幕布 + 逐拍下落由大到小的超大斜体衬线数字 1/2/3/4",
+        "description": "右侧柔雾幕布 + 右上方安全区(Y≈19%~40%)逐拍点亮「斜体序号 + 2~4字关键词」竖列（当前项鹅黄高亮、已讲项微暗；仅口播逐字报数时允许省略 text 显示纯数字 1/2/3/4）",
         "layoutType": "bullet_list_card",
-        "regionPct": { "x": 62, "y": 20, "w": 32, "h": 54 }
+        "regionPct": { "x": 66, "y": 19, "w": 29, "h": 24 }
       },
       {
         "id": "bookmark_kinetic_stage",
@@ -368,13 +368,13 @@
     {
       "ruleId": "rule_vertical_numeral_enum",
       "triggerType": "number_stat",
-      "when": "口播顺次报数或列举时间/维度序列（如“1、2、3、4”或“现在、过去、将来”）",
-      "why": "右侧柔雾幕布逐拍下落斜体大数字，强化节奏递进感与视觉秩序",
+      "when": "口播顺序列举 3~4 个排比短语/维度/要点（如“有汗水、有收获、有坚持、也有成长”），或口播逐字报数（“一二三四”）",
+      "why": "右侧柔雾幕布逐拍点亮「斜体序号 + 2~4字精炼关键词」（当前项鹅黄高亮、已讲项沉淀），强化结构秩序与节奏递进；严禁对非报数排比只弹空数字",
       "referenceExamples": [
         {
           "timecode": "00:39.30 - 00:40.43",
           "spokenText": "比如说一二三四",
-          "observedEffect": "右侧柔雾渐变幕布 + 超大斜体衬线数字 1/2/3/4 由大到小逐拍垂直弹出"
+          "observedEffect": "纯报数特例：右侧柔雾渐变幕布 + 超大斜体衬线数字 1/2/3/4 逐拍弹出；复刻排比/要点列举时 numeralItems 必须携带 2~4 字 text 关键词（如 01 汗水 / 02 收获 / 03 坚持 / 04 成长）"
         }
       ],
       "effects": {
@@ -383,10 +383,10 @@
         "transitionPresetId": null,
         "portraitEffectId": "full_live_action_priority",
         "visualLayoutId": "right_mist_vertical_numerals",
-        "highlightKeywords": false,
+        "highlightKeywords": true,
         "sfxHint": "pop_sequence"
       },
-      "pacingConstraints": { "minDurationSec": 1.0, "maxDurationSec": 2.5, "cooldownSec": 8 }
+      "pacingConstraints": { "minDurationSec": 1.2, "maxDurationSec": 4.5, "cooldownSec": 8 }
     },
     {
       "ruleId": "rule_antonym_typographic_morph",

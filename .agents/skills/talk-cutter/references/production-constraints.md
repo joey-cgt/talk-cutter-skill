@@ -39,3 +39,4 @@
 1. **前置构图采样**：动工排分镜前，先对原片抽样查看，实测人物面部 Y 区间与 `faceFocusY`（例如近景半身人物脸部偏上时 `faceFocusY = 18%~20%`），严禁盲套默认坐标导致圆形画中画切头或顶部卡片压脸。
 2. **渲染前 Preflight 静帧预检**：全量渲染 MP4 前，先执行一次 `npx remotion bundle src/index.ts --out-dir=build` 复用静态 bundle（避免每张静帧重复拷贝 `public/` 大视频），再用 `npx remotion still build TalkingHeadVideo ...` 渲染 **3~5 张核心状态静帧**（痛点圆框、总纲、最满板书/书签+字幕、片尾卡），用 `read_file` 逐帧目视确认无遮脸、无重叠、双行字幕未掉出安全区，再启动全量渲染。
 3. **渲染后全片自动 QA 巡检**：成片渲染完毕后，必须运行 `scripts/verify_render.py` 生成全部包装触发点的 QA 网格图并用 `read_file` 逐张核验；凡发现间距触碰（如白板下缘靠近 PIP 弧形字、弹幕擦过发顶）、浅色/白色服装叠白字对比度不足（需补深炭黑描边与柔和暗雾背衬），必须微调重渲并二次核验通过后再交付。
+4. **语义列举禁放“空数字”（导演排表硬规则）**：在 `editorial-kinetic-serif` 中调用 `vertical_numerals`（`VerticalNumeralColumn`）时，若口播是在列举排比短语、方法要点或维度（而非逐字念出“一、二、三、四”），每个 `numeralItems` **必须同时提供 `label`（如 `01`）与 2~4 字精炼 `text` 关键词（如 `汗水`、`收获`）**，通过逐拍鹅黄高亮强化语义承接，绝不能在非报数语境下只弹裸数字 `1 / 2 / 3 / 4`。

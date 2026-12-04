@@ -210,8 +210,8 @@ export interface EditorialStageItem {
   backdropMode?: 'top_arc' | 'side_vertical';
   backdropText?: string;
   backdropRightText?: string;
-  /** vertical_numerals */
-  numeralItems?: Array<{ label: string; appearAtSec: number }>;
+  /** vertical_numerals: 除字面报数外，排比/分点必须附带 2~4 字短关键词 text */
+  numeralItems?: Array<{ label: string; text?: string; appearAtSec: number }>;
   /** contrast_morph */
   leftWord?: string;
   rightWord?: string;
