@@ -304,8 +304,13 @@ export const VerticalNumeralColumn: React.FC<{
 
   const hasKeywords = items.some((it) => Boolean(it.text && it.text.trim().length > 0));
   const maxKeywordLen = items.reduce((m, it) => Math.max(m, (it.text || '').trim().length), 0);
-  const keywordFontSize = maxKeywordLen >= 4 ? 34 : maxKeywordLen === 3 ? 38 : 42;
-  const labelFontSize = maxKeywordLen >= 4 ? 40 : 44;
+  const count = Math.max(1, items.length);
+
+  // 根据条目数与字数自适应大号杂志排版尺寸，纵跨 Y ≈ 16.5%~67% 视觉气场区
+  const isDense = count >= 5;
+  const labelFontSize = isDense ? 66 : 86;
+  const keywordFontSize =
+    maxKeywordLen >= 4 ? (isDense ? 40 : 48) : maxKeywordLen === 3 ? (isDense ? 46 : 56) : isDense ? 54 : 64;
 
   // 当前正在讲的最新一项（用于鹅黄高亮点亮）
   let activeIdx = -1;
@@ -321,38 +326,39 @@ export const VerticalNumeralColumn: React.FC<{
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', opacity: exitFade }}>
-      {/* 右侧半透明柔雾渐变幕布（仅轻柔托底右侧竖列，不覆盖人物面部） */}
+      {/* 右侧半透明柔雾渐变幕布（托底整列大字，渐变羽化不压人物面部） */}
       <div
         style={{
           position: 'absolute',
           top: 0,
           bottom: 0,
           right: 0,
-          width: hasKeywords ? '34%' : '30%',
+          width: hasKeywords ? '36%' : '32%',
           background:
-            'linear-gradient(90deg, rgba(168,176,170,0) 0%, rgba(168,176,170,0.58) 44%, rgba(168,176,170,0.82) 100%)',
+            'linear-gradient(90deg, rgba(152,162,156,0) 0%, rgba(152,162,156,0.52) 40%, rgba(132,142,136,0.82) 100%)',
         }}
       />
-      {/* 置于画面右上方（Y ≈ 19%~40%），既避开近景人脸，又完全位于抖音/小红书右侧互动栏（Y ≥ 45%）之上 */}
+      {/* 固定槽位纵跨 Y = 16.5% ~ 67%（高约 970px），逐拍弹出不跳动，横向避开近景人脸 */}
       <div
         style={{
           position: 'absolute',
-          top: hasKeywords ? '19%' : '21%',
-          right: hasKeywords ? '5.5%' : '12%',
+          top: hasKeywords ? '16.5%' : '18%',
+          height: hasKeywords ? '50.5%' : '52%',
+          right: hasKeywords ? '4.2%' : '10%',
           display: 'flex',
           flexDirection: 'column',
+          justifyContent: 'space-between',
           alignItems: hasKeywords ? 'stretch' : 'center',
-          gap: hasKeywords ? 18 : 22,
         }}
       >
         {items.map((it, idx) => {
-          if (nowSec < it.appearAtSec) return null;
-          const lFrame = Math.max(0, frame - Math.round(it.appearAtSec * fps));
-          const pop = spring({ frame: lFrame, fps, config: { damping: 15, stiffness: 230 } });
+          const isVisible = nowSec >= it.appearAtSec;
+          const lFrame = isVisible ? Math.max(0, frame - Math.round(it.appearAtSec * fps)) : 0;
+          const pop = isVisible ? spring({ frame: lFrame, fps, config: { damping: 15, stiffness: 220 } }) : 0;
           const isActive = idx === activeIdx;
 
           if (!hasKeywords) {
-            const fontSize = Math.max(72, 148 - idx * 20);
+            const fontSize = Math.max(88, 168 - idx * 18);
             return (
               <div
                 key={idx}
@@ -362,7 +368,7 @@ export const VerticalNumeralColumn: React.FC<{
                   fontSize,
                   lineHeight: 0.95,
                   color: '#FFFFFF',
-                  opacity: pop,
+                  opacity: isVisible ? pop : 0,
                   transform: `translateY(${(1 - pop) * -24}px)`,
                   textShadow: '0 8px 24px rgba(0,0,0,0.38)',
                 }}
@@ -377,55 +383,67 @@ export const VerticalNumeralColumn: React.FC<{
               key={idx}
               style={{
                 display: 'flex',
+                flexDirection: 'row',
                 alignItems: 'center',
-                gap: 12,
-                opacity: pop * (isActive ? 1 : 0.78),
-                transform: `translateX(${(1 - pop) * 28}px) scale(${isActive ? 1.05 : 0.97})`,
+                gap: 14,
+                minWidth: 214,
+                opacity: isVisible ? pop * (isActive ? 1 : 0.8) : 0,
+                transform: `translateX(${(1 - pop) * 34}px) scale(${isActive ? 1.05 : 0.97})`,
                 transformOrigin: 'right center',
-                padding: '9px 18px 9px 12px',
-                borderRadius: 14,
-                backgroundColor: isActive ? 'rgba(28, 25, 23, 0.62)' : 'rgba(28, 25, 23, 0.30)',
-                boxShadow: isActive ? '0 10px 26px rgba(0,0,0,0.28)' : 'none',
+                padding: isDense ? '12px 22px 12px 16px' : '16px 26px 16px 18px',
+                borderRadius: 20,
+                backgroundColor: isActive ? 'rgba(24, 22, 20, 0.62)' : 'rgba(24, 22, 20, 0.28)',
+                boxShadow: isActive ? '0 14px 34px rgba(0,0,0,0.32)' : '0 6px 18px rgba(0,0,0,0.14)',
               }}
             >
               <span
                 style={{
-                  width: isActive ? 5 : 3,
-                  height: Math.round(keywordFontSize * 0.82),
-                  borderRadius: 3,
-                  backgroundColor: isActive ? '#F8E378' : 'rgba(255,255,255,0.52)',
+                  width: isActive ? 7 : 4,
+                  alignSelf: 'stretch',
+                  minHeight: isDense ? 96 : 120,
+                  borderRadius: 4,
+                  backgroundColor: isActive ? '#F8E378' : 'rgba(255,255,255,0.55)',
                   flexShrink: 0,
                 }}
               />
-              <span
+              <div
                 style={{
-                  fontFamily: 'Georgia, "Times New Roman", serif',
-                  fontStyle: 'italic',
-                  fontWeight: 700,
-                  fontSize: labelFontSize,
-                  lineHeight: 1,
-                  color: isActive ? '#F8E378' : 'rgba(255,255,255,0.88)',
-                  textShadow: '0 3px 10px rgba(0,0,0,0.42)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: 4,
                 }}
               >
-                {it.label}
-              </span>
-              <span
-                style={{
-                  fontFamily: FONT_SERIF,
-                  fontWeight: 900,
-                  fontSize: keywordFontSize,
-                  lineHeight: 1.1,
-                  letterSpacing: '0.06em',
-                  whiteSpace: 'nowrap',
-                  color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.92)',
-                  WebkitTextStroke: '1.8px rgba(28,25,23,0.72)',
-                  paintOrder: 'stroke fill',
-                  textShadow: '0 3px 12px rgba(0,0,0,0.45)',
-                }}
-              >
-                {it.text}
-              </span>
+                <span
+                  style={{
+                    fontFamily: 'Georgia, "Times New Roman", serif',
+                    fontStyle: 'italic',
+                    fontWeight: 700,
+                    fontSize: labelFontSize,
+                    lineHeight: 0.92,
+                    color: isActive ? '#F8E378' : 'rgba(255,255,255,0.9)',
+                    textShadow: '0 4px 14px rgba(0,0,0,0.45)',
+                  }}
+                >
+                  {it.label}
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONT_SERIF,
+                    fontWeight: 900,
+                    fontSize: keywordFontSize,
+                    lineHeight: 1.08,
+                    letterSpacing: '0.08em',
+                    whiteSpace: 'nowrap',
+                    color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.94)',
+                    WebkitTextStroke: '2.5px rgba(24,22,20,0.78)',
+                    paintOrder: 'stroke fill',
+                    textShadow: '0 4px 16px rgba(0,0,0,0.52)',
+                  }}
+                >
+                  {it.text}
+                </span>
+              </div>
             </div>
           );
         })}

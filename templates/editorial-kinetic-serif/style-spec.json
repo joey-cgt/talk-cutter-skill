@@ -186,9 +186,9 @@
       },
       {
         "id": "right_mist_vertical_numerals",
-        "description": "右侧柔雾幕布 + 右上方安全区(Y≈19%~40%)逐拍点亮「斜体序号 + 2~4字关键词」竖列（当前项鹅黄高亮、已讲项微暗；仅口播逐字报数时允许省略 text 显示纯数字 1/2/3/4）",
+        "description": "右侧柔雾幕布 + 纵跨 Y≈16.5%~67% 固定槽位大号双层「斜体序号 + 2~4字关键词」杂志竖列（当前项鹅黄高亮、已讲项微暗、逐拍不跳动；仅口播逐字报数时允许省略 text 显示纯数字 1/2/3/4）",
         "layoutType": "bullet_list_card",
-        "regionPct": { "x": 66, "y": 19, "w": 29, "h": 24 }
+        "regionPct": { "x": 74, "y": 16.5, "w": 22, "h": 50.5 }
       },
       {
         "id": "bookmark_kinetic_stage",
