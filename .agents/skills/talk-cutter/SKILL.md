@@ -16,6 +16,7 @@ description: >-
 > **必读参考文档（按需加载）**：
 > - 9:16 抖音/小红书安全区与单/双行字幕规范：[references/safe-zone-spec.md](./references/safe-zone-spec.md)
 > - 参考视频五大维度拆解与模板验收标准：[references/template-extraction-guide.md](./references/template-extraction-guide.md)
+> - 自动 B-roll 素材理解、分镜策划与混剪规范：[references/broll-planning-guide.md](./references/broll-planning-guide.md)
 > - 工具链避坑与工程硬约束：[references/production-constraints.md](./references/production-constraints.md)
 
 ---
@@ -76,20 +77,24 @@ description: >-
 3. **高精度字词级对齐**
    - 若用户提供 `字幕.srt` 或逐字稿：先提取纯净文本，再运行 `align_audio.py --text-file ... --model-source modelscope`，实现**零错别字 + 毫秒级对齐**。
    - 若无文稿：先跑 `Qwen3-ASR + Qwen3-ForcedAligner`，**务必人工或语义复核一遍专业名词同音字**后再锁死字幕文本。
-4. **生成分镜导演表与 `props.json`**
+4. **（可选）B-roll 素材库增量索引与语义选片**
+   - 当用户同时指定了 B-roll 素材文件夹路径时，按 [references/broll-planning-guide.md](./references/broll-planning-guide.md) 执行：
+     - 运行 `index_broll.py --broll-dir "<路径>"` 增量扫描并复用持久化缓存；对未打标素材浏览网格图并用 `--apply-tags` 写入语义标签。
+     - 结合口播文稿与模板规则策划 `brollClips`（遵循互斥优先、混合自适应呈现、单段 `1.5~4s` / 全片 `20%~35%` / 单片防重 / 静音卡词边界 / 宁缺毋滥+缺口清单）。
+5. **生成分镜导演表与 `props.json`（含 B-roll 时默认先审批）**
    - 严格遵循模板的 `semanticRules`（When & Why）与 `rhythmProfile`（高密包装与纯净实拍留白交替），并强制执行 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的**抖音/小红书安全区与单/双行字幕规范**。
-   - 输出人类可读的 `workspace/projects/<proj>/storyboard.md` 与 Remotion 渲染输入 `workspace/projects/<proj>/props.json`。
+   - 输出人类可读的 `workspace/projects/<proj>/storyboard.md`（含 B-roll 选片理由、缩略图路径与缺口清单）与 `workspace/projects/<proj>/props.json`。
+   - **审批门禁**：若本次含 B-roll 混剪且用户未明确要求“直接出片”，先展示分镜表供用户确认或微调选片，确认后再执行按需预处理与渲染。
+   - 若含 B-roll，运行 `prepare_broll.py --props ... --project-slug <proj>` 仅对最终选中的几段素材按需裁剪静音并转为 CFR H.264。
    - 若模板含片尾头像关注卡且用户未单独给头像，可自动从原片微笑正脸帧裁切 `512×512` 头像至 `remotion-studio/public/media/` 并目视核验。
-5. **Preflight 关键帧预检（全量渲染前必做）**
-   - 先在 `remotion-studio/` 运行 `npm run typecheck`，再使用 `npx remotion still` 渲染 **3~5 张最具代表性的状态静帧**（痛点圆框、总纲花字、最满的板书+PIP、片尾卡）。
-   - 用 `read_file` 逐张目视检查：人脸是否居中、文字是否遮脸/撞边、双行字幕是否掉入底部 25% 危险区、右侧是否撞进点赞栏。发现问题立刻调样式，**预检全过再全量渲染**。
-6. **全量渲染成片**
-   ```powershell
-   Set-Location remotion-studio
-   npx remotion render src/index.ts TalkingHeadVideo "../workspace/projects/<proj>/out/<name>.mp4" --props="../workspace/projects/<proj>/props.json" --codec=h264 --crf=18 --pixel-format=yuv420p
+6. **Preflight 关键帧预检（全量渲染前必做）**
+   - 先在 `remotion-studio/` 运行 `npm run typecheck` 与单次 `npx remotion bundle src/index.ts --out-dir=build`，再使用 `npx remotion still build` 渲染 **3~5 张最具代表性的状态静帧**（含至少 1~2 张 B-roll 呈现帧、核心板书/书签+双行字幕帧、片尾卡）。
+   - 用 `read_file` 逐张目视检查：人脸是否居中、文字是否遮脸/撞边、B-roll 横竖屏是否无损裁切且不挡字幕、双行字幕是否掉入底部 25% 危险区、右侧是否撞进点赞栏。发现问题立刻调样式，**预检全过再全量渲染**。
+7. **全量渲染成片与全片自动视觉 QA 终检**
+   ```bash
+   cd remotion-studio
+   npx remotion render build TalkingHeadVideo "../workspace/projects/<proj>/out/<name>.mp4" --props="../workspace/projects/<proj>/props.json" --codec=h264 --crf=18 --pixel-format=yuv420p
+   cd ..
+   python scripts/verify_render.py --video "workspace/projects/<proj>/out/<name>.mp4" --plan "workspace/projects/<proj>/props.json" --out-dir "workspace/projects/<proj>/qa"
    ```
-7. **全片自动视觉 QA 终检与交付**
-   ```powershell
-   .venv\Scripts\python.exe scripts\verify_render.py --video "workspace/projects/<proj>/out/<name>.mp4" --plan "workspace/projects/<proj>/props.json" --out-dir "workspace/projects/<proj>/qa"
-   ```
-   - 逐张阅读生成的 `qa/qa_sheets/sheet_*.jpg` 巡检全部触发点；若发现任何文字触碰、越界或遮挡，修复后重新渲染并复检，**全部达标后再交付成片路径、分镜表与 QA 网格图请用户验收**。
+   - 逐张阅读生成的 `qa/qa_sheets/sheet_*.jpg` 巡检全部包装与 B-roll 触发点；若发现任何文字触碰、越界或遮挡，修复后重新渲染并复检，**全部达标后再交付成片路径、分镜表与 QA 网格图请用户验收**。

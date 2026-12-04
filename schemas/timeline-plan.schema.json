@@ -121,6 +121,30 @@
           "durationSec": { "type": "number" }
         }
       }
+    },
+    "brollClips": {
+      "type": "array",
+      "description": "自动策划与选片的 B-roll 素材轨道（由 prepare_broll.py 按需预裁转码）",
+      "items": {
+        "type": "object",
+        "required": ["id", "src", "mediaType", "startSec", "endSec", "presentation"],
+        "properties": {
+          "id": { "type": "string" },
+          "assetId": { "type": "string" },
+          "sourceAbsPath": { "type": "string" },
+          "src": { "type": "string" },
+          "mediaType": { "type": "string", "enum": ["video", "image"] },
+          "orientation": { "type": "string", "enum": ["portrait", "landscape", "square"] },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "trimStartSec": { "type": "number" },
+          "presentation": { "type": "string", "enum": ["fullscreen", "top_card_with_pip", "floating_window"] },
+          "kenBurns": { "type": "string", "enum": ["zoom_in", "zoom_out", "pan_left", "pan_right", "none"] },
+          "transition": { "type": "string", "enum": ["cut", "fade", "zoom_pop"] },
+          "captionBadge": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
     }
   }
 }

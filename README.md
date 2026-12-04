@@ -31,6 +31,10 @@ flowchart LR
   | :--- | :--- | :--- | :--- |
   | [`cream-knowledge-host`](./templates/cream-knowledge-host/template.md) | 奶油知性“小黑板课件流” | 克制细宋体底条字幕、高斯模糊超大圆角奶白板书、`❌/✅` 对比卡、虚线环圆形人物 PIP、拟物音量条/REC 框、黑底头像片尾卡 | 结构化干货笔记、避坑清单、坐姿知识口播 |
   | [`editorial-kinetic-serif`](./templates/editorial-kinetic-serif/template.md) | 高定杂志“动态排版流” | 95% 保留实拍手势、左上角常驻荧光黄笔刷书签、超大斜体衬线序号入场、无底条鹅黄高亮动效字幕、双肩 `*标签`、右侧柔雾大数字、反义词字形变形、无黑屏互动轻收尾 | 多招数快节奏教学（3~6 招）、手势丰富、时尚知性口播 |
+- **自动 B-roll 素材理解、分镜策划与自适应混剪（NEW）**
+  - **增量缓存索引**：支持视频 + 图片、横竖屏混杂、杂乱文件名的 B-roll 素材目录；首次自动抽代表帧+多模态打标持久化至 `broll-index.json`，后续复用秒级选片。
+  - **混合自适应呈现**：竖屏 B-roll 自动全屏切镜（保留人声 + 9:16 安全区字幕 + 左上常驻书签）；横屏 16:9 与静态图片自动转为无损圆角插窗（`top_card_with_pip` / `floating_window`）+ Ken Burns 缓动。
+  - **专业节奏与审批流**：与模板包装互斥仲裁（大结构锚点走模板，具象场景/案例走 B-roll）、单段 `1.5~4s`、全片 `20%~35%`、单片防重、静音卡词边界、宁缺毋滥+自动输出素材缺口清单、默认先出分镜表审批再按需预裁转码出片。
 - **内置抖音 / 小红书 9:16（1080×1920）双平台安全区规范**
   - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：主字幕采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏），单行优先（≤ 13 字），双行上限且禁止孤儿字。
 - **纯本地 CPU 即可运行**：无 NVIDIA 独显环境下也可本地运行 `Qwen3-ASR-0.6B` + `Qwen3-ForcedAligner-0.6B`（默认走 ModelScope 国内高速源并自动缓存，提供逐字稿/SRT 时约 25 秒完成 1 分钟音频精准对齐）。
@@ -113,13 +117,14 @@ cd ..
 ```
 Agent 会自动执行：采集音视频 → 镜头切分与智能抽帧 → `Qwen3-ASR + Qwen3-ForcedAligner` 字词对齐 → 逐帧分析五大包装特征与 `When & Why` 规则 → 生成 `templates/<new-id>/template.md` + `style-spec.json` + Remotion 组件 → 用测试片渲染并由你验收后正式入库。
 
-### 示例 2：指定已有模板复刻包装新口播（模式 B）
+### 示例 2：指定模板 + B-roll 素材库自动策划并复刻包装（模式 B）
 ```text
 原片路径："D:\Videos\my_talk.mp4"
 字幕文件："D:\Videos\my_talk.srt"（可选，有逐字稿可做到零错别字）
+B-roll 素材文件夹："D:\Videos\B-Roll"（可选，不传则仅做模板包装）
 请套用 editorial-kinetic-serif 模板进行口播包装剪辑
 ```
-Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人脸测距 → `Qwen3-ForcedAligner` 毫秒级对齐 → 输出分镜导演表与 `props.json` → **Preflight 静帧预检** → 全量 1080p 渲染 → 全片自动 QA 网格图巡检 → 交付最终 MP4。
+Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人脸测距 → `Qwen3-ForcedAligner` 毫秒级对齐 → B-roll 增量索引打标与语义选片 → 输出含 B-roll 选片理由、缩略图与素材缺口清单的分镜表供你确认 → 按需轻量裁剪选中 B-roll → **Preflight 静帧预检** → 全量 1080p 渲染 → 全片自动 QA 网格图巡检 → 交付最终 MP4（如希望跳过分镜确认，可在指令中加“直接出片”）。
 
 ---
 
@@ -132,7 +137,9 @@ Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人�
 | [scripts/extract_frames.py](./scripts/extract_frames.py) | 镜头突变检测 + 分层抽帧 + 自动拼装带时间码 Contact Sheet | `python scripts/extract_frames.py --video workspace/refs/demo/media/source.mp4 --out-dir workspace/refs/demo` |
 | [scripts/align_audio.py](./scripts/align_audio.py) | `Qwen3-ASR` + `Qwen3-ForcedAligner` 本地字词对齐（支持 `--text-file` 跳过 ASR） | `python scripts/align_audio.py --audio workspace/refs/demo/media/audio_16k.wav --out-dir workspace/refs/demo --model-source modelscope` |
 | [scripts/plan_builder.py](./scripts/plan_builder.py) | 合并 `meta.json`、`alignment.json` 与指定模板生成初始 Remotion `props.json` | `python scripts/plan_builder.py --meta ... --alignment ... --template templates/cream-knowledge-host/style-spec.json --video-src media/input.mp4 --out props.json` |
-| [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
+| [scripts/index_broll.py](./scripts/index_broll.py) | 混合 B-roll 文件夹增量扫描、代表帧网格图生成与语义标签持久化缓存 | `python scripts/index_broll.py --broll-dir "<B-roll路径>"` |
+| [scripts/prepare_broll.py](./scripts/prepare_broll.py) | 仅对分镜选中的 B-roll 按需裁剪、静音并转为 CFR H.264，自动回写 `props.json` | `python scripts/prepare_broll.py --props props.json --project-slug demo` |
+| [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装与 B-roll 触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
 
 ---
 
@@ -145,6 +152,7 @@ talk-cutter-skill/
 │   └── references/
 │       ├── safe-zone-spec.md           # 9:16 抖音/小红书安全区与单/双行字幕规范
 │       ├── template-extraction-guide.md# 五大视觉维度拆解与模板验收门禁
+│       ├── broll-planning-guide.md     # 自动 B-roll 索引、选片、节奏与审批规范
 │       └── production-constraints.md   # 编码、对齐、音轨、双层 QA 硬约束
 ├── scripts/                            # Python 音视频采集、对齐、抽帧与质检脚本
 ├── schemas/                            # packaging-template & timeline-plan JSON Schema

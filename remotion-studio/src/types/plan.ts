@@ -221,6 +221,25 @@ export interface EditorialStageItem {
   outroSub?: string;
 }
 
+export interface BrollClipItem {
+  id: string;
+  assetId?: string;
+  sourceAbsPath?: string;
+  /** Remotion public/ 相对路径，例如 media/broll/proj/b1.mp4 */
+  src: string;
+  mediaType: 'video' | 'image';
+  orientation?: 'portrait' | 'landscape' | 'square';
+  startSec: number;
+  endSec: number;
+  trimStartSec?: number;
+  /** 自适应呈现方式：竖屏可 fullscreen，横屏/图片优先 top_card_with_pip 或 floating_window */
+  presentation: 'fullscreen' | 'top_card_with_pip' | 'floating_window';
+  kenBurns?: 'zoom_in' | 'zoom_out' | 'pan_left' | 'pan_right' | 'none';
+  transition?: 'cut' | 'fade' | 'zoom_pop';
+  captionBadge?: string;
+  reason?: string;
+}
+
 export interface TimelinePlan {
   planVersion: string;
   templateId: string;
@@ -241,4 +260,5 @@ export interface TimelinePlan {
   transitions?: TransitionItem[];
   creamStages?: CreamStageItem[];
   editorialStages?: EditorialStageItem[];
+  brollClips?: BrollClipItem[];
 }

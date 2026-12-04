@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { BrollLayer } from '../components/BrollLayer';
 import { CalloutOverlay } from '../components/CalloutOverlay';
 import { CameraMotion } from '../components/CameraMotion';
 import { CreamStageRenderer } from '../components/CreamStageRenderer';
@@ -50,6 +51,15 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
           )}
         </CameraMotion>
       </Sequence>
+
+      {/* 1.5. 自适应 B-roll 素材层（位于主口播之上，且严格位于安全区主字幕与左上常驻进度书签之下） */}
+      {plan.brollClips && plan.brollClips.length > 0 ? (
+        <BrollLayer
+          clips={plan.brollClips}
+          mainVideoSrc={plan.video.src}
+          faceFocusY={plan.video.faceFocusY ?? 19}
+        />
+      ) : null}
 
       {/* 2. 奶油知性模板专属舞台层（黑底痛点圆框 / 奶白板书+圆形PIP / 章节模糊 / 拟物UI / 片尾关注卡） */}
       {plan.creamStages && plan.creamStages.length > 0 ? (

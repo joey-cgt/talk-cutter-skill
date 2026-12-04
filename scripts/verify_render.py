@@ -39,6 +39,11 @@ def collect_qa_timestamps(plan: dict) -> list[tuple[float, str]]:
         e = to_sec(item["endSec"])
         points.append((round(s + (e - s) * 0.68, 3), f"ed_{idx}_{item.get('kind', '')[:10]}"))
 
+    for idx, item in enumerate(plan.get("brollClips", []), start=1):
+        s = to_sec(item["startSec"])
+        e = to_sec(item["endSec"])
+        points.append((round((s + e) / 2, 3), f"broll_{idx}_{item.get('presentation', '')[:8]}"))
+
     for idx, item in enumerate(plan.get("callouts", []), start=1):
         s = to_sec(item["startSec"])
         e = to_sec(item["endSec"])

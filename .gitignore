@@ -17,6 +17,7 @@ workspace/refs/*
 !workspace/refs/.gitkeep
 workspace/projects/*
 !workspace/projects/.gitkeep
+workspace/broll_indexes/
 remotion-studio/public/media/*
 !remotion-studio/public/media/.gitkeep
 

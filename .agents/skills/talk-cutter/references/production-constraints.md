@@ -8,9 +8,9 @@
 1. **大文件不走聊天上传**：超过 20MB 的视频直接读取本机绝对路径，或让用户放入 `workspace/projects/` / `workspace/refs/`；在线链接通过 `yt-dlp` 下载最佳 `mp4`。
 2. **HEVC / VFR 必须转码再进 Remotion**：
    - 手机直出或剪映导出的 `.mp4` 常为 `hevc (H.265)` 或含残缺 VPS/SPS 帧，在 Remotion / Chromium Headless Shell 中随机寻帧极易报黑屏或帧错位。
-   - **硬约束**：`ingest_video.py` 探测 `video_codec != "h264"` 时，必须先执行：
+   - **硬约束**：`ingest_video.py` 探测 `video_codec != "h264"` 或帧率非标准整数 CFR（如 `26.824fps` VFR 手机录屏）时，必须先执行（注意 FFmpeg 9+ 使用 `-fps_mode cfr`，勿用已废弃的 `-vsync cfr`）：
      ```powershell
-     ffmpeg -y -i "<原片>" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart "remotion-studio/public/media/<name>.mp4"
+     ffmpeg -y -i "<原片>" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -r 30 -fps_mode cfr -c:a aac -b:a 192k -movflags +faststart "remotion-studio/public/media/<name>.mp4"
      ```
 
 ---
