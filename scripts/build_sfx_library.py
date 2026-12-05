@@ -458,13 +458,46 @@ def cmd_split(args: argparse.Namespace) -> None:
     print(f"[OK] 波形验收图已生成: {qa_out}")
 
 
+DEFAULT_CATEGORIES: dict[str, str] = {
+    "transition": "转场/切镜/闪回（高音闪光、唰、呼、翻页、闪回）",
+    "ui_pop": "UI 提示/知识点/文字弹出（Ding、叮叮叮、啵、鼠标单击、嘟咚、打响指、UI滑动）",
+    "emphasis_impact": "重点强调/撞击/定音（系统音、悬疑咚、碰撞、拳击砰、匕首）",
+    "suspense_tension": "悬疑/紧张/痛点铺垫（滴水、轻敲、紧张叮咚、沉重心跳、空旷咚、颤抖）",
+    "question_doubt": "疑问/困惑/设问（低声滴水、疑问啊、疑惑）",
+    "positive_reward": "肯定/正确/干货/喝彩（金币、哇呜、仙尘、喝彩、正确）",
+    "negative_fail": "错误/失落/反面案例（笛子、失落、综艺咚）",
+    "comic_variety": "综艺/卡通/尴尬/转折（弹簧拉伸、布谷鸟/不顾、卡通挤压、惊讶嚯、转晕）",
+    "camera_foley": "镜头/拟物交互（收线放大、拍照快门）",
+}
+
+
+def load_or_init_index(out_dir: Path) -> dict[str, Any]:
+    index_path = out_dir / "sfx-index.json"
+    if index_path.exists():
+        return json.loads(index_path.read_text(encoding="utf-8"))
+    now_iso = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    return {
+        "schemaVersion": "1.0.0",
+        "updatedAt": now_iso,
+        "audioSpec": {
+            "format": "wav",
+            "sampleRate": SAMPLE_RATE,
+            "bitDepth": 16,
+            "channels": CHANNELS,
+            "targetActiveRmsDb": -16.0,
+            "peakCeilingDb": -1.5,
+            "fadeMs": 5.0,
+        },
+        "categories": dict(DEFAULT_CATEGORIES),
+        "items": [],
+    }
+
+
 def cmd_add(args: argparse.Namespace) -> None:
     out_dir = Path(args.out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "sfx-index.json"
-    if not index_path.exists():
-        raise SystemExit(f"[ERROR] 未找到 {index_path}，请先执行 split 建库。")
-
-    index_data = json.loads(index_path.read_text(encoding="utf-8"))
+    index_data = load_or_init_index(out_dir)
     items: list[dict[str, Any]] = index_data.get("items", [])
     next_idx = max((int(it["index"]) for it in items), default=0) + 1
 
@@ -503,6 +536,71 @@ def cmd_add(args: argparse.Namespace) -> None:
     index_path.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "sfx-catalog.md").write_text(render_catalog_markdown(index_data), encoding="utf-8")
     print(f"[OK] 已增量入库: {sfx_id} -> {wav_path} ({stats['durationSec']:.2f}s, pk@{stats['peakOffsetSec']:.2f}s)")
+
+
+def cmd_import_dir(args: argparse.Namespace) -> None:
+    src_dir = Path(args.dir).resolve()
+    if not src_dir.is_dir():
+        raise SystemExit(f"[ERROR] 目录不存在: {src_dir}")
+    out_dir = Path(args.out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    index_path = out_dir / "sfx-index.json"
+    index_data = load_or_init_index(out_dir)
+    items: list[dict[str, Any]] = index_data.get("items", [])
+    existing_names = {it["name"].strip().lower() for it in items}
+    next_idx = max((int(it["index"]) for it in items), default=0) + 1
+
+    exts = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus"}
+    audio_files = sorted(p for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in exts)
+    if not audio_files:
+        raise SystemExit(f"[ERROR] 目录中未找到音频文件: {src_dir}")
+
+    split_csv = lambda s: [x.strip() for x in re.split(r"[、，,]+", s) if x.strip()] if s else []
+    tpl_fit = split_csv(args.template_fit) or ["cream-knowledge-host", "editorial-kinetic-serif"]
+    added = 0
+    skipped = 0
+
+    for fp in audio_files:
+        name = fp.stem.strip()
+        if name.lower() in existing_names and not args.allow_duplicate:
+            skipped += 1
+            continue
+        slug = slugify_fallback(name, next_idx)
+        sfx_id = f"sfx_{next_idx:02d}_{slug}"
+        wav_filename = f"{next_idx:02d}_{slug}.wav"
+        wav_path = out_dir / wav_filename
+
+        wav_raw = decode_audio_f32(fp, sr=SAMPLE_RATE, channels=CHANNELS)
+        trimmed = trim_single_clip(wav_raw, sr=SAMPLE_RATE)
+        clip_proc, stats = normalize_and_fade(trimmed, sr=SAMPLE_RATE)
+        write_wav_pcm16(wav_path, clip_proc, sr=SAMPLE_RATE)
+
+        items.append({
+            "id": sfx_id,
+            "index": next_idx,
+            "slug": slug,
+            "name": name,
+            "aliases": [name],
+            "useCase": args.use_case or name,
+            "category": args.category,
+            "mood": [],
+            "keywords": list(dict.fromkeys([name, *split_csv(args.keywords)])),
+            "visualBindings": [],
+            "templateFit": tpl_fit,
+            "alignMode": args.align_mode,
+            "suggestedVolume": float(args.volume),
+            "file": f"sfx/{wav_filename}",
+            **stats,
+        })
+        existing_names.add(name.lower())
+        next_idx += 1
+        added += 1
+
+    index_data["items"] = items
+    index_data["updatedAt"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    index_path.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "sfx-catalog.md").write_text(render_catalog_markdown(index_data), encoding="utf-8")
+    print(f"[OK] 批量导入完成: 新增 {added} 条，跳过重复 {skipped} 条 -> {out_dir}")
 
 
 def cmd_rebuild_catalog(args: argparse.Namespace) -> None:
@@ -580,6 +678,18 @@ def build_parser() -> argparse.ArgumentParser:
     ad.add_argument("--volume", type=float, default=0.38)
     ad.add_argument("--out-dir", default="remotion-studio/public/sfx")
     ad.set_defaults(func=cmd_add)
+
+    im = sub.add_parser("import-dir", help="批量导入文件夹内的散装音频文件并增量追加到音效库")
+    im.add_argument("--dir", required=True, help="包含散装音频文件的目录")
+    im.add_argument("--category", default="ui_pop")
+    im.add_argument("--use-case", default="")
+    im.add_argument("--keywords", default="")
+    im.add_argument("--template-fit", default="cream-knowledge-host,editorial-kinetic-serif")
+    im.add_argument("--align-mode", choices=["start", "peak"], default="start")
+    im.add_argument("--volume", type=float, default=0.38)
+    im.add_argument("--allow-duplicate", action="store_true")
+    im.add_argument("--out-dir", default="remotion-studio/public/sfx")
+    im.set_defaults(func=cmd_import_dir)
 
     rb = sub.add_parser("rebuild-catalog", help="从 sfx-index.json 重建 sfx-catalog.md")
     rb.add_argument("--out-dir", default="remotion-studio/public/sfx")

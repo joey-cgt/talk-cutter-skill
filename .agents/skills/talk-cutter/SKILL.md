@@ -84,7 +84,7 @@ description: >-
      - 结合口播文稿与模板规则策划 `brollClips`（遵循互斥优先、混合自适应呈现、单段 `1.5~4s` / 全片 `20%~35%` / 单片防重 / 静音卡词边界 / 宁缺毋滥+缺口清单）。
 5. **生成分镜导演表与 `props.json`（默认含自动音效轨；含 B-roll 时默认先审批）**
    - 严格遵循模板的 `semanticRules`（When & Why）与 `rhythmProfile`（高密包装与纯净实拍留白交替），并强制执行 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的**抖音/小红书安全区与单/双行字幕规范**。
-   - **自动配音效（默认启用）**：除非用户明确要求关闭音效，查阅 `remotion-studio/public/sfx/sfx-catalog.md` 与 `sfx-index.json`，严格按 [references/sfx-planning-guide.md](./references/sfx-planning-guide.md) 的“标准克制档（视觉优先 + 情绪点缀、间距 ≥ 2s、按模板气质选声、`peak`/`start` 精准卡点）”编排 `plan.sfxCues`。
+   - **自动配音效（默认启用，内置 41 条默认音效 + 支持增量扩充）**：除非用户明确要求关闭音效，查阅 `remotion-studio/public/sfx/sfx-catalog.md` 与 `sfx-index.json`（若不存在则置空 `sfxCues` 跳过），严格按 [references/sfx-planning-guide.md](./references/sfx-planning-guide.md) 的“标准克制档（视觉优先 + 情绪点缀、间距 ≥ 2s、按模板气质选声、`peak`/`start` 精准卡点）”编排 `plan.sfxCues`。若用户提供了新音效文件或文件夹，先用 `scripts/build_sfx_library.py add` / `import-dir` 增量入库后再选声。
    - 输出人类可读的 `workspace/projects/<proj>/storyboard.md`（含**音效编排时间表**；若含 B-roll 则一并列出选片理由、缩略图路径与缺口清单）与 `workspace/projects/<proj>/props.json`。
    - **审批门禁**：若本次含 B-roll 混剪且用户未明确要求“直接出片”，先展示分镜表供用户确认或微调选片，确认后再执行按需预处理与渲染。
    - 若含 B-roll，运行 `prepare_broll.py --props ... --project-slug <proj>` 仅对最终选中的几段素材按需裁剪静音并转为 CFR H.264。

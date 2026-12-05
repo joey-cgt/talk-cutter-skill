@@ -20,8 +20,6 @@ workspace/projects/*
 workspace/broll_indexes/
 remotion-studio/public/media/*
 !remotion-studio/public/media/.gitkeep
-remotion-studio/public/sfx/*
-!remotion-studio/public/sfx/.gitkeep
 
 *.mp4
 *.mov
@@ -33,6 +31,11 @@ remotion-studio/public/sfx/*
 *.m4a
 *.aac
 *.flac
+
+# Built-in default SFX library (41 normalized 44.1kHz WAV clips + AI dual indexes)
+!remotion-studio/public/sfx/*.wav
+!remotion-studio/public/sfx/sfx-index.json
+!remotion-studio/public/sfx/sfx-catalog.md
 
 # OS & Editors
 .DS_Store

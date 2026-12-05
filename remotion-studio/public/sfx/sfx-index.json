@@ -1,0 +1,2064 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05T03:17:05+08:00",
+  "sourceBundle": {
+    "audioFile": "音效合集.MP3",
+    "manifestFile": "音效.txt",
+    "segmentCount": 41,
+    "minInterSegmentGapSec": 0.619
+  },
+  "audioSpec": {
+    "format": "wav",
+    "sampleRate": 44100,
+    "bitDepth": 16,
+    "channels": 2,
+    "targetActiveRmsDb": -16.0,
+    "peakCeilingDb": -1.5,
+    "fadeMs": 5.0
+  },
+  "categories": {
+    "transition": "转场/切镜/闪回（高音闪光、唰、呼、翻页、闪回）",
+    "ui_pop": "UI 提示/知识点/文字弹出（Ding、叮叮叮、啵、鼠标单击、嘟咚、打响指、UI滑动）",
+    "emphasis_impact": "重点强调/撞击/定音（系统音、悬疑咚、碰撞、拳击砰、匕首）",
+    "suspense_tension": "悬疑/紧张/痛点铺垫（滴水、轻敲、紧张叮咚、沉重心跳、空旷咚、颤抖）",
+    "question_doubt": "疑问/困惑/设问（低声滴水、疑问啊、疑惑）",
+    "positive_reward": "肯定/正确/干货/喝彩（金币、哇呜、仙尘、喝彩、正确）",
+    "negative_fail": "错误/失落/反面案例（笛子、失落、综艺咚）",
+    "comic_variety": "综艺/卡通/尴尬/转折（弹簧拉伸、布谷鸟/不顾、卡通挤压、惊讶嚯、转晕）",
+    "camera_foley": "镜头/拟物交互（收线放大、拍照快门）"
+  },
+  "items": [
+    {
+      "id": "sfx_01_shimmer_flash_transition",
+      "index": 1,
+      "slug": "shimmer_flash_transition",
+      "name": "高音闪光转场",
+      "aliases": [
+        "高音闪光转场",
+        "闪光转场",
+        "开场钩子",
+        "闪白转场"
+      ],
+      "useCase": "钩子",
+      "category": "transition",
+      "mood": [
+        "bright",
+        "hook",
+        "energetic"
+      ],
+      "keywords": [
+        "钩子",
+        "开场",
+        "转场",
+        "闪光",
+        "亮眼",
+        "引入",
+        "高能",
+        "金句"
+      ],
+      "visualBindings": [
+        "transition:flash_white",
+        "editorial:opening_promise",
+        "cream:hero_title_bar",
+        "callout:hook_banner"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "peak",
+      "suggestedVolume": 0.36,
+      "file": "sfx/01_shimmer_flash_transition.wav",
+      "sourceSpanSec": [
+        0.015,
+        1.068
+      ],
+      "durationSec": 1.053,
+      "peakOffsetSec": 0.292,
+      "rawPeakDb": -6.6,
+      "rawRmsDb": -28.3,
+      "appliedGainDb": 5.1,
+      "peakDb": -1.5,
+      "rmsDb": -23.3
+    },
+    {
+      "id": "sfx_02_eerie_water_drop",
+      "index": 2,
+      "slug": "eerie_water_drop",
+      "name": "诡异的滴水声",
+      "aliases": [
+        "诡异的滴水声",
+        "诡异滴水声",
+        "滴水声",
+        "水滴强调"
+      ],
+      "useCase": "强调重点",
+      "category": "suspense_tension",
+      "mood": [
+        "eerie",
+        "serious",
+        "focused"
+      ],
+      "keywords": [
+        "强调重点",
+        "痛点",
+        "警示",
+        "诡异",
+        "滴水",
+        "深刻",
+        "揭秘"
+      ],
+      "visualBindings": [
+        "cream:pain_circle_dark",
+        "editorial:pain_blur_circle",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/02_eerie_water_drop.wav",
+      "sourceSpanSec": [
+        2.235,
+        3.173
+      ],
+      "durationSec": 0.938,
+      "peakOffsetSec": 0.025,
+      "rawPeakDb": -4.5,
+      "rawRmsDb": -29.1,
+      "appliedGainDb": 3.0,
+      "peakDb": -1.5,
+      "rmsDb": -26.1
+    },
+    {
+      "id": "sfx_03_suspense_soft_knock",
+      "index": 3,
+      "slug": "suspense_soft_knock",
+      "name": "综艺 悬疑 轻敲",
+      "aliases": [
+        "综艺 悬疑 轻敲",
+        "综艺悬疑轻敲",
+        "悬疑轻敲",
+        "轻敲疑问"
+      ],
+      "useCase": "疑问",
+      "category": "suspense_tension",
+      "mood": [
+        "curious",
+        "suspense",
+        "variety"
+      ],
+      "keywords": [
+        "疑问",
+        "悬疑",
+        "轻敲",
+        "反问",
+        "思考",
+        "为什么"
+      ],
+      "visualBindings": [
+        "callout:impact_center",
+        "editorial:shoulder_tags"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.36,
+      "file": "sfx/03_suspense_soft_knock.wav",
+      "sourceSpanSec": [
+        4.355,
+        5.438
+      ],
+      "durationSec": 1.083,
+      "peakOffsetSec": 0.194,
+      "rawPeakDb": -2.1,
+      "rawRmsDb": -25.8,
+      "appliedGainDb": 0.6,
+      "peakDb": -1.5,
+      "rmsDb": -25.1
+    },
+    {
+      "id": "sfx_04_tense_ding_dong",
+      "index": 4,
+      "slug": "tense_ding_dong",
+      "name": "叮咚（紧张）",
+      "aliases": [
+        "叮咚（紧张）",
+        "叮咚紧张",
+        "紧张提示音",
+        "困难预警"
+      ],
+      "useCase": "困难出现",
+      "category": "suspense_tension",
+      "mood": [
+        "tense",
+        "warning",
+        "urgent"
+      ],
+      "keywords": [
+        "困难出现",
+        "问题",
+        "警告",
+        "避坑",
+        "痛点",
+        "危险",
+        "卡壳"
+      ],
+      "visualBindings": [
+        "cream:diegetic_ui:warning_tilt",
+        "cream:pain_circle_dark",
+        "editorial:pain_blur_circle"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/04_tense_ding_dong.wav",
+      "sourceSpanSec": [
+        6.605,
+        7.378
+      ],
+      "durationSec": 0.773,
+      "peakOffsetSec": 0.028,
+      "rawPeakDb": -4.7,
+      "rawRmsDb": -16.1,
+      "appliedGainDb": -0.4,
+      "peakDb": -5.1,
+      "rmsDb": -16.5
+    },
+    {
+      "id": "sfx_05_variety_system_chime",
+      "index": 5,
+      "slug": "variety_system_chime",
+      "name": "综艺开始 系统音",
+      "aliases": [
+        "综艺开始 系统音",
+        "综艺开始系统音",
+        "系统音",
+        "重点词提示"
+      ],
+      "useCase": "重点词",
+      "category": "emphasis_impact",
+      "mood": [
+        "crisp",
+        "clean",
+        "alert"
+      ],
+      "keywords": [
+        "重点词",
+        "关键词",
+        "系统音",
+        "提醒",
+        "要点",
+        "注意"
+      ],
+      "visualBindings": [
+        "callout:badge_pill",
+        "callout:impact_center",
+        "editorial:shoulder_tags"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/05_variety_system_chime.wav",
+      "sourceSpanSec": [
+        8.466,
+        8.975
+      ],
+      "durationSec": 0.509,
+      "peakOffsetSec": 0.077,
+      "rawPeakDb": -5.3,
+      "rawRmsDb": -22.7,
+      "appliedGainDb": 3.8,
+      "peakDb": -1.5,
+      "rmsDb": -18.9
+    },
+    {
+      "id": "sfx_06_coins_scatter",
+      "index": 6,
+      "slug": "coins_scatter",
+      "name": "金币散落音效",
+      "aliases": [
+        "金币散落音效",
+        "金币散落",
+        "金币音效",
+        "撒钱"
+      ],
+      "useCase": "金钱",
+      "category": "positive_reward",
+      "mood": [
+        "rewarding",
+        "wealth",
+        "bright"
+      ],
+      "keywords": [
+        "金钱",
+        "赚钱",
+        "变现",
+        "收益",
+        "价格",
+        "回报",
+        "成本",
+        "涨薪"
+      ],
+      "visualBindings": [
+        "visualCard:center_stat_card",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/06_coins_scatter.wav",
+      "sourceSpanSec": [
+        9.952,
+        10.965
+      ],
+      "durationSec": 1.013,
+      "peakOffsetSec": 0.269,
+      "rawPeakDb": -4.2,
+      "rawRmsDb": -17.3,
+      "appliedGainDb": 0.1,
+      "peakDb": -4.2,
+      "rmsDb": -17.2
+    },
+    {
+      "id": "sfx_07_heavy_heartbeat",
+      "index": 7,
+      "slug": "heavy_heartbeat",
+      "name": "沉重心跳",
+      "aliases": [
+        "沉重心跳",
+        "心跳声",
+        "紧张心跳"
+      ],
+      "useCase": "心跳、紧张",
+      "category": "suspense_tension",
+      "mood": [
+        "tense",
+        "nervous",
+        "dramatic"
+      ],
+      "keywords": [
+        "心跳",
+        "紧张",
+        "害怕",
+        "慌张",
+        "怯场",
+        "压力",
+        "焦虑",
+        "上台"
+      ],
+      "visualBindings": [
+        "cream:pain_circle_dark",
+        "editorial:pain_blur_circle",
+        "camera:punch_in"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.32,
+      "file": "sfx/07_heavy_heartbeat.wav",
+      "sourceSpanSec": [
+        12.482,
+        13.579
+      ],
+      "durationSec": 1.098,
+      "peakOffsetSec": 0.337,
+      "rawPeakDb": -0.3,
+      "rawRmsDb": -7.5,
+      "appliedGainDb": -9.4,
+      "peakDb": -9.7,
+      "rmsDb": -16.9
+    },
+    {
+      "id": "sfx_08_cartoon_spring_stretch",
+      "index": 8,
+      "slug": "cartoon_spring_stretch",
+      "name": "卡通弹簧拉伸",
+      "aliases": [
+        "卡通弹簧拉伸",
+        "弹簧音",
+        "话锋一转"
+      ],
+      "useCase": "文字放大、话锋一转",
+      "category": "comic_variety",
+      "mood": [
+        "playful",
+        "twist",
+        "cartoon"
+      ],
+      "keywords": [
+        "文字放大",
+        "话锋一转",
+        "反转",
+        "弹跳",
+        "俏皮",
+        "转折"
+      ],
+      "visualBindings": [
+        "callout:impact_center",
+        "editorial:contrast_morph"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/08_cartoon_spring_stretch.wav",
+      "sourceSpanSec": [
+        14.737,
+        16.004
+      ],
+      "durationSec": 1.267,
+      "peakOffsetSec": 0.911,
+      "rawPeakDb": -5.6,
+      "rawRmsDb": -18.5,
+      "appliedGainDb": 1.8,
+      "peakDb": -3.8,
+      "rmsDb": -16.6
+    },
+    {
+      "id": "sfx_09_cuckoo_awkward",
+      "index": 9,
+      "slug": "cuckoo_awkward",
+      "name": "不顾",
+      "aliases": [
+        "不顾",
+        "布谷",
+        "布谷鸟",
+        "乌鸦飞过",
+        "尴尬提示"
+      ],
+      "useCase": "尴尬",
+      "category": "comic_variety",
+      "mood": [
+        "awkward",
+        "comic",
+        "deadpan"
+      ],
+      "keywords": [
+        "尴尬",
+        "冷场",
+        "无语",
+        "社死",
+        "吐槽",
+        "布谷"
+      ],
+      "visualBindings": [
+        "cream:diegetic_ui:danmaku_rain",
+        "callout:quote_card"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/09_cuckoo_awkward.wav",
+      "sourceSpanSec": [
+        17.405,
+        17.934
+      ],
+      "durationSec": 0.529,
+      "peakOffsetSec": 0.295,
+      "rawPeakDb": -3.7,
+      "rawRmsDb": -16.6,
+      "appliedGainDb": -0.8,
+      "peakDb": -4.4,
+      "rmsDb": -17.4
+    },
+    {
+      "id": "sfx_10_cartoon_squeeze",
+      "index": 10,
+      "slug": "cartoon_squeeze",
+      "name": "综艺卡通挤压",
+      "aliases": [
+        "综艺卡通挤压",
+        "卡通挤压",
+        "窘迫音效"
+      ],
+      "useCase": "出丑、窘迫、失误",
+      "category": "comic_variety",
+      "mood": [
+        "comic",
+        "clumsy",
+        "playful"
+      ],
+      "keywords": [
+        "出丑",
+        "窘迫",
+        "失误",
+        "翻车",
+        "搞笑",
+        "自嘲"
+      ],
+      "visualBindings": [
+        "cream:diegetic_ui:danmaku_rain"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/10_cartoon_squeeze.wav",
+      "sourceSpanSec": [
+        19.191,
+        19.68
+      ],
+      "durationSec": 0.489,
+      "peakOffsetSec": 0.299,
+      "rawPeakDb": -6.7,
+      "rawRmsDb": -18.3,
+      "appliedGainDb": 1.0,
+      "peakDb": -5.7,
+      "rmsDb": -17.3
+    },
+    {
+      "id": "sfx_11_flashback_whoosh",
+      "index": 11,
+      "slug": "flashback_whoosh",
+      "name": "闪回",
+      "aliases": [
+        "闪回",
+        "闪回转场",
+        "回溯"
+      ],
+      "useCase": "强调问题",
+      "category": "transition",
+      "mood": [
+        "dramatic",
+        "cinematic",
+        "emphasis"
+      ],
+      "keywords": [
+        "强调问题",
+        "闪回",
+        "回忆",
+        "复盘",
+        "案例切入",
+        "痛点回顾"
+      ],
+      "visualBindings": [
+        "transition:flash_white",
+        "transition:dim_focus",
+        "broll:cut"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "peak",
+      "suggestedVolume": 0.38,
+      "file": "sfx/11_flashback_whoosh.wav",
+      "sourceSpanSec": [
+        20.793,
+        21.81
+      ],
+      "durationSec": 1.018,
+      "peakOffsetSec": 0.245,
+      "rawPeakDb": -10.4,
+      "rawRmsDb": -31.1,
+      "appliedGainDb": 8.9,
+      "peakDb": -1.5,
+      "rmsDb": -22.2
+    },
+    {
+      "id": "sfx_12_hollow_suspense_boom",
+      "index": 12,
+      "slug": "hollow_suspense_boom",
+      "name": "综艺开头-咚（空旷）",
+      "aliases": [
+        "综艺开头-咚（空旷）",
+        "综艺开头咚空旷",
+        "空旷咚",
+        "悬疑重音"
+      ],
+      "useCase": "悬疑",
+      "category": "suspense_tension",
+      "mood": [
+        "suspense",
+        "deep",
+        "dramatic"
+      ],
+      "keywords": [
+        "悬疑",
+        "大问题",
+        "揭晓",
+        "震撼",
+        "反常识",
+        "开篇定调"
+      ],
+      "visualBindings": [
+        "cream:chapter_blur",
+        "editorial:chapter_intro",
+        "transition:dim_focus"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.35,
+      "file": "sfx/12_hollow_suspense_boom.wav",
+      "sourceSpanSec": [
+        22.893,
+        23.911
+      ],
+      "durationSec": 1.018,
+      "peakOffsetSec": 0.016,
+      "rawPeakDb": -5.4,
+      "rawRmsDb": -22.6,
+      "appliedGainDb": 3.9,
+      "peakDb": -1.5,
+      "rmsDb": -18.7
+    },
+    {
+      "id": "sfx_13_cute_ding",
+      "index": 13,
+      "slug": "cute_ding",
+      "name": "Ding，可爱提示音",
+      "aliases": [
+        "Ding，可爱提示音",
+        "Ding可爱提示音",
+        "叮",
+        "可爱提示音",
+        "知识点叮"
+      ],
+      "useCase": "出现知识点",
+      "category": "ui_pop",
+      "mood": [
+        "bright",
+        "friendly",
+        "clear"
+      ],
+      "keywords": [
+        "知识点",
+        "提示",
+        "灵感",
+        "干货",
+        "方法",
+        "小技巧",
+        "要点",
+        "出现知识点"
+      ],
+      "visualBindings": [
+        "cream:cream_board_pip",
+        "editorial:bookmark",
+        "callout:badge_pill",
+        "visualCard:bullet_list_card"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/13_cute_ding.wav",
+      "sourceSpanSec": [
+        25.322,
+        26.345
+      ],
+      "durationSec": 1.023,
+      "peakOffsetSec": 0.089,
+      "rawPeakDb": -7.4,
+      "rawRmsDb": -22.6,
+      "appliedGainDb": 5.9,
+      "peakDb": -1.5,
+      "rmsDb": -16.7
+    },
+    {
+      "id": "sfx_14_dagger_slash",
+      "index": 14,
+      "slug": "dagger_slash",
+      "name": "匕首",
+      "aliases": [
+        "匕首",
+        "刀光",
+        "利刃划过"
+      ],
+      "useCase": "惊讶、错误知识点",
+      "category": "emphasis_impact",
+      "mood": [
+        "sharp",
+        "shock",
+        "warning"
+      ],
+      "keywords": [
+        "惊讶",
+        "错误知识点",
+        "误区",
+        "一针见血",
+        "戳破",
+        "反面",
+        "雷区"
+      ],
+      "visualBindings": [
+        "cream:doDont:wrong",
+        "editorial:contrast_morph",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.35,
+      "file": "sfx/14_dagger_slash.wav",
+      "sourceSpanSec": [
+        27.408,
+        28.321
+      ],
+      "durationSec": 0.913,
+      "peakOffsetSec": 0.083,
+      "rawPeakDb": -5.1,
+      "rawRmsDb": -24.2,
+      "appliedGainDb": 3.3,
+      "peakDb": -1.8,
+      "rmsDb": -20.9
+    },
+    {
+      "id": "sfx_15_low_water_drop",
+      "index": 15,
+      "slug": "low_water_drop",
+      "name": "一滴水低声",
+      "aliases": [
+        "一滴水低声",
+        "低声滴水",
+        "疑惑滴水"
+      ],
+      "useCase": "疑惑",
+      "category": "question_doubt",
+      "mood": [
+        "curious",
+        "subtle",
+        "thoughtful"
+      ],
+      "keywords": [
+        "疑惑",
+        "思考",
+        "发问",
+        "停顿",
+        "为什么",
+        "轻悬疑"
+      ],
+      "visualBindings": [
+        "callout:quote_card",
+        "editorial:pink_quote"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/15_low_water_drop.wav",
+      "sourceSpanSec": [
+        29.633,
+        30.566
+      ],
+      "durationSec": 0.933,
+      "peakOffsetSec": 0.023,
+      "rawPeakDb": -3.1,
+      "rawRmsDb": -24.0,
+      "appliedGainDb": 1.6,
+      "peakDb": -1.5,
+      "rmsDb": -22.4
+    },
+    {
+      "id": "sfx_16_triple_ding",
+      "index": 16,
+      "slug": "triple_ding",
+      "name": "叮叮叮",
+      "aliases": [
+        "叮叮叮",
+        "三连叮",
+        "连续提示音"
+      ],
+      "useCase": "出现知识点",
+      "category": "ui_pop",
+      "mood": [
+        "bright",
+        "lively",
+        "structured"
+      ],
+      "keywords": [
+        "知识点",
+        "多条要点",
+        "清单",
+        "干货爆发",
+        "步骤",
+        "重点",
+        "出现知识点"
+      ],
+      "visualBindings": [
+        "cream:cream_board_pip",
+        "editorial:vertical_numerals",
+        "visualCard:bullet_list_card"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.36,
+      "file": "sfx/16_triple_ding.wav",
+      "sourceSpanSec": [
+        31.898,
+        32.905
+      ],
+      "durationSec": 1.008,
+      "peakOffsetSec": 0.184,
+      "rawPeakDb": -6.5,
+      "rawRmsDb": -18.3,
+      "appliedGainDb": 1.7,
+      "peakDb": -4.8,
+      "rmsDb": -16.6
+    },
+    {
+      "id": "sfx_17_suspense_boom_hit",
+      "index": 17,
+      "slug": "suspense_boom_hit",
+      "name": "悬疑咚声",
+      "aliases": [
+        "悬疑咚声",
+        "重音咚",
+        "强调咚"
+      ],
+      "useCase": "重点强调",
+      "category": "emphasis_impact",
+      "mood": [
+        "serious",
+        "heavy",
+        "authoritative"
+      ],
+      "keywords": [
+        "重点强调",
+        "核心观点",
+        "震撼事实",
+        "章节大标题",
+        "重磅结论"
+      ],
+      "visualBindings": [
+        "editorial:chapter_intro",
+        "cream:chapter_blur",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/17_suspense_boom_hit.wav",
+      "sourceSpanSec": [
+        34.332,
+        35.469
+      ],
+      "durationSec": 1.137,
+      "peakOffsetSec": 0.017,
+      "rawPeakDb": -7.5,
+      "rawRmsDb": -20.1,
+      "appliedGainDb": 2.9,
+      "peakDb": -4.6,
+      "rmsDb": -17.1
+    },
+    {
+      "id": "sfx_18_book_page_flip",
+      "index": 18,
+      "slug": "book_page_flip",
+      "name": "书本翻页声",
+      "aliases": [
+        "书本翻页声",
+        "翻页声",
+        "翻书"
+      ],
+      "useCase": "出现知识卡片、画面切换",
+      "category": "transition",
+      "mood": [
+        "editorial",
+        "intellectual",
+        "clean"
+      ],
+      "keywords": [
+        "知识卡片",
+        "画面切换",
+        "翻页",
+        "板书",
+        "章节切换",
+        "笔记",
+        "课件",
+        "出现知识卡片"
+      ],
+      "visualBindings": [
+        "cream:cream_board_pip",
+        "visualCard:bullet_list_card",
+        "editorial:chapter_intro",
+        "broll:top_card_with_pip"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.42,
+      "file": "sfx/18_book_page_flip.wav",
+      "sourceSpanSec": [
+        36.422,
+        37.071
+      ],
+      "durationSec": 0.649,
+      "peakOffsetSec": 0.382,
+      "rawPeakDb": -0.3,
+      "rawRmsDb": -23.3,
+      "appliedGainDb": -1.2,
+      "peakDb": -1.5,
+      "rmsDb": -24.4
+    },
+    {
+      "id": "sfx_19_quick_whoosh_shua",
+      "index": 19,
+      "slug": "quick_whoosh_shua",
+      "name": "唰",
+      "aliases": [
+        "唰",
+        "快唰转场",
+        "轻划转场"
+      ],
+      "useCase": "转场",
+      "category": "transition",
+      "mood": [
+        "fast",
+        "sleek",
+        "modern"
+      ],
+      "keywords": [
+        "转场",
+        "切换",
+        "快切",
+        "B-roll切入",
+        "滑入",
+        "提速"
+      ],
+      "visualBindings": [
+        "transition:wipe_slide",
+        "transition:zoom_pulse",
+        "broll:fullscreen",
+        "broll:floating_window",
+        "editorial:bookmark"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "peak",
+      "suggestedVolume": 0.4,
+      "file": "sfx/19_quick_whoosh_shua.wav",
+      "sourceSpanSec": [
+        38.807,
+        39.191
+      ],
+      "durationSec": 0.384,
+      "peakOffsetSec": 0.07,
+      "rawPeakDb": -9.3,
+      "rawRmsDb": -26.2,
+      "appliedGainDb": 4.4,
+      "peakDb": -4.9,
+      "rmsDb": -21.8
+    },
+    {
+      "id": "sfx_20_bubble_pop_bo",
+      "index": 20,
+      "slug": "bubble_pop_bo",
+      "name": "啵",
+      "aliases": [
+        "啵",
+        "气泡音",
+        "弹出啵"
+      ],
+      "useCase": "知识点、要点",
+      "category": "ui_pop",
+      "mood": [
+        "light",
+        "clean",
+        "friendly"
+      ],
+      "keywords": [
+        "知识点",
+        "要点",
+        "标签弹出",
+        "气泡",
+        "小贴士",
+        "肩部标签"
+      ],
+      "visualBindings": [
+        "editorial:shoulder_tags",
+        "callout:badge_pill",
+        "editorial:vertical_numerals",
+        "cream:hero_title_bar"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.4,
+      "file": "sfx/20_bubble_pop_bo.wav",
+      "sourceSpanSec": [
+        40.443,
+        40.702
+      ],
+      "durationSec": 0.259,
+      "peakOffsetSec": 0.023,
+      "rawPeakDb": -1.3,
+      "rawRmsDb": -15.9,
+      "appliedGainDb": -4.7,
+      "peakDb": -6.0,
+      "rmsDb": -20.6
+    },
+    {
+      "id": "sfx_21_wow_praise",
+      "index": 21,
+      "slug": "wow_praise",
+      "name": "哇呜",
+      "aliases": [
+        "哇呜",
+        "赞美",
+        "惊艳哇呜"
+      ],
+      "useCase": "表扬、肯定、鼓励、赞美",
+      "category": "positive_reward",
+      "mood": [
+        "warm",
+        "praise",
+        "delighted"
+      ],
+      "keywords": [
+        "表扬",
+        "肯定",
+        "鼓励",
+        "赞美",
+        "厉害",
+        "优秀",
+        "加分"
+      ],
+      "visualBindings": [
+        "callout:quote_card",
+        "editorial:interactive_outro"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/21_wow_praise.wav",
+      "sourceSpanSec": [
+        41.805,
+        42.678
+      ],
+      "durationSec": 0.873,
+      "peakOffsetSec": 0.295,
+      "rawPeakDb": -7.1,
+      "rawRmsDb": -20.5,
+      "appliedGainDb": 3.3,
+      "peakDb": -3.8,
+      "rmsDb": -17.2
+    },
+    {
+      "id": "sfx_22_fairy_dust_sparkle",
+      "index": 22,
+      "slug": "fairy_dust_sparkle",
+      "name": "仙尘音效",
+      "aliases": [
+        "仙尘音效",
+        "星光闪耀",
+        "魔法微光"
+      ],
+      "useCase": "分享干货",
+      "category": "positive_reward",
+      "mood": [
+        "magical",
+        "inspiring",
+        "polished"
+      ],
+      "keywords": [
+        "分享干货",
+        "方法论",
+        "升华",
+        "秘籍",
+        "秘诀",
+        "高光时刻",
+        "片尾鼓励"
+      ],
+      "visualBindings": [
+        "editorial:pink_quote",
+        "editorial:opening_promise",
+        "cream:outro_follow_cta",
+        "editorial:interactive_outro"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/22_fairy_dust_sparkle.wav",
+      "sourceSpanSec": [
+        43.975,
+        45.093
+      ],
+      "durationSec": 1.117,
+      "peakOffsetSec": 0.232,
+      "rawPeakDb": -7.4,
+      "rawRmsDb": -25.1,
+      "appliedGainDb": 5.9,
+      "peakDb": -1.5,
+      "rmsDb": -19.2
+    },
+    {
+      "id": "sfx_23_mouse_click",
+      "index": 23,
+      "slug": "mouse_click",
+      "name": "鼠标单击",
+      "aliases": [
+        "鼠标单击",
+        "点击声",
+        "轻点"
+      ],
+      "useCase": "文字、要点、知识点出现",
+      "category": "ui_pop",
+      "mood": [
+        "crisp",
+        "minimal",
+        "modern"
+      ],
+      "keywords": [
+        "文字出现",
+        "要点",
+        "知识点",
+        "列表勾选",
+        "点击",
+        "交互",
+        "关注",
+        "文字",
+        "知识点出现"
+      ],
+      "visualBindings": [
+        "editorial:bookmark",
+        "editorial:vertical_numerals",
+        "cream:cream_board_pip",
+        "callout:step_counter",
+        "cream:outro_follow_cta"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.42,
+      "file": "sfx/23_mouse_click.wav",
+      "sourceSpanSec": [
+        46.395,
+        46.614
+      ],
+      "durationSec": 0.22,
+      "peakOffsetSec": 0.146,
+      "rawPeakDb": -4.6,
+      "rawRmsDb": -30.0,
+      "appliedGainDb": 3.1,
+      "peakDb": -1.5,
+      "rmsDb": -26.9
+    },
+    {
+      "id": "sfx_24_question_ah",
+      "index": 24,
+      "slug": "question_ah",
+      "name": "疑问-啊？",
+      "aliases": [
+        "疑问-啊？",
+        "疑问啊",
+        "啊？",
+        "灵魂发问"
+      ],
+      "useCase": "疑问、提问",
+      "category": "question_doubt",
+      "mood": [
+        "curious",
+        "playful",
+        "variety"
+      ],
+      "keywords": [
+        "疑问",
+        "提问",
+        "反问",
+        "怎么回事",
+        "啊"
+      ],
+      "visualBindings": [
+        "callout:quote_card"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/24_question_ah.wav",
+      "sourceSpanSec": [
+        47.806,
+        48.485
+      ],
+      "durationSec": 0.678,
+      "peakOffsetSec": 0.099,
+      "rawPeakDb": -5.7,
+      "rawRmsDb": -19.0,
+      "appliedGainDb": 2.2,
+      "peakDb": -3.4,
+      "rmsDb": -16.8
+    },
+    {
+      "id": "sfx_25_curious_doubt",
+      "index": 25,
+      "slug": "curious_doubt",
+      "name": "疑惑",
+      "aliases": [
+        "疑惑",
+        "困惑音",
+        "问号音效"
+      ],
+      "useCase": "疑惑",
+      "category": "question_doubt",
+      "mood": [
+        "puzzled",
+        "curious",
+        "light"
+      ],
+      "keywords": [
+        "疑惑",
+        "不解",
+        "迷茫",
+        "问号",
+        "困惑"
+      ],
+      "visualBindings": [
+        "editorial:pain_blur_circle",
+        "callout:badge_pill"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.35,
+      "file": "sfx/25_curious_doubt.wav",
+      "sourceSpanSec": [
+        49.937,
+        50.465
+      ],
+      "durationSec": 0.529,
+      "peakOffsetSec": 0.268,
+      "rawPeakDb": -11.3,
+      "rawRmsDb": -20.6,
+      "appliedGainDb": 3.6,
+      "peakDb": -7.7,
+      "rmsDb": -17.0
+    },
+    {
+      "id": "sfx_26_flute_fail",
+      "index": 26,
+      "slug": "flute_fail",
+      "name": "笛子声",
+      "aliases": [
+        "笛子声",
+        "失败笛子",
+        "错漏滑音"
+      ],
+      "useCase": "错误、失败",
+      "category": "negative_fail",
+      "mood": [
+        "negative",
+        "comic",
+        "fail"
+      ],
+      "keywords": [
+        "错误",
+        "失败",
+        "踩坑",
+        "反面",
+        "不行",
+        "搞砸"
+      ],
+      "visualBindings": [
+        "cream:doDont:wrong",
+        "cream:diegetic_ui:warning_tilt"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/26_flute_fail.wav",
+      "sourceSpanSec": [
+        51.872,
+        52.401
+      ],
+      "durationSec": 0.529,
+      "peakOffsetSec": 0.295,
+      "rawPeakDb": -5.4,
+      "rawRmsDb": -18.2,
+      "appliedGainDb": 0.8,
+      "peakDb": -4.6,
+      "rmsDb": -17.4
+    },
+    {
+      "id": "sfx_27_dudong_prompt",
+      "index": 27,
+      "slug": "dudong_prompt",
+      "name": "嘟咚，提示音1",
+      "aliases": [
+        "嘟咚，提示音1",
+        "嘟咚提示音1",
+        "嘟咚",
+        "文字提示音"
+      ],
+      "useCase": "文字出现",
+      "category": "ui_pop",
+      "mood": [
+        "clean",
+        "friendly",
+        "noticeable"
+      ],
+      "keywords": [
+        "文字出现",
+        "弹幕",
+        "标题出现",
+        "新提示",
+        "卡片出现"
+      ],
+      "visualBindings": [
+        "callout:hook_banner",
+        "callout:badge_pill",
+        "editorial:shoulder_tags",
+        "visualCard:top_card_overlay"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/27_dudong_prompt.wav",
+      "sourceSpanSec": [
+        53.768,
+        54.262
+      ],
+      "durationSec": 0.494,
+      "peakOffsetSec": 0.104,
+      "rawPeakDb": -5.9,
+      "rawRmsDb": -18.8,
+      "appliedGainDb": 0.1,
+      "peakDb": -5.8,
+      "rmsDb": -18.7
+    },
+    {
+      "id": "sfx_28_deep_whoosh_hu",
+      "index": 28,
+      "slug": "deep_whoosh_hu",
+      "name": "“呼”的转场音效",
+      "aliases": [
+        "“呼”的转场音效",
+        "呼转场音效",
+        "呼",
+        "大气转场风声"
+      ],
+      "useCase": "转场",
+      "category": "transition",
+      "mood": [
+        "cinematic",
+        "smooth",
+        "spacious"
+      ],
+      "keywords": [
+        "转场",
+        "大章节切换",
+        "景别切换",
+        "B-roll转场",
+        "推进",
+        "呼"
+      ],
+      "visualBindings": [
+        "transition:wipe_slide",
+        "transition:zoom_pulse",
+        "broll:fullscreen",
+        "editorial:chapter_intro",
+        "cream:chapter_blur"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "peak",
+      "suggestedVolume": 0.38,
+      "file": "sfx/28_deep_whoosh_hu.wav",
+      "sourceSpanSec": [
+        55.853,
+        57.19
+      ],
+      "durationSec": 1.337,
+      "peakOffsetSec": 0.309,
+      "rawPeakDb": -2.5,
+      "rawRmsDb": -18.1,
+      "appliedGainDb": -0.4,
+      "peakDb": -2.9,
+      "rmsDb": -18.5
+    },
+    {
+      "id": "sfx_29_finger_snap",
+      "index": 29,
+      "slug": "finger_snap",
+      "name": "打响指的声音",
+      "aliases": [
+        "打响指的声音",
+        "打响指",
+        "响指声",
+        "确认响指"
+      ],
+      "useCase": "提出观点、出现知识点、表示确认",
+      "category": "ui_pop",
+      "mood": [
+        "confident",
+        "sharp",
+        "editorial"
+      ],
+      "keywords": [
+        "提出观点",
+        "知识点",
+        "确认",
+        "就是这样",
+        "点破",
+        "关键",
+        "搞定",
+        "出现知识点",
+        "表示确认"
+      ],
+      "visualBindings": [
+        "editorial:contrast_morph",
+        "editorial:pink_quote",
+        "editorial:shoulder_tags",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.42,
+      "file": "sfx/29_finger_snap.wav",
+      "sourceSpanSec": [
+        58.278,
+        58.417
+      ],
+      "durationSec": 0.14,
+      "peakOffsetSec": 0.023,
+      "rawPeakDb": -2.3,
+      "rawRmsDb": -25.2,
+      "appliedGainDb": -0.4,
+      "peakDb": -2.6,
+      "rmsDb": -25.6
+    },
+    {
+      "id": "sfx_30_text_impact_thud",
+      "index": 30,
+      "slug": "text_impact_thud",
+      "name": "碰撞",
+      "aliases": [
+        "碰撞",
+        "文字撞击",
+        "短促闷击"
+      ],
+      "useCase": "出现文字",
+      "category": "emphasis_impact",
+      "mood": [
+        "punchy",
+        "clean",
+        "modern"
+      ],
+      "keywords": [
+        "文字出现",
+        "大字砸出",
+        "标题定格",
+        "强调节奏",
+        "对比词",
+        "出现文字"
+      ],
+      "visualBindings": [
+        "editorial:chapter_intro",
+        "editorial:backdrop_serif",
+        "callout:impact_center",
+        "callout:slam_in"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/30_text_impact_thud.wav",
+      "sourceSpanSec": [
+        59.605,
+        59.739
+      ],
+      "durationSec": 0.135,
+      "peakOffsetSec": 0.061,
+      "rawPeakDb": -8.6,
+      "rawRmsDb": -13.6,
+      "appliedGainDb": -3.7,
+      "peakDb": -12.3,
+      "rmsDb": -17.3
+    },
+    {
+      "id": "sfx_31_shiver_tremble",
+      "index": 31,
+      "slug": "shiver_tremble",
+      "name": "颤抖",
+      "aliases": [
+        "颤抖",
+        "发抖",
+        "害怕颤抖"
+      ],
+      "useCase": "紧张、害怕",
+      "category": "suspense_tension",
+      "mood": [
+        "scared",
+        "nervous",
+        "shaky"
+      ],
+      "keywords": [
+        "紧张",
+        "害怕",
+        "发抖",
+        "怯场",
+        "心虚",
+        "颤抖"
+      ],
+      "visualBindings": [
+        "camera:micro_shake",
+        "cream:pain_circle_dark"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.32,
+      "file": "sfx/31_shiver_tremble.wav",
+      "sourceSpanSec": [
+        60.787,
+        62.373
+      ],
+      "durationSec": 1.586,
+      "peakOffsetSec": 0.134,
+      "rawPeakDb": -8.6,
+      "rawRmsDb": -20.9,
+      "appliedGainDb": 2.8,
+      "peakDb": -5.7,
+      "rmsDb": -18.1
+    },
+    {
+      "id": "sfx_32_crowd_cheer_applause",
+      "index": 32,
+      "slug": "crowd_cheer_applause",
+      "name": "喝彩",
+      "aliases": [
+        "喝彩",
+        "鼓掌欢呼",
+        "掌声"
+      ],
+      "useCase": "鼓掌、欢呼、喝彩、欢迎",
+      "category": "positive_reward",
+      "mood": [
+        "celebratory",
+        "warm",
+        "triumphant"
+      ],
+      "keywords": [
+        "鼓掌",
+        "欢呼",
+        "喝彩",
+        "欢迎",
+        "成功",
+        "收尾庆祝",
+        "成就"
+      ],
+      "visualBindings": [
+        "editorial:interactive_outro",
+        "cream:outro_follow_cta"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.28,
+      "file": "sfx/32_crowd_cheer_applause.wav",
+      "sourceSpanSec": [
+        63.371,
+        65.626
+      ],
+      "durationSec": 2.255,
+      "peakOffsetSec": 1.583,
+      "rawPeakDb": -5.1,
+      "rawRmsDb": -18.7,
+      "appliedGainDb": 2.0,
+      "peakDb": -3.1,
+      "rmsDb": -16.7
+    },
+    {
+      "id": "sfx_33_punch_hit_peng",
+      "index": 33,
+      "slug": "punch_hit_peng",
+      "name": "砰，拳击声",
+      "aliases": [
+        "砰，拳击声",
+        "砰拳击声",
+        "拳击声",
+        "重拳打脸"
+      ],
+      "useCase": "错误、失败、反面例子",
+      "category": "emphasis_impact",
+      "mood": [
+        "punchy",
+        "forceful",
+        "negative"
+      ],
+      "keywords": [
+        "错误",
+        "失败",
+        "反面例子",
+        "痛击",
+        "打脸",
+        "错招",
+        "禁忌"
+      ],
+      "visualBindings": [
+        "cream:doDont:wrong",
+        "camera:punch_in",
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.35,
+      "file": "sfx/33_punch_hit_peng.wav",
+      "sourceSpanSec": [
+        66.394,
+        66.723
+      ],
+      "durationSec": 0.329,
+      "peakOffsetSec": 0.121,
+      "rawPeakDb": -9.3,
+      "rawRmsDb": -21.0,
+      "appliedGainDb": 3.5,
+      "peakDb": -5.8,
+      "rmsDb": -17.5
+    },
+    {
+      "id": "sfx_34_surprise_huo",
+      "index": 34,
+      "slug": "surprise_huo",
+      "name": "嚯！",
+      "aliases": [
+        "嚯！",
+        "嚯",
+        "惊讶嚯",
+        "惊叹"
+      ],
+      "useCase": "惊讶",
+      "category": "comic_variety",
+      "mood": [
+        "surprised",
+        "lively",
+        "variety"
+      ],
+      "keywords": [
+        "惊讶",
+        "竟然",
+        "没想到",
+        "哇塞",
+        "反转"
+      ],
+      "visualBindings": [
+        "callout:impact_center"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/34_surprise_huo.wav",
+      "sourceSpanSec": [
+        67.397,
+        67.691
+      ],
+      "durationSec": 0.294,
+      "peakOffsetSec": 0.078,
+      "rawPeakDb": -7.7,
+      "rawRmsDb": -22.0,
+      "appliedGainDb": 3.5,
+      "peakDb": -4.1,
+      "rmsDb": -18.5
+    },
+    {
+      "id": "sfx_35_disappointed_sigh",
+      "index": 35,
+      "slug": "disappointed_sigh",
+      "name": "失落",
+      "aliases": [
+        "失落",
+        "无奈失落",
+        "沮丧"
+      ],
+      "useCase": "无奈、失落、沮丧",
+      "category": "negative_fail",
+      "mood": [
+        "downbeat",
+        "resigned",
+        "empathetic"
+      ],
+      "keywords": [
+        "无奈",
+        "失落",
+        "沮丧",
+        "遗憾",
+        "可惜",
+        "痛点共鸣"
+      ],
+      "visualBindings": [
+        "cream:pain_circle_dark",
+        "editorial:pain_blur_circle"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.34,
+      "file": "sfx/35_disappointed_sigh.wav",
+      "sourceSpanSec": [
+        68.31,
+        69.203
+      ],
+      "durationSec": 0.893,
+      "peakOffsetSec": 0.02,
+      "rawPeakDb": -5.2,
+      "rawRmsDb": -19.7,
+      "appliedGainDb": 1.9,
+      "peakDb": -3.3,
+      "rmsDb": -17.8
+    },
+    {
+      "id": "sfx_36_dizzy_spin",
+      "index": 36,
+      "slug": "dizzy_spin",
+      "name": "转晕声",
+      "aliases": [
+        "转晕声",
+        "晕头转向",
+        "手足无措"
+      ],
+      "useCase": "晕头转向、手足无措、没有头绪",
+      "category": "comic_variety",
+      "mood": [
+        "dizzy",
+        "chaotic",
+        "comic"
+      ],
+      "keywords": [
+        "晕头转向",
+        "手足无措",
+        "没有头绪",
+        "混乱",
+        "听不懂",
+        "懵"
+      ],
+      "visualBindings": [
+        "cream:diegetic_ui:danmaku_rain",
+        "cream:pain_circle_dark"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.33,
+      "file": "sfx/36_dizzy_spin.wav",
+      "sourceSpanSec": [
+        69.966,
+        71.024
+      ],
+      "durationSec": 1.058,
+      "peakOffsetSec": 0.109,
+      "rawPeakDb": -7.6,
+      "rawRmsDb": -18.0,
+      "appliedGainDb": 1.6,
+      "peakDb": -6.0,
+      "rmsDb": -16.4
+    },
+    {
+      "id": "sfx_37_correct_ding",
+      "index": 37,
+      "slug": "correct_ding",
+      "name": "正确",
+      "aliases": [
+        "正确",
+        "正确提示音",
+        "对勾叮"
+      ],
+      "useCase": "正确知识点",
+      "category": "positive_reward",
+      "mood": [
+        "affirmative",
+        "bright",
+        "crisp"
+      ],
+      "keywords": [
+        "正确知识点",
+        "正确做法",
+        "对的",
+        "正解",
+        "通过",
+        "推荐",
+        "标准答案"
+      ],
+      "visualBindings": [
+        "cream:doDont:right",
+        "editorial:contrast_morph",
+        "visualCard:highlight_box"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.38,
+      "file": "sfx/37_correct_ding.wav",
+      "sourceSpanSec": [
+        71.902,
+        72.844
+      ],
+      "durationSec": 0.943,
+      "peakOffsetSec": 0.166,
+      "rawPeakDb": -7.4,
+      "rawRmsDb": -25.2,
+      "appliedGainDb": 5.9,
+      "peakDb": -1.5,
+      "rmsDb": -19.2
+    },
+    {
+      "id": "sfx_38_reel_zoom_in",
+      "index": 38,
+      "slug": "reel_zoom_in",
+      "name": "收线",
+      "aliases": [
+        "收线",
+        "画面放大音",
+        "拉近收线"
+      ],
+      "useCase": "画面慢慢放大",
+      "category": "camera_foley",
+      "mood": [
+        "building",
+        "subtle",
+        "cinematic"
+      ],
+      "keywords": [
+        "画面慢慢放大",
+        "推镜头",
+        "聚焦",
+        "蓄力",
+        "拉近"
+      ],
+      "visualBindings": [
+        "camera:zoom_in",
+        "camera:punch_in"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.36,
+      "file": "sfx/38_reel_zoom_in.wav",
+      "sourceSpanSec": [
+        74.087,
+        75.324
+      ],
+      "durationSec": 1.237,
+      "peakOffsetSec": 1.189,
+      "rawPeakDb": -10.5,
+      "rawRmsDb": -38.0,
+      "appliedGainDb": 9.0,
+      "peakDb": -1.5,
+      "rmsDb": -29.0
+    },
+    {
+      "id": "sfx_39_ui_line_slide",
+      "index": 39,
+      "slug": "ui_line_slide",
+      "name": "UI滑动线条按钮音效素材",
+      "aliases": [
+        "UI滑动线条按钮音效素材",
+        "UI滑动线条按钮",
+        "滑动线条",
+        "文字滑入"
+      ],
+      "useCase": "文字滑入、知识点出现",
+      "category": "ui_pop",
+      "mood": [
+        "sleek",
+        "editorial",
+        "modern"
+      ],
+      "keywords": [
+        "文字滑入",
+        "知识点出现",
+        "书签滑出",
+        "侧边栏",
+        "线条展开",
+        "标签"
+      ],
+      "visualBindings": [
+        "editorial:bookmark",
+        "editorial:opening_promise",
+        "editorial:backdrop_serif",
+        "callout:slide_left",
+        "visualCard:top_card_overlay"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.4,
+      "file": "sfx/39_ui_line_slide.wav",
+      "sourceSpanSec": [
+        76.436,
+        76.84
+      ],
+      "durationSec": 0.404,
+      "peakOffsetSec": 0.248,
+      "rawPeakDb": -16.1,
+      "rawRmsDb": -29.1,
+      "appliedGainDb": 7.7,
+      "peakDb": -8.5,
+      "rmsDb": -21.4
+    },
+    {
+      "id": "sfx_40_camera_shutter",
+      "index": 40,
+      "slug": "camera_shutter",
+      "name": "拍照",
+      "aliases": [
+        "拍照",
+        "快门声",
+        "照相",
+        "定格截图"
+      ],
+      "useCase": "拍照、照相",
+      "category": "camera_foley",
+      "mood": [
+        "crisp",
+        "diegetic",
+        "clean"
+      ],
+      "keywords": [
+        "拍照",
+        "照相",
+        "截图保存",
+        "定格",
+        "记录",
+        "收藏",
+        "重点留存"
+      ],
+      "visualBindings": [
+        "cream:diegetic_ui:camera_rec",
+        "visualCard:center_stat_card",
+        "broll:image"
+      ],
+      "templateFit": [
+        "cream-knowledge-host",
+        "editorial-kinetic-serif"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.4,
+      "file": "sfx/40_camera_shutter.wav",
+      "sourceSpanSec": [
+        78.247,
+        78.651
+      ],
+      "durationSec": 0.404,
+      "peakOffsetSec": 0.094,
+      "rawPeakDb": -14.5,
+      "rawRmsDb": -35.7,
+      "appliedGainDb": 13.0,
+      "peakDb": -1.5,
+      "rmsDb": -22.7
+    },
+    {
+      "id": "sfx_41_variety_dong_fail",
+      "index": 41,
+      "slug": "variety_dong_fail",
+      "name": "综艺 咚",
+      "aliases": [
+        "综艺 咚",
+        "综艺咚",
+        "吃瘪咚",
+        "碰壁"
+      ],
+      "useCase": "出错、吃瘪、出丑、碰壁",
+      "category": "negative_fail",
+      "mood": [
+        "comic",
+        "blunt",
+        "variety"
+      ],
+      "keywords": [
+        "出错",
+        "吃瘪",
+        "出丑",
+        "碰壁",
+        "扎心",
+        "踩雷",
+        "打脸"
+      ],
+      "visualBindings": [
+        "cream:doDont:wrong",
+        "cream:pain_circle_dark"
+      ],
+      "templateFit": [
+        "cream-knowledge-host"
+      ],
+      "alignMode": "start",
+      "suggestedVolume": 0.35,
+      "file": "sfx/41_variety_dong_fail.wav",
+      "sourceSpanSec": [
+        80.033,
+        80.347
+      ],
+      "durationSec": 0.314,
+      "peakOffsetSec": 0.052,
+      "rawPeakDb": -2.1,
+      "rawRmsDb": -15.7,
+      "appliedGainDb": -3.6,
+      "peakDb": -5.7,
+      "rmsDb": -19.3
+    }
+  ]
+}

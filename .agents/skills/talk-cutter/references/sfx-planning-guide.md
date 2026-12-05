@@ -1,6 +1,6 @@
 # 自动口播音效编排、选声与混音硬规范
 
-在 TalkCutter 口播包装剪辑流程（模式 B）中，**自动配音效默认启用**（除非用户明确说“关掉音效”或“不要音效”）。所有音效均来自 `remotion-studio/public/sfx/`，由 Remotion `SfxTrack` 与口播主音轨无损多轨混音。
+在 TalkCutter 口播包装剪辑流程（模式 B）中，**自动配音效默认启用**（除非用户明确说“关掉音效”或“不要音效”）。仓库内置 **41 条开箱即用的标准口播音效**（位于 `remotion-studio/public/sfx/`），同时支持用户随时增量追加自定义音效；由 Remotion `SfxTrack` 与口播主音轨无损多轨混音。若目标工程中不存在 `remotion-studio/public/sfx/sfx-index.json`，则自动跳过音效轨（`sfxCues: []`）并提醒用户建库，不阻塞正常出片。
 
 ---
 
@@ -54,8 +54,13 @@
 
 1. **`storyboard.md` 必列音效时间表**：
    - 在每次生成的 `workspace/projects/<proj>/storyboard.md` 中新增 **「音效编排时间表（默认启用，可随时删改或关闭）」** 表格，列明：`ID | 目标时间 atSec | 对齐模式 | 音效 ID & 名称 | 音量 | 绑定元素与设计理由`。
-2. **新增单个音效增量入库**：
-   ```powershell
-   .venv\Scripts\python.exe scripts\build_sfx_library.py add --file "<新音效路径>" --name "<中文名>" --slug "<english_slug>" --use-case "<适用场景>" --category "<分类>" --keywords "词1,词2" --align-mode "start" --volume 0.38
-   ```
-   自动完成静音裁剪、响度归一化、5ms 淡入淡出、导出 WAV 并同步更新 `sfx-index.json` 与 `sfx-catalog.md`。
+2. **新增用户自定义音效（增量入库，保留内置 41 条不动）**：
+   - **单条音效增量入库**：
+     ```powershell
+     .venv\Scripts\python.exe scripts\build_sfx_library.py add --file "<新音效路径>" --name "<中文名>" --slug "<english_slug>" --use-case "<适用场景>" --category "<分类>" --keywords "词1,词2" --align-mode "start" --volume 0.38
+     ```
+   - **批量导入散装音效文件夹**：
+     ```powershell
+     .venv\Scripts\python.exe scripts\build_sfx_library.py import-dir --dir "<散装音效文件夹>" --category "ui_pop"
+     ```
+   两种方式均自动完成静音裁剪、响度归一化、5ms 淡入淡出、导出 44.1kHz 16-bit WAV 并同步更新 `sfx-index.json` 与 `sfx-catalog.md`（若尚无索引会自动初始化）。
