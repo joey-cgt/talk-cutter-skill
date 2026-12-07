@@ -76,7 +76,7 @@
       "displayFontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif",
       "subtitleSizePx": 42,
       "calloutSizePx": 72,
-      "cardTitleSizePx": 54,
+      "cardTitleSizePx": 68,
       "strokeWidthPx": 2,
       "shadowCss": "0 4px 18px rgba(3, 10, 24, 0.85)"
     }

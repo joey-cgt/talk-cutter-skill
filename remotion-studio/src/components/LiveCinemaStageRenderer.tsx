@@ -261,9 +261,9 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
       const winWidth = 1080;
       const winHeight = Math.max(430, Math.min(540, Math.round(winWidth / aspect)));
       return {
-        headerTop: 214,
-        cardTop: 432,
-        winTop: 632,
+        headerTop: 148,
+        cardTop: 424,
+        winTop: 626,
         winLeft: 0,
         winWidth,
         winHeight,
@@ -273,11 +273,11 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
       };
     }
     if (aspect >= 1.62) {
-      // 标准 16:9 横屏满宽宽银幕构图（1080×608，Y=596..1204）
+      // 标准 16:9 横屏满宽宽银幕构图（1080×608，Y=594..1202）
       return {
-        headerTop: 214,
-        cardTop: 432,
-        winTop: 596,
+        headerTop: 148,
+        cardTop: 422,
+        winTop: 594,
         winLeft: 0,
         winWidth: 1080,
         winHeight: 608,
@@ -291,8 +291,8 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
       const winWidth = 1080;
       const winHeight = Math.min(716, Math.round(winWidth / aspect));
       return {
-        headerTop: 214,
-        cardTop: 426,
+        headerTop: 146,
+        cardTop: 420,
         winTop: 588,
         winLeft: 0,
         winWidth,
@@ -307,8 +307,8 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
     const winHeight = 708;
     const winWidth = Math.min(920, Math.round(winHeight * clamped));
     return {
-      headerTop: 214,
-      cardTop: 426,
+      headerTop: 146,
+      cardTop: 420,
       winTop: 592,
       winLeft: Math.round((1080 - winWidth) / 2),
       winWidth,
@@ -324,9 +324,9 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
     const winWidth = 1080;
     const winHeight = Math.max(430, Math.min(608, Math.round(winWidth / aspect)));
     return {
-      headerTop: 266,
+      headerTop: 196,
       cardTop: 0,
-      winTop: Math.round(548 + (608 - winHeight) * 0.45),
+      winTop: Math.round(540 + (608 - winHeight) * 0.45),
       winLeft: 0,
       winWidth,
       winHeight,
@@ -339,9 +339,9 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
     const winWidth = 1080;
     const winHeight = Math.min(760, Math.round(winWidth / aspect));
     return {
-      headerTop: 244,
+      headerTop: 176,
       cardTop: 0,
-      winTop: 520,
+      winTop: 516,
       winLeft: 0,
       winWidth,
       winHeight,
@@ -354,9 +354,9 @@ function computeCinemaGeometry(sourceAspectRatio: number | undefined, hasSteps: 
   const winHeight = 752;
   const winWidth = Math.min(920, Math.round(winHeight * clamped));
   return {
-    headerTop: 244,
+    headerTop: 176,
     cardTop: 0,
-    winTop: 528,
+    winTop: 524,
     winLeft: Math.round((1080 - winWidth) / 2),
     winWidth,
     winHeight,
@@ -407,6 +407,12 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
   const activeStages = stages.filter((s) => nowSec >= s.startSec && nowSec < s.endSec);
   const totalStepsFormatted = String(steps.length).padStart(2, '0');
   const sideInset = geom.isInsetCard ? 22 : 34;
+  const maxTitleChars = Math.max(
+    (config.titleLine1 ?? '').length,
+    (config.titleLine2 ?? '').length
+  );
+  // 12字以内用 68px 大气饱满，13~14字 62px，15字及以上 56px，确保永不意外折行
+  const titleFontSize = maxTitleChars <= 12 ? 68 : maxTitleChars <= 14 ? 62 : 56;
 
   return (
     <AbsoluteFill
@@ -423,13 +429,13 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
         }}
       />
 
-      {/* ==================== 1. 顶部场景眉标 + 双行高定粗宋体主标题（严格 >= 11.1%） ==================== */}
+      {/* ==================== 1. 顶部场景眉标 + 双行高定粗宋体主标题（上移至 148px 黄金视觉重心） ==================== */}
       <div
         style={{
           position: 'absolute',
           top: geom.headerTop,
-          left: 56,
-          right: 56,
+          left: 44,
+          right: 44,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -440,13 +446,13 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 14,
-            padding: '6px 26px',
+            gap: 16,
+            padding: '8px 32px',
             borderRadius: 999,
-            border: `1.2px solid ${theme.eyebrowBorder}`,
+            border: `1.4px solid ${theme.eyebrowBorder}`,
             backgroundColor: theme.eyebrowBg,
             fontFamily: FONT_SANS,
-            fontSize: 24,
+            fontSize: 28,
             fontWeight: 600,
             letterSpacing: '0.12em',
             color: theme.eyebrowText,
@@ -460,14 +466,15 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
 
         <div
           style={{
-            marginTop: 18,
+            marginTop: 22,
             fontFamily: FONT_SERIF,
-            fontSize: 54,
+            fontSize: titleFontSize,
             fontWeight: 700,
-            lineHeight: 1.24,
-            letterSpacing: '0.04em',
+            lineHeight: 1.18,
+            letterSpacing: '0.035em',
             color: theme.titleLine1Color,
             textShadow: '0 4px 20px rgba(3, 10, 24, 0.65)',
+            whiteSpace: 'nowrap',
           }}
         >
           {config.titleLine1}
@@ -475,16 +482,17 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
         {config.titleLine2 ? (
           <div
             style={{
-              marginTop: 6,
+              marginTop: 8,
               fontFamily: FONT_SERIF,
-              fontSize: 54,
+              fontSize: titleFontSize,
               fontWeight: 700,
-              lineHeight: 1.24,
-              letterSpacing: '0.04em',
+              lineHeight: 1.18,
+              letterSpacing: '0.035em',
               background: theme.titleLine2Gradient,
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               filter: 'drop-shadow(0 4px 16px rgba(4, 10, 22, 0.68))',
+              whiteSpace: 'nowrap',
             }}
           >
             {config.titleLine2}
