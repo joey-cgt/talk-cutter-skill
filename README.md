@@ -26,13 +26,14 @@ flowchart LR
 - **双阶段闭环工作流（持续可扩展模板库）**
   - **模式 A（新增参考视频模板）**：传入任意参考视频（本地大文件或在线链接），自动抽帧生成时间码网格图 + `Qwen3-ForcedAligner` 字词级对齐，拆解 **文字动画、画面动效、转场特效、人物特效、图文排版** 五大维度与每处效果的 **`When & Why`** 语义触发规则，测试验收后沉淀为正式模板。
   - **模式 B（指定模板一键复刻）**：传入新口播素材并指定模板，自动完成编码归一化（HEVC/VFR → CFR H.264）、字词对齐、人脸避让排版、Preflight 静帧预检、Remotion 全量渲染与全片视觉 QA 巡检。
-- **开箱即用内置 4 套已验收实战模板（覆盖竖屏与横屏/4:3/1:1 全场景）**
+- **开箱即用内置 5 套已验收实战模板（覆盖竖屏口播、横屏口播与非口播现场实拍全场景）**
   | 模板 ID | 风格定位 | 标志性视觉特征 | 适用场景 |
   | :--- | :--- | :--- | :--- |
   | [`cream-knowledge-host`](./templates/cream-knowledge-host/template.md) | 奶油知性“小黑板课件流” | 克制细宋体底条字幕、高斯模糊超大圆角奶白板书、`❌/✅` 对比卡、虚线环圆形人物 PIP、拟物音量条/REC 框、黑底头像片尾卡 | 结构化干货笔记、避坑清单、坐姿知识口播 |
   | [`editorial-kinetic-serif`](./templates/editorial-kinetic-serif/template.md) | 高定杂志“动态排版流” | 95% 保留实拍手势、左上角常驻荧光黄笔刷书签、超大斜体衬线序号入场、无底条鹅黄高亮动效字幕、双肩 `*标签`、右侧柔雾大数字、反义词字形变形、无黑屏互动轻收尾 | 多招数快节奏教学（3~6 招）、手势丰富、时尚知性口播 |
   | [`warm-dialogue-serif`](./templates/warm-dialogue-serif/template.md) | 暖调知性“情景对话流” | 华文中宋粗宋体 + 香槟奶金体系、无底条细描边主字幕、右上双行常驻主题栏、发光星芒细线打字机章节卡、模糊底左上奶油笔触圆框情景对话对比（普通回答红线划除下沉 ↔ 高情商回答鎏金展开）、胸前大宋体金句与珊瑚橙概念不等式 | 高情商沟通、职场话术、人际心理、情感与深度认知口播 |
-  | [`landscape-morandi-studio`](./templates/landscape-morandi-studio/template.md) | 莫兰迪高级灰“横屏竖装演播室” | 专为**横屏及近方形（`16:9 / 3:2 / 4:3 / 5:4 / 1:1`）**原片打造的统一竖屏装裱流；内置 3 套莫兰迪高级灰渐变配色并基于 CIELAB 自动匹配画面色温；支持动态 `Part` 标题、视窗夹框大字/`● REC` 取景框、B-roll 左标右圆框、内心独白交错圆框、磨砂虚线清单卡与上下双虚线对比视窗 | 横屏/4:3/1:1 拍摄的知识教学、演播室表达、职场干货口播 |
+  | [`landscape-morandi-studio`](./templates/landscape-morandi-studio/template.md) | 莫兰迪高级灰“横屏竖装演播室” | 专为**横屏及近方形（`16:9 / 3:2 / 4:3 / 5:4 / 1:1`）**口播原片打造的统一竖屏装裱流；内置 3 套莫兰迪高级灰渐变配色并基于 CIELAB 自动匹配画面色温；支持动态 `Part` 标题、视窗夹框大字/`● REC` 取景框、B-roll 左标右圆框、内心独白交错圆框、磨砂虚线清单卡与上下双虚线对比视窗 | 横屏/4:3/1:1 拍摄的知识教学、演播室表达、职场干货口播 |
+  | [`live-cinema-breakdown`](./templates/live-cinema-breakdown/template.md) | 影院宽银幕“横屏非口播现场实拍流” | 专为**横屏/近方形（`2.39:1 ~ 1:1`）、非口播、现场实拍**打造的影院级装裱与导览/拆解流程；内置 5 套自适应现场影院色板（深蓝金/曜石黑金/暖咖绒金/青松黛绿/冷钛银灰）自动匹配现场色温与明暗；支持多视角导览卡（`拆解`/`现场`/`看点`/`观点` 或无卡纯享模式）、嘉宾名片、倒数脉冲、侧翼金句、数据徽标、可遮水印要点胶囊与**严格单行粗宋体字幕** | 盛典主持、品牌发布会、峰会演讲、圆桌访谈、路演演示、户外活动、幕后纪实实拍 |
 - **自动 B-roll 素材理解、分镜策划与自适应混剪（NEW）**
   - **增量缓存索引**：支持视频 + 图片、横竖屏混杂、杂乱文件名的 B-roll 素材目录；首次自动抽代表帧+多模态打标持久化至 `broll-index.json`，后续复用秒级选片。
   - **混合自适应呈现**：竖屏 B-roll 自动全屏切镜（保留人声 + 9:16 安全区字幕 + 左上常驻书签）；横屏 16:9 与静态图片自动转为无损圆角插窗（`top_card_with_pip` / `floating_window`）+ Ken Burns 缓动。
@@ -161,6 +162,7 @@ Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人�
 | [scripts/prepare_broll.py](./scripts/prepare_broll.py) | 仅对分镜选中的 B-roll 按需裁剪、静音并转为 CFR H.264，自动回写 `props.json` | `python scripts/prepare_broll.py --props props.json --project-slug demo` |
 | [scripts/build_sfx_library.py](./scripts/build_sfx_library.py) | 音效合集波形切分（`split`）、单条新增（`add`）、目录批量导入（`import-dir`）与检索（`search`） | `python scripts/build_sfx_library.py add --file "pop.mp3" --name "气泡音" --category "ui_pop"` |
 | [scripts/select_adaptive_palette.py](./scripts/select_adaptive_palette.py) | 采样原片色彩与宽高比，为 `landscape-morandi-studio` 自动匹配 3 套莫兰迪渐变配色与 `sourceAspectRatio` | `python scripts/select_adaptive_palette.py --video input.mp4` |
+| [scripts/select_live_theme.py](./scripts/select_live_theme.py) | 采样横屏/非口播/现场实拍原片光色与宽高比，为 `live-cinema-breakdown` 自动匹配 5 套影院色板与字幕配色 | `python scripts/select_live_theme.py --video live_footage.mp4` |
 | [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装与 B-roll 触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
 
 ---
@@ -184,7 +186,8 @@ talk-cutter-skill/
 │   ├── cream-knowledge-host/           # 内置正式模板 1：奶油知性干货板书流
 │   ├── editorial-kinetic-serif/        # 内置正式模板 2：高定杂志动态排版流
 │   ├── warm-dialogue-serif/            # 内置正式模板 3：暖调知性情景对话流
-│   └── landscape-morandi-studio/       # 内置正式模板 4：莫兰迪高级灰·横屏/4:3/1:1 自适应演播室
+│   ├── landscape-morandi-studio/       # 内置正式模板 4：莫兰迪高级灰·横屏/4:3/1:1 口播演播室
+│   └── live-cinema-breakdown/          # 内置正式模板 5：影院宽银幕·横屏/非口播/现场实拍通用流
 ├── remotion-studio/                    # Remotion 4 主渲染工程与参数化组件库
 ├── hyperframes-lab/                    # 可选 Hyperframes (HTML/GSAP) 局部动效原型区
 ├── workspace/                          # 运行时产物目录（默认 gitignore 媒体大文件）

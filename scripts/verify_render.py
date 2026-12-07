@@ -63,6 +63,18 @@ def collect_qa_timestamps(plan: dict) -> list[tuple[float, str]]:
         e = to_sec(item["endSec"])
         points.append((round(s + (e - s) * 0.72, 3), f"land_{idx}_{kind[:10]}"))
 
+    live_cfg = plan.get("liveCinemaConfig") or plan.get("galaConfig") or {}
+    for idx, st in enumerate(live_cfg.get("steps", []), start=1):
+        s = to_sec(st["startSec"])
+        e = to_sec(st["endSec"])
+        points.append((round(s + (e - s) * 0.45, 3), f"live_step_{idx}"))
+
+    live_stages = plan.get("liveCinemaStages") or plan.get("galaStages") or []
+    for idx, item in enumerate(live_stages, start=1):
+        s = to_sec(item["startSec"])
+        e = to_sec(item["endSec"])
+        points.append((round(s + (e - s) * 0.55, 3), f"live_fx_{idx}_{item.get('kind', '')[:10]}"))
+
     for idx, item in enumerate(plan.get("brollClips", []), start=1):
         s = to_sec(item["startSec"])
         e = to_sec(item["endSec"])

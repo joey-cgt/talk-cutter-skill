@@ -237,6 +237,71 @@
           "hideMainSubtitle": { "type": "boolean" }
         }
       }
+    },
+    "liveCinemaConfig": {
+      "type": "object",
+      "description": "影院宽银幕·横屏/非口播/现场实拍通用模板（live-cinema-breakdown）全局自适应影院色板、构图与多视角导览/拆解配置",
+      "required": ["eventEyebrow", "titleLine1", "steps"],
+      "properties": {
+        "themeId": {
+          "type": "string",
+          "enum": ["sapphire_gold", "obsidian_gold", "champagne_ivory", "emerald_slate", "titanium_ice"]
+        },
+        "themeReason": { "type": "string" },
+        "sourceAspectRatio": { "type": "number", "minimum": 0.75, "maximum": 2.8 },
+        "eventEyebrow": { "type": "string" },
+        "titleLine1": { "type": "string" },
+        "titleLine2": { "type": "string" },
+        "stepBadgePrefix": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stepNum", "startSec", "endSec", "tag", "insight"],
+            "properties": {
+              "stepNum": { "type": "string" },
+              "startSec": { "type": "number" },
+              "endSec": { "type": "number" },
+              "tag": { "type": "string" },
+              "insight": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "liveCinemaStages": {
+      "type": "array",
+      "description": "影院宽银幕·横屏/非口播/现场实拍通用模板（live-cinema-breakdown）视窗内克制点睛动效轨道",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "countdown_pulse",
+              "quote_whisper",
+              "gold_quote_whisper",
+              "key_pillar_tags",
+              "speaker_lower_third",
+              "stat_callout"
+            ]
+          }
+        }
+      }
+    },
+    "galaConfig": {
+      "type": "object",
+      "description": "liveCinemaConfig 的向后兼容别名"
+    },
+    "galaStages": {
+      "type": "array",
+      "description": "liveCinemaStages 的向后兼容别名"
     }
   }
 }

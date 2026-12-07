@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "live-cinema-breakdown",
+  "name": "影院宽银幕 · 横屏/非口播/现场实拍通用包装流",
+  "summary": "专为横屏及近方形（2.39:1 / 16:9 / 3:2 / 4:3 / 5:4 / 1:1）、非口播、现场实拍素材（活动主持、发布会、峰会演讲、圆桌访谈、路演、户外活动、纪实花絮）打造的 9:16 影院宽银幕装裱与实时导览/拆解模板：支持 5 套自适应现场影院色板（蓝金/黑金/暖咖/黛绿/钛灰）、全宽高比零暴裁视窗、可切换多视角实时导览卡（拆解/现场/看点/观点/纯享无卡）、5 种极克制视窗点睛动效（人物名片/倒数脉冲/侧翼金句/数据徽标/要点胶囊）以及严格单行粗宋体安全区字幕。",
+  "sourceReference": {
+    "origin": "universal live-action & non-talking-head showcase workflow",
+    "orientation": "landscape_in_portrait",
+    "durationSec": 84.61,
+    "styleTags": [
+      "横屏非口播",
+      "现场实拍通用",
+      "影院宽银幕零暴裁",
+      "5套自适应现场色板",
+      "多视角实时导览拆解",
+      "严格单行字幕",
+      "极克制现场混音"
+    ]
+  },
+  "adaptiveThemes": {
+    "selectorScript": "scripts/select_live_theme.py",
+    "defaultThemeId": "sapphire_gold",
+    "themes": {
+      "sapphire_gold": {
+        "id": "sapphire_gold",
+        "name": "深宝石蓝 × 香槟烫金",
+        "bestFor": "蓝调舞台、科技峰会、蓝色 LED 大屏盛典与高端主持实拍"
+      },
+      "obsidian_gold": {
+        "id": "obsidian_gold",
+        "name": "曜石黑金 × 暖光琥珀",
+        "bestFor": "暗场发布会、高端晚宴、黑色幕布演讲、演出舞台与汽车/奢品路演"
+      },
+      "champagne_ivory": {
+        "id": "champagne_ivory",
+        "name": "暖咖绒金 × 象牙暖白",
+        "bestFor": "酒店暖光论坛、书店沙龙、圆桌访谈、人文纪录与暖木色室内实拍"
+      },
+      "emerald_slate": {
+        "id": "emerald_slate",
+        "name": "青松黛绿 × 柔雾银金",
+        "bestFor": "户外园林/草坪活动、自然光外拍、文旅纪录与康养/茶空间实拍"
+      },
+      "titanium_ice": {
+        "id": "titanium_ice",
+        "name": "冷钛银灰 × 极光冰蓝",
+        "bestFor": "高明度现代展馆、白墙发布会、冷白光科技展厅与极简办公实拍"
+      }
+    }
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 11,
+        "bottomPct": 25,
+        "leftPct": 8.5,
+        "rightPct": 18.5,
+        "speakerFaceBoxPct": { "x": 28, "y": 34, "w": 44, "h": 26 }
+      }
+    },
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#F4DC9C",
+      "emphasis": "#E8C372",
+      "textMain": "#FFFFFF",
+      "textMuted": "#CBD5E1",
+      "stroke": "#071327",
+      "surfaceDark": "rgba(7, 19, 39, 0.72)",
+      "surfaceLight": "#F6E5B8"
+    },
+    "typography": {
+      "fontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif",
+      "displayFontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif",
+      "subtitleSizePx": 42,
+      "calloutSizePx": 72,
+      "cardTitleSizePx": 54,
+      "strokeWidthPx": 2,
+      "shadowCss": "0 4px 18px rgba(3, 10, 24, 0.85)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 70,
+        "bottomAnchorPct": 26.2,
+        "maxWidthPx": 680,
+        "maxCharsPerLine": 12,
+        "maxLines": 1,
+        "animation": "none",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": false,
+        "visualStyle": "serif_outline_warm",
+        "fontWeight": 700
+      },
+      "calloutPresets": [
+        {
+          "id": "speaker_lower_third",
+          "description": "现场嘉宾名片 / 地点场景极细金属线条角标（不遮脸，定时滑入淡出）",
+          "style": "badge_pill",
+          "entryAnimation": "slide_left",
+          "placement": "lower_third"
+        },
+        {
+          "id": "countdown_pulse",
+          "description": "互动倒数或关键节点聚焦脉冲金环 + 衬线大数字",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "side_right"
+        },
+        {
+          "id": "quote_whisper",
+          "description": "情绪拐点与核心观点侧翼半透明轻金句卡（落在人物对侧空隙）",
+          "style": "quote_card",
+          "entryAnimation": "fade_up",
+          "placement": "side_left"
+        },
+        {
+          "id": "stat_callout",
+          "description": "现场核心数据 / 里程碑数字金属框浮动标牌",
+          "style": "step_counter",
+          "entryAnimation": "spring_pop",
+          "placement": "side_right"
+        },
+        {
+          "id": "key_pillar_tags",
+          "description": "左右背景空隙阶梯悬浮要点胶囊（兼具优雅覆盖边角机位水印能力）",
+          "style": "badge_pill",
+          "entryAnimation": "slide_left",
+          "placement": "center"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "cinema_static_respect",
+        "description": "默认尊重原片现场运镜与舞台构图（scale 1.0），仅在固定机位长镜头高潮段可选 1.0 -> 1.03 极微缓推",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.03,
+        "easing": "ease_in_out"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "step_card_spring",
+        "description": "顶部实时导览/拆解卡随叙事阶段平滑上浮切换 + 流光进度点推进",
+        "type": "dim_focus",
+        "durationSec": 0.25,
+        "sfxHint": "sfx_39_ui_line_slide"
+      }
+    ],
+    "portraitEffects": [],
+    "visualLayouts": [
+      {
+        "id": "live_cinema_with_guide",
+        "description": "标准三段式影院导览布局：上眉标双行标题 + 实时导览/拆解批注卡 + 中自适应宽银幕原画 + 下严格单行粗宋体主字幕",
+        "layoutType": "top_card_overlay",
+        "regionPct": { "x": 0, "y": 11, "w": 100, "h": 64 }
+      },
+      {
+        "id": "live_cinema_pure",
+        "description": "无拆解卡纯享影院布局（steps=[]）：舒展双行大标题 + 居中宽银幕原画 + 下严格单行粗宋体主字幕",
+        "layoutType": "highlight_box",
+        "regionPct": { "x": 0, "y": 14, "w": 100, "h": 61 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_live_step_guide",
+      "triggerType": "list_enumeration",
+      "when": "全片按 3~6 个结构化阶段推进（如开场定调、互动抓场、高潮共鸣、观点/品牌收口）",
+      "why": "以「拆解 / 看点 / 现场 / 观点」上帝视角批注卡串联原生实拍，把单向现场记录转化为高完播结构化内容",
+      "referenceExamples": [
+        {
+          "timecode": "00:00.00 - 01:24.61",
+          "spokenText": "盛典主持五阶段控场全流程",
+          "observedEffect": "顶部流光进度卡从 01/05 实时推进至 05/05，每步 1 句 22~28 字完整精炼洞察、绝不截断"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "step_card_spring",
+        "portraitEffectId": null,
+        "visualLayoutId": "live_cinema_with_guide",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_39_ui_line_slide"
+      },
+      "pacingConstraints": { "minDurationSec": 8.0, "maxDurationSec": 30.0, "cooldownSec": 0 }
+    },
+    {
+      "ruleId": "rule_speaker_lower_third",
+      "triggerType": "hook_opening",
+      "when": "开场人物首次开口、访谈/论坛切换发言嘉宾或明确交代活动地点时",
+      "why": "以纪录片级极细金属线条名片交代身份与场景，迅速建立权威信任感且不遮挡人物主体",
+      "referenceExamples": [
+        {
+          "timecode": "00:01.20 - 00:05.20",
+          "spokenText": "现场嘉宾/主持人开场自我介绍或切入新机位",
+          "observedEffect": "视窗左下或右下角轻滑入「姓名 + 身份/地点」金属细线名片"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "speaker_lower_third",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": null
+      },
+      "pacingConstraints": { "minDurationSec": 3.0, "maxDurationSec": 5.0, "cooldownSec": 15 }
+    },
+    {
+      "ruleId": "rule_countdown_immersion",
+      "triggerType": "emotional_peak",
+      "when": "现场出现互动倒数（3-2-1）、启动仪式或全场静默体感引导",
+      "why": "空旷侧翼叠加半透明金属倒数脉冲环，配合低沉克制心跳/节拍音极大增强观众临场感",
+      "referenceExamples": [
+        {
+          "timecode": "00:33.25 - 00:36.70",
+          "spokenText": "感受一下此刻的心跳，3、2、1",
+          "observedEffect": "右侧空旷背景依次绽放烫金 3-2-1 与心跳扩散金环 + sfx_07_heavy_heartbeat"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "countdown_pulse",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "sfx_07_heavy_heartbeat"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 6.0, "cooldownSec": 30 }
+    },
+    {
+      "ruleId": "rule_quote_whisper",
+      "triggerType": "golden_quote",
+      "when": "现场抛出直击人心的核心金句、价值升华或情绪高潮转折点",
+      "why": "在人物对侧空旷背景淡入极克制侧翼轻金句卡，便于观众截图收藏而不遮挡现场画面",
+      "referenceExamples": [
+        {
+          "timecode": "00:40.85 - 00:45.35",
+          "spokenText": "是我们每个人生命当中最重要的资产",
+          "observedEffect": "右侧空旷处轻浮「生命 · 最重要的资产」侧翼金句卡"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "quote_whisper",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "sfx_22_fairy_dust_sparkle"
+      },
+      "pacingConstraints": { "minDurationSec": 3.2, "maxDurationSec": 5.5, "cooldownSec": 12 }
+    },
+    {
+      "ruleId": "rule_stat_callout",
+      "triggerType": "data_metric",
+      "when": "演讲者、受访者或主持人报出高含金量数据、规模或时间跨度",
+      "why": "将听觉数字具象化为简洁高定数字徽标，瞬间放大说服力与专业度",
+      "referenceExamples": [
+        {
+          "timecode": "00:22.00 - 00:25.50",
+          "spokenText": "超过一千位行业领袖齐聚现场 / 十二年深耕研发",
+          "observedEffect": "右上空旷区轻弹「1000+ / 行业嘉宾」金属数字标牌"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "stat_callout",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "sfx_37_correct_ding"
+      },
+      "pacingConstraints": { "minDurationSec": 2.5, "maxDurationSec": 4.5, "cooldownSec": 12 }
+    },
+    {
+      "ruleId": "rule_key_pillar_tags",
+      "triggerType": "summary_cta",
+      "when": "尾段品牌初心、项目亮点或 2~3 个核心要点逐项收口（亦可顺势遮挡边角相机水印）",
+      "why": "在左右背景空隙阶梯式弹出精炼要点胶囊，固化结尾记忆点并提升画面整洁度",
+      "referenceExamples": [
+        {
+          "timecode": "01:06.40 - 01:24.30",
+          "spokenText": "深耕长寿医学、细胞工程活性肽、研产医养完整链条",
+          "observedEffect": "左右空旷蓝屏依次滑入 3 枚金属边胶囊，且左上胶囊自然覆盖相机水印"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "key_pillar_tags",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "sfx_22_fairy_dust_sparkle"
+      },
+      "pacingConstraints": { "minDurationSec": 5.0, "maxDurationSec": 22.0, "cooldownSec": 20 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 12.0,
+    "hookWindowSec": 3.0,
+    "maxSimultaneousOverlays": 2,
+    "notes": "影院宽银幕现场实拍节奏哲学：80%+ 时间让原画本身说话，顶部导览/拆解卡每隔 12~18s 推进一次结构认知；视窗内仅在身份亮相、数字事实、互动倒数、情绪金句与尾段要点处极克制点睛；严格单行粗宋体字幕，音效压低至 0.18~0.32 绝不抢现场原声。"
+  }
+}

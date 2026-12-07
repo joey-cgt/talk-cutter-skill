@@ -32,7 +32,8 @@ description: >-
   1. `cream-knowledge-host`（参考视频5）：奶油知性“小黑板课件流”——细宋体底条字幕 + 高斯模糊奶白板书 + 圆形/虚线人物 PIP + 拟物 UI + 黑底头像片尾卡，适合结构化笔记/避坑清单口播。
   2. `editorial-kinetic-serif`（参考视频3）：高定杂志“动态排版流”——95% 保留实拍手势 + 左上角常驻荧光黄笔刷书签 + 超大斜体衬线序号 + 无底条鹅黄高亮动效字幕 + 双肩 `*标签` + 右侧柔雾大数字 + 反义词字形变形 + 无黑屏互动轻收尾，适合多招数快节奏教学口播。
   3. `warm-dialogue-serif`（参考视频7）：暖调知性“情景对话流”——华文中宋粗宋体 + 香槟奶金体系 + 无底条细描边主字幕 + 右上双行常驻主题栏（`top: 7.4%`）+ 发光星芒细线打字机章节卡 + 模糊底左上奶油笔触圆形 PIP 情景对话气泡对比（普通回答红线划除下沉 ↔ 高情商回答鎏金展开）+ 胸前大宋体金句/珊瑚橙概念不等式 + 温情自然收尾，适合高情商沟通、职场话术、人际心理与认知口播。
-  4. `landscape-morandi-studio`（参考视频8，**统一用于横屏及近方形 `16:9 / 3:2 / 4:3 / 5:4 / 1:1` 原片**）：莫兰迪高级灰“横屏竖装演播室”——自动按原片宽高比 `sourceAspectRatio` 适配中窗构图（16:9 满宽 / 4:3 高窗 / 1:1 居中圆角画框，零暴裁）+ 内置 3 套莫兰迪高级灰渐变配色（`slate_blush` 灰蓝暖杏 / `mist_blue_mint` 雾霾蓝薄荷 / `sage_cream` 青灰松绿奶油）并通过 `scripts/select_adaptive_palette.py` 根据原片画面色温与主色自动匹配 + 动态章节标题 + 视窗夹框大字/浮动气泡/`● REC` 取景框 + B-roll 左标右圆框 + 全画布内心独白圆框 + 磨砂虚线清单卡与底部圆角浮窗 + 上下双虚线对比视窗，无个人水印。
+  4. `landscape-morandi-studio`（参考视频8，**统一用于横屏及近方形 `16:9 / 3:2 / 4:3 / 5:4 / 1:1` 口播原片**）：莫兰迪高级灰“横屏竖装演播室”——自动按原片宽高比 `sourceAspectRatio` 适配中窗构图（16:9 满宽 / 4:3 高窗 / 1:1 居中圆角画框，零暴裁）+ 内置 3 套莫兰迪高级灰渐变配色（`slate_blush` 灰蓝暖杏 / `mist_blue_mint` 雾霾蓝薄荷 / `sage_cream` 青灰松绿奶油）并通过 `scripts/select_adaptive_palette.py` 根据原片画面色温与主色自动匹配 + 动态章节标题 + 视窗夹框大字/浮动气泡/`● REC` 取景框 + B-roll 左标右圆框 + 全画布内心独白圆框 + 磨砂虚线清单卡与底部圆角浮窗 + 上下双虚线对比视窗，无个人水印。
+  5. `live-cinema-breakdown`（**统一用于横屏及近方形 `2.39:1 / 16:9 / 3:2 / 4:3 / 5:4 / 1:1`、非口播、现场实拍原片**）：影院宽银幕“现场实拍通用装裱与导览/拆解流”——专为活动主持、品牌发布会、峰会演讲、圆桌访谈、路演演示、户外活动、幕后纪实等非对镜口播素材打造；内置 5 套自适应现场影院色板（`sapphire_gold` 深宝石蓝金 / `obsidian_gold` 曜石黑金 / `champagne_ivory` 暖咖绒金 / `emerald_slate` 青松黛绿 / `titanium_ice` 冷钛银灰）并通过 `scripts/select_live_theme.py` 根据原片色温与亮暗场自动匹配 + 全宽高比零暴裁视窗 + 可切换顶部多视角实时导览卡（`拆解`/`现场`/`看点`/`观点` 或 `steps=[]` 纯享无卡模式）+ 5 种极克制视窗点睛动效（嘉宾/地点名片 `speaker_lower_third`、互动倒数脉冲 `countdown_pulse`、侧翼轻金句 `quote_whisper`、现场核心数据徽标 `stat_callout`、可巧遮机位水印的要点胶囊 `key_pillar_tags`）+ 严格单行粗宋体字幕（`maxLines: 1`）+ 低音量现场克制混音（`0.18~0.32`）。
 
 ---
 
@@ -72,9 +73,11 @@ description: >-
 每当用户提供**原始口播素材**并指定 `templates/<template-id>/` 时，严格执行以下 7 步：
 
 1. **读取目标模板与原片诊断**
-   - 先完整阅读 `templates/<template-id>/template.md` 与 `style-spec.json`。若选用 `landscape-morandi-studio`（横屏/4:3/近1:1 统一自适应竖装模板），还需运行 `.venv\Scripts\python.exe scripts\select_adaptive_palette.py --video "<原片路径>"` 自动探测原片宽高比与最和谐的莫兰迪渐变配色，并将 `recommendedPaletteId` 与 `sourceAspectRatio` 同步写入 `plan.landscapeConfig`。
+   - 先完整阅读 `templates/<template-id>/template.md` 与 `style-spec.json`。
+   - **横屏/近方形口播原片**选用 `landscape-morandi-studio` 时，运行 `.venv\Scripts\python.exe scripts\select_adaptive_palette.py --video "<原片路径>"` 自动探测宽高比与莫兰迪渐变配色，写入 `plan.landscapeConfig`。
+   - **横屏/近方形、非口播、现场实拍原片**（主持/演讲/发布会/访谈/活动/纪实）选用 `live-cinema-breakdown` 时，运行 `.venv\Scripts\python.exe scripts\select_live_theme.py --video "<原片路径>"` 自动探测宽高比、最契合的 5 套影院主题色板与字幕配色写入 `plan.liveCinemaConfig`；同时按 `templates/live-cinema-breakdown/template.md` 执行非口播专项规范（决策全片保留或精华串剪 → 选择拆解/现场/看点/观点/纯享视角 → **严格单行字幕 `<= 12~13` 字无换行** → 视窗克制动效与机位水印巧遮 → 现场低音量克制混音 `0.18~0.32`）。
    - 运行 `ingest_video.py` 探测原片分辨率、帧率、编码（`video_codec`）并抽取 16kHz WAV。
-   - 抽取 6~16 张原片构图检查图（`extract_frames.py --interval 8.0`）并**目视测量人物面部坐标 `faceFocusY` 及手部活动区**，确保后续排版零遮脸。
+   - 抽取 6~16 张原片构图检查图（`extract_frames.py --interval 8.0`）并**目视测量人物面部坐标 `faceFocusY` 及手部/主体活动区（及机位角标水印位置）**，确保后续排版零遮脸。
 2. **编码归一化（硬约束）**
    - 检查 `meta.json`：若 `video_codec` 非 `h264`（如 `hevc` / `prores`）或帧率非整数 CFR，**必须**用 FFmpeg 转为 CFR `h264 + yuv420p + faststart` 放入 `remotion-studio/public/media/<project>.mp4`。详见 [references/production-constraints.md](./references/production-constraints.md)。
 3. **高精度字词级对齐**

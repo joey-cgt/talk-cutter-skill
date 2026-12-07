@@ -9,6 +9,7 @@ import {
   shouldHideMainSubtitleForDialogue,
 } from '../components/DialogueStageRenderer';
 import { EditorialStageRenderer } from '../components/EditorialStageRenderer';
+import { LiveCinemaStageRenderer } from '../components/LiveCinemaStageRenderer';
 import {
   LandscapeStudioRenderer,
   shouldHideMainSubtitleForLandscape,
@@ -31,6 +32,9 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
     shouldHideMainSubtitleForDialogue(plan.dialogueStages, nowSec) ||
     shouldHideMainSubtitleForLandscape(plan.landscapeStages, nowSec);
   const isLandscapeStudio = Boolean(plan.landscapeConfig);
+  const liveCinemaConfig = plan.liveCinemaConfig ?? plan.galaConfig;
+  const liveCinemaStages = plan.liveCinemaStages ?? plan.galaStages ?? [];
+  const isLiveCinema = Boolean(liveCinemaConfig);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000000', overflow: 'hidden' }}>
@@ -44,8 +48,17 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
       {/* 0.5. 多轨自动音效层（支持 start/peak 卡点对齐与防截断平滑淡出） */}
       {plan.sfxCues && plan.sfxCues.length > 0 ? <SfxTrack cues={plan.sfxCues} /> : null}
 
-      {/* 1. 主视频与运镜动效层（横屏竖装莫兰迪演播室模式由 LandscapeStudioRenderer 独占画布） */}
-      {isLandscapeStudio && plan.landscapeConfig ? (
+      {/* 1. 主视频与运镜动效层（现场实拍影院宽银幕 / 横屏竖装演播室独占画布） */}
+      {isLiveCinema && liveCinemaConfig ? (
+        <Sequence from={0} durationInFrames={mediaFrames}>
+          <LiveCinemaStageRenderer
+            config={liveCinemaConfig}
+            stages={liveCinemaStages}
+            videoSrc={plan.video.src}
+            cameraMotions={plan.cameraMotions ?? []}
+          />
+        </Sequence>
+      ) : isLandscapeStudio && plan.landscapeConfig ? (
         <Sequence from={0} durationInFrames={mediaFrames}>
           <LandscapeStudioRenderer
             config={plan.landscapeConfig}

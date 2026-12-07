@@ -422,6 +422,89 @@ export interface LandscapeStageItem {
   bottomWindowMediaType?: 'video' | 'image';
 }
 
+export type LiveCinemaThemeId =
+  | 'sapphire_gold'
+  | 'obsidian_gold'
+  | 'champagne_ivory'
+  | 'emerald_slate'
+  | 'titanium_ice';
+
+export interface GalaBreakdownStep {
+  stepNum: string;
+  startSec: number;
+  endSec: number;
+  tag: string;
+  insight: string;
+}
+
+export interface LiveCinemaConfig {
+  /** 5 套影院级现场装裱配色（可由 scripts/select_live_theme.py 自动推荐，默认 sapphire_gold） */
+  themeId?: LiveCinemaThemeId;
+  themeReason?: string;
+  /** 原片实际宽高比（width / height，支持 2.39:1 / 16:9 / 3:2 / 4:3 / 1:1 自适应零暴裁） */
+  sourceAspectRatio?: number;
+  /** 顶部场景眉标（如「现场主持拆解 · 2026 启幕盛典」/「发布会高光 · 幕后观察」） */
+  eventEyebrow: string;
+  /** 顶部主标题第一行（衬线纯白） */
+  titleLine1: string;
+  /** 顶部主标题第二行（金属高光渐变，可选留空） */
+  titleLine2?: string;
+  /** 拆解/导览卡步骤前缀，默认「拆解」，也可设为「看点」「现场」「观点」「幕后」 */
+  stepBadgePrefix?: string;
+  /** 实时导览/拆解步骤列表；若为空数组则自动切换为无卡片纯享宽银幕布局 */
+  steps: GalaBreakdownStep[];
+}
+
+export type GalaConfig = LiveCinemaConfig;
+
+export interface GalaCountdownBeat {
+  label: string;
+  atSec: number;
+  endSec: number;
+}
+
+export interface GalaFlankTag {
+  text: string;
+  side: 'left' | 'right';
+  topPct: number;
+  appearAtSec: number;
+}
+
+export interface LiveCinemaStageItem {
+  id: string;
+  ruleId?: string;
+  reason?: string;
+  startSec: number;
+  endSec: number;
+  kind:
+    | 'countdown_pulse'
+    | 'gold_quote_whisper'
+    | 'quote_whisper'
+    | 'key_pillar_tags'
+    | 'speaker_lower_third'
+    | 'stat_callout';
+  /** countdown_pulse */
+  countdownBeats?: GalaCountdownBeat[];
+  countdownSide?: 'left' | 'right';
+  /** quote_whisper / gold_quote_whisper */
+  whisperMain?: string;
+  whisperSub?: string;
+  whisperSide?: 'left' | 'right';
+  /** key_pillar_tags */
+  pillarTags?: GalaFlankTag[];
+  /** speaker_lower_third（嘉宾名片 / 现场地点机位角标） */
+  speakerName?: string;
+  speakerRole?: string;
+  lowerThirdSide?: 'left' | 'right';
+  /** stat_callout（现场核心数据 / 关键事实轻徽标） */
+  statValue?: string;
+  statLabel?: string;
+  statSide?: 'left' | 'right';
+  statTopPct?: number;
+}
+
+export type GalaStageItem = LiveCinemaStageItem;
+
 export interface TimelinePlan {
   planVersion: string;
   templateId: string;
@@ -445,6 +528,10 @@ export interface TimelinePlan {
   dialogueStages?: DialogueStageItem[];
   landscapeConfig?: LandscapeConfig;
   landscapeStages?: LandscapeStageItem[];
+  liveCinemaConfig?: LiveCinemaConfig;
+  liveCinemaStages?: LiveCinemaStageItem[];
+  galaConfig?: GalaConfig;
+  galaStages?: GalaStageItem[];
   brollClips?: BrollClipItem[];
   sfxCues?: SfxCueItem[];
 }
