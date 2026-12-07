@@ -186,15 +186,15 @@ const SingleBrollClip: React.FC<{
           {renderBadge()}
         </div>
 
-        {/* 右下圆形人物画中画（右侧留白 >= 17% 避开抖音/小红书点赞栏，底边高于 bottom:25% 字幕区） */}
+        {/* 右下圆形人物画中画（右侧留白 >= 17% 避开抖音/小红书点赞栏，底边高于 bottom:25% 双行字幕区） */}
         {mainVideoSrc ? (
           <div
             style={{
               position: 'absolute',
               right: '17%',
-              top: '50.5%',
-              width: 340,
-              height: 340,
+              top: '48.2%',
+              width: 330,
+              height: 330,
               borderRadius: '50%',
             }}
           >

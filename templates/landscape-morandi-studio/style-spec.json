@@ -1,0 +1,413 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "landscape-morandi-studio",
+  "name": "莫兰迪高级灰·横屏竖装演播室（参考视频8）",
+  "summary": "专为横屏及近方形（16:9 / 3:2 / 4:3 / 5:4 / 1:1）口播视频打造的统一 9:16 竖屏装裱知识演播室模板：自动依据原片宽高比 sourceAspectRatio 适配中窗尺寸与圆框缩放，内置 3 套莫兰迪高级灰渐变配色（灰蓝暖杏 / 雾霾蓝薄荷 / 青灰松绿奶油）并支持基于原片画面色温与主色的自动适配；包含三段式自适应视窗、顶部动态章节双行标题、视窗内夹框大字/浮动气泡/REC取景框、B-roll 左标右圆框、全画布内心独白交错圆框、磨砂虚线清单卡+底部圆角浮窗、以及上下双虚线对比视窗。",
+  "sourceReference": {
+    "origin": "参考视频8.mp4 (workspace/refs/ref-08)",
+    "orientation": "landscape_in_portrait",
+    "durationSec": 178.42,
+    "styleTags": [
+      "横屏竖装",
+      "莫兰迪高级灰",
+      "自适应渐变配色",
+      "三段式演播室",
+      "虚线清单卡",
+      "内心独白圆框",
+      "REC取景框",
+      "零个人水印"
+    ]
+  },
+  "adaptivePalettes": {
+    "selectorScript": "scripts/select_adaptive_palette.py",
+    "defaultPaletteId": "slate_blush",
+    "palettes": {
+      "slate_blush": {
+        "id": "slate_blush",
+        "name": "莫兰迪灰蓝 × 暖杏粉",
+        "code": "02",
+        "topHex": "#728B9A",
+        "midHex": "#B9B8B8",
+        "bottomHex": "#FCE5D7",
+        "canvasGradient": "linear-gradient(170deg, #728B9A 0%, #B8B7B9 46%, #FCE5D7 100%)",
+        "headerBadgeBg": "#FCE5D7",
+        "headerBadgeText": "#283944",
+        "headerTitleColor": "#FFFFFF",
+        "headerSubColor": "rgba(255, 250, 246, 0.90)",
+        "accentPillBg": "#E6A98F",
+        "accentPillText": "#232F38",
+        "accentStrong": "#5B7686",
+        "subtitleColor": "#23323C",
+        "subtitleHighlight": "#6B4E42",
+        "cardBg": "rgba(255, 251, 248, 0.68)",
+        "cardBorder": "rgba(92, 114, 128, 0.42)",
+        "englishCaptionColor": "#7B6156",
+        "swatchPath": "templates/landscape-morandi-studio/palettes/02_slate_blush.jpg"
+      },
+      "mist_blue_mint": {
+        "id": "mist_blue_mint",
+        "name": "雾霾淡蓝 × 薄荷冰绿",
+        "code": "05",
+        "topHex": "#9FB6D9",
+        "midHex": "#BDD4DF",
+        "bottomHex": "#D9F0E3",
+        "canvasGradient": "linear-gradient(170deg, #9FB6D9 0%, #BDD4DF 48%, #D9F0E3 100%)",
+        "headerBadgeBg": "#F1FBF6",
+        "headerBadgeText": "#263B54",
+        "headerTitleColor": "#FFFFFF",
+        "headerSubColor": "rgba(248, 252, 255, 0.92)",
+        "accentPillBg": "#7FA9C9",
+        "accentPillText": "#FFFFFF",
+        "accentStrong": "#5278A3",
+        "subtitleColor": "#1F3245",
+        "subtitleHighlight": "#38648C",
+        "cardBg": "rgba(252, 255, 254, 0.72)",
+        "cardBorder": "rgba(92, 124, 158, 0.40)",
+        "englishCaptionColor": "#53728F",
+        "swatchPath": "templates/landscape-morandi-studio/palettes/05_mist_blue_mint.jpg"
+      },
+      "sage_cream": {
+        "id": "sage_cream",
+        "name": "青灰松绿 × 奶油米黄",
+        "code": "03",
+        "topHex": "#729A93",
+        "midHex": "#B7CCB9",
+        "bottomHex": "#FBFEE5",
+        "canvasGradient": "linear-gradient(170deg, #729A93 0%, #B8CEBD 46%, #FBFEE5 100%)",
+        "headerBadgeBg": "#FBFEE5",
+        "headerBadgeText": "#233C38",
+        "headerTitleColor": "#FFFFFF",
+        "headerSubColor": "rgba(252, 255, 246, 0.92)",
+        "accentPillBg": "#668F88",
+        "accentPillText": "#FFFFFF",
+        "accentStrong": "#4B756E",
+        "subtitleColor": "#203632",
+        "subtitleHighlight": "#3E6B63",
+        "cardBg": "rgba(254, 255, 248, 0.72)",
+        "cardBorder": "rgba(84, 124, 117, 0.42)",
+        "englishCaptionColor": "#54746B",
+        "swatchPath": "templates/landscape-morandi-studio/palettes/03_sage_cream.jpg"
+      }
+    }
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 11,
+        "bottomPct": 25,
+        "leftPct": 8.5,
+        "rightPct": 18.5,
+        "speakerFaceBoxPct": { "x": 30, "y": 36, "w": 40, "h": 24 }
+      }
+    },
+    "palette": {
+      "primary": "#23323C",
+      "accent": "#5B7686",
+      "emphasis": "#E6A98F",
+      "textMain": "#23323C",
+      "textMuted": "#62737D",
+      "stroke": "transparent",
+      "surfaceDark": "rgba(35, 50, 60, 0.78)",
+      "surfaceLight": "rgba(255, 251, 248, 0.72)"
+    },
+    "typography": {
+      "fontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "displayFontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif",
+      "subtitleSizePx": 44,
+      "calloutSizePx": 76,
+      "cardTitleSizePx": 54,
+      "strokeWidthPx": 0,
+      "shadowCss": "0 2px 10px rgba(24, 34, 42, 0.14)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 70.5,
+        "bottomAnchorPct": 26.2,
+        "maxWidthPx": 680,
+        "maxCharsPerLine": 13,
+        "maxLines": 2,
+        "animation": "none",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": false,
+        "visualStyle": "morandi_clean_ink",
+        "fontWeight": 800
+      },
+      "calloutPresets": [
+        {
+          "id": "inframe_flank_keyword",
+          "description": "16:9 视窗内人物左右超大白渐变夹框关键词（如「错 | 觉」）+ 可选右下莫兰迪气泡",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        },
+        {
+          "id": "inframe_floating_tags",
+          "description": "16:9 视窗内左右空白区阶梯弹出 2~3 个莫兰迪对话气泡标签",
+          "style": "tag_pill",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        },
+        {
+          "id": "inframe_quote_ribbon",
+          "description": "16:9 视窗下方强调金句 + 莫兰迪高亮横条飘带",
+          "style": "hook_banner",
+          "entryAnimation": "slide_in_left",
+          "placement": "center"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "studio_gentle_push",
+        "description": "16:9 视窗内极稳重缓推（1.0 -> 1.04），维持专业演播室气质",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.04,
+        "easing": "ease_in_out"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "window_blur_chapter",
+        "description": "16:9 视窗内高斯模糊（blur 14px）章节卡平滑过渡",
+        "type": "dim_focus",
+        "durationSec": 0.25,
+        "sfxHint": "sfx_18_book_page_flip"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "broll_top_right_pip",
+        "description": "B-roll 视窗上方右侧圆形实时博主画中画（184px）",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "top_right", "diameterPx": 184 }
+      },
+      {
+        "id": "memo_bottom_rounded_window",
+        "description": "虚线清单页底部圆角 16:9 实拍浮窗（700x394px）",
+        "type": "pip_shrink",
+        "params": { "shape": "rounded_rect", "anchor": "bottom_center", "widthPx": 700, "heightPx": 394 }
+      },
+      {
+        "id": "monologue_zigzag_pips",
+        "description": "全画布左右交错圆形实时博主 PIP + 手绘纠结思考云",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "zigzag", "diameterPx": 208 }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "studio_three_band",
+        "description": "标准三段式横屏竖装布局：上双行标题（12%~31%）+ 中 16:9 视窗（34%~66%）+ 下深墨主字幕（68%~74%）",
+        "layoutType": "split_compare",
+        "regionPct": { "x": 0, "y": 12, "w": 100, "h": 63 }
+      },
+      {
+        "id": "memo_checklist_stage",
+        "description": "全画布磨砂虚线清单卡（2~4条）+ 底部圆角 16:9 实拍浮窗",
+        "layoutType": "bullet_list_overlay",
+        "regionPct": { "x": 8, "y": 12, "w": 84, "h": 64 }
+      },
+      {
+        "id": "dual_window_compare",
+        "description": "全画布上下双虚线 16:9 对比视窗 + 底部字幕 + 居中圆形博主 PIP",
+        "layoutType": "split_compare",
+        "regionPct": { "x": 8, "y": 12, "w": 84, "h": 64 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_adaptive_header",
+      "triggerType": "hook_opening",
+      "when": "全片开场定调与每个 Part 01..N 章节切换",
+      "why": "顶部常驻双行标题随章节实时切换，强化结构化学习体验与信息流停留",
+      "referenceExamples": [
+        {
+          "timecode": "00:00.00 - 01:25.00",
+          "spokenText": "给我三分钟的时间，让我来帮你提升表达能力",
+          "observedEffect": "顶部胶囊「3分钟让你」+ 粗黑标题「镜头前表达更自然」"
+        },
+        {
+          "timecode": "01:26.00 - 01:42.50",
+          "spokenText": "首先第一个，你的练习有一个固定时间",
+          "observedEffect": "顶部切换为「Part 01 / 留一个固定练习时间」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": "studio_three_band",
+        "highlightKeywords": false,
+        "sfxHint": null
+      },
+      "pacingConstraints": { "minDurationSec": 8.0, "maxDurationSec": 180.0, "cooldownSec": 0 }
+    },
+    {
+      "ruleId": "rule_broll_context",
+      "triggerType": "case_example",
+      "when": "切入背景铺垫或真实场景案例，搭配横屏 B-roll 画面",
+      "why": "16:9 视窗原生零裁切呈现横屏 B-roll，左标点题 + 右圆框保留博主陪伴感",
+      "referenceExamples": [
+        {
+          "timecode": "00:09.45 - 00:13.00",
+          "spokenText": "我们也是近几年才开始频繁对着镜头去说话",
+          "observedEffect": "顶部左上「近年自媒体火热」+ 右上圆框博主，中部切入横屏 B-roll"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "broll_top_right_pip",
+        "visualLayoutId": "studio_three_band",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_19_quick_whoosh_shua"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 6.0, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_inframe_emphasis",
+      "triggerType": "key_concept",
+      "when": "抛出 2 字核心概念、列举 2~3 类目标受众，或讲到“打开摄像机/开始录”",
+      "why": "充分利用 16:9 横屏左右富余空间做景深夹框大字、浮动气泡或 REC 取景框 HUD，零遮脸且大幅提升吸睛度",
+      "referenceExamples": [
+        {
+          "timecode": "00:18.00 - 00:23.00",
+          "spokenText": "大脑会不自觉产生一种错觉，就会觉得应该很简单",
+          "observedEffect": "视窗内人物左右超大「错 | 觉」+ 右下气泡「这不就讲话吗？简单！」"
+        },
+        {
+          "timecode": "00:25.00 - 00:28.50",
+          "spokenText": "可是真的等你打开了摄像机，突然变得特别别扭",
+          "observedEffect": "视窗内叠加摄像机 REC 取景框 HUD"
+        },
+        {
+          "timecode": "00:51.00 - 00:56.00",
+          "spokenText": "想拍口播、让更多客户了解你、想要人前讲话更自信",
+          "observedEffect": "左右双肩错落弹出 3 枚气泡标签"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "inframe_flank_keyword",
+        "cameraPresetId": "studio_gentle_push",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "sfx_20_bubble_pop_bo"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 6.5, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_inner_monologue",
+      "triggerType": "pain_point",
+      "when": "连续列举 2~3 句观众常见的内心自我怀疑或尴尬心声",
+      "why": "全画布莫兰迪渐变底 + 左右交错圆形博主与手绘纠结云，视觉化演绎内心戏，情绪代入极强",
+      "referenceExamples": [
+        {
+          "timecode": "00:30.18 - 00:37.50",
+          "spokenText": "我刚才笑的有点假、这个小动作不好、这句话有点别扭",
+          "observedEffect": "全屏渐变底上 3 行左右交错圆形博主 + 纠结云 + 引号宋体金句"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "monologue_zigzag_pips",
+        "visualLayoutId": "memo_checklist_stage",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_20_bubble_pop_bo"
+      },
+      "pacingConstraints": { "minDurationSec": 4.0, "maxDurationSec": 10.0, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_memo_checklist",
+      "triggerType": "list_enumeration",
+      "when": "对比两个核心状态（2条）或总览方法论步骤清单（3~4条）",
+      "why": "上方磨砂虚线清单卡逐条弹出 + 下方圆角横屏实拍窗，兼具结构化干货收藏感与真人陪伴感",
+      "referenceExamples": [
+        {
+          "timecode": "00:58.00 - 01:01.60",
+          "spokenText": "把对着镜头背稿，变成像跟人聊天一样自然",
+          "observedEffect": "上方 2 张磨砂虚线卡 + 下方圆角 16:9 实拍窗"
+        },
+        {
+          "timecode": "01:15.70 - 01:23.00",
+          "spokenText": "录一条、回看一遍、只改一个问题、再录一条",
+          "observedEffect": "上方 4 张磨砂虚线步骤卡阶梯展开 + 下方圆角 16:9 实拍窗"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "memo_bottom_rounded_window",
+        "visualLayoutId": "memo_checklist_stage",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_13_cute_ding"
+      },
+      "pacingConstraints": { "minDurationSec": 3.5, "maxDurationSec": 9.5, "cooldownSec": 12 }
+    },
+    {
+      "ruleId": "rule_chapter_blur",
+      "triggerType": "list_enumeration",
+      "when": "进入每个 Part 01..N 方法论分节",
+      "why": "16:9 视窗柔焦 + 大号章节名 + 右下角迷你圆形博主，节奏干净利落",
+      "referenceExamples": [
+        {
+          "timecode": "01:26.00 - 01:30.20",
+          "spokenText": "首先第一个，留一个固定练习时间，每天早晨二十分钟",
+          "observedEffect": "顶部切换 Part01，视窗模糊叠加「Part01/ 留一个固定练习时间」+ 胶囊「每天早晨20分钟」+ 右下迷你圆框"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "window_blur_chapter",
+        "portraitEffectId": null,
+        "visualLayoutId": "studio_three_band",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_18_book_page_flip"
+      },
+      "pacingConstraints": { "minDurationSec": 2.2, "maxDurationSec": 4.8, "cooldownSec": 10 }
+    },
+    {
+      "ruleId": "rule_dual_compare",
+      "triggerType": "contrast_turn",
+      "when": "并列展示或对比两种应用场景（如镜头前表达 vs 上台表达、线上 vs 线下）",
+      "why": "上下双虚线 16:9 视窗同步对比 + 底部居中圆形博主，直观拓宽适用场景",
+      "referenceExamples": [
+        {
+          "timecode": "02:34.00 - 02:39.80",
+          "spokenText": "镜头前的表达也好，上台表达也好，通过一次次细抠才能提起来",
+          "observedEffect": "上下两个带标签虚线 16:9 视窗 + 下方字幕 + 底部居中圆形博主"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": "dual_window_compare",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_19_quick_whoosh_shua"
+      },
+      "pacingConstraints": { "minDurationSec": 3.5, "maxDurationSec": 7.5, "cooldownSec": 20 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 5.0,
+    "hookWindowSec": 3.5,
+    "maxSimultaneousOverlays": 2,
+    "notes": "莫兰迪高级灰三段式横屏竖装演播室：约 65% 标准三段式横屏视窗（零裁切原生 16:9 + 上标题下字幕 + 视窗内轻量动效）与 35% 全画布变奏（B-roll 视窗 / 内心独白圆框 / 虚线清单卡 / 双窗对比）交替推进，全程高级克制、无个人水印。"
+  }
+}

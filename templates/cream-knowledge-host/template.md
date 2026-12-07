@@ -1,7 +1,7 @@
 # 包装参考模板：`cream-knowledge-host`（奶油知性干货口播流）
 
-- **模板 ID**：`cream-knowledge-host`（已验收正式模板）
-- **参考原型规格**：96.2s / 竖屏 9:16 / 30fps / 主持人出镜干货教学口播
+- **模板 ID**：`cream-knowledge-host`
+- **参考来源**：`参考视频5.mp4`（96.2s / 720×1280 竖屏 9:16 / 30fps / 主持人出镜干货教学口播）
 - **风格定位**：低饱和奶油知性、小红书/抖音高完播率干货教学风。特点是**“基础字幕极度克制，重点包装高度结构化，讲解与实拍留白张弛有度”**。
 
 ---
@@ -88,5 +88,5 @@
 3. **同屏元素上限**：除主字幕外，同屏最多出现 **1 组主包装模块**（如 1 块奶白板 + 1 处人物形态变化），严禁板书与弹幕/大花字打架。
 4. **Remotion 复刻说明**：
    - 字幕样式直接启用 `subtitlePreset.visualStyle = "serif_glass_bar"`。
-   - 章节模糊过场、奶白知识板书、对错对比卡、弧形文字、REC 取景框、动态音量条、局部聚光灯均已在 [CreamStyleComponents.tsx](../../remotion-studio/src/components/CreamStyleComponents.tsx) 与 [CreamStageRenderer.tsx](../../remotion-studio/src/components/CreamStageRenderer.tsx) 中实现。
+   - 章节模糊过场、奶白知识板书、对错对比卡、弧形文字、REC 取景框、动态音量条、局部聚光灯均已在 [CreamStyleComponents.tsx](../../remotion-studio/src/components/CreamStyleComponents.tsx) 中实现。
    - 若复刻“人物抠像虚线/实线描边”或“人物后置立体大字”，可通过本地人像分割预处理输出前景透明序列/Alpha Mask 叠加到 Remotion；若不启用人像抠像，自动优雅降级为**圆形人物画中画（PIP）+ 模糊背景**（本参考片中本身也高频使用该形态）。

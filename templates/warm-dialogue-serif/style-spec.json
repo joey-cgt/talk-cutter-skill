@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "warm-dialogue-serif",
+  "name": "暖调知性对话流（参考视频7）",
+  "summary": "温润书卷感高情商沟通教学口播风格：全片统一优雅粗宋体 + 香槟奶金色系 + 清透无底条白宋体字幕 + 右上双行常驻主题栏 + 发光细线打字机章节卡 + 模糊底左上圆框博主情景对话气泡对比（普通回答红线划除下沉 ↔ 高情商回答鎏金展开）+ 胸前大宋体金句与概念不等式。",
+  "sourceReference": {
+    "origin": "参考视频7.mp4 (workspace/refs/ref-07)",
+    "orientation": "portrait",
+    "durationSec": 281.6,
+    "styleTags": [
+      "暖调知性",
+      "高情商沟通",
+      "粗宋体排版",
+      "情景对话气泡",
+      "红线划除对比",
+      "打字机章节卡",
+      "香槟奶金",
+      "克制留白"
+    ]
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 11,
+        "bottomPct": 25,
+        "leftPct": 8.5,
+        "rightPct": 18.5,
+        "speakerFaceBoxPct": { "x": 26, "y": 20, "w": 48, "h": 34 }
+      }
+    },
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#F3E8B8",
+      "emphasis": "#FB713B",
+      "textMain": "#FFFFFF",
+      "textMuted": "#E5DDD3",
+      "stroke": "#2A231E",
+      "surfaceDark": "rgba(88, 72, 60, 0.68)",
+      "surfaceLight": "#F0E6C8"
+    },
+    "typography": {
+      "fontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', serif",
+      "displayFontFamily": "'STZhongsong', 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', serif",
+      "subtitleSizePx": 44,
+      "calloutSizePx": 84,
+      "cardTitleSizePx": 56,
+      "strokeWidthPx": 2,
+      "shadowCss": "0 4px 16px rgba(24, 18, 14, 0.52)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 73,
+        "bottomAnchorPct": 25,
+        "maxWidthPx": 680,
+        "maxCharsPerLine": 13,
+        "maxLines": 2,
+        "animation": "none",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": false,
+        "visualStyle": "serif_outline_warm",
+        "fontWeight": 700
+      },
+      "calloutPresets": [
+        {
+          "id": "opening_gradient_serif",
+          "description": "开场胸前垂直白→半透明渐变大号粗宋体（如「成年人」）",
+          "style": "hook_banner",
+          "entryAnimation": "fade_up",
+          "placement": "center"
+        },
+        {
+          "id": "flank_depth_serif",
+          "description": "人脸左右两侧超大香槟金渐变景深夹框字（如「真 | 相」）",
+          "style": "impact_center",
+          "entryAnimation": "fade_up",
+          "placement": "upper_third"
+        },
+        {
+          "id": "warm_serif_quote",
+          "description": "实拍胸前大号香槟金关键词或错落双行局部高光金句（如「失控感」「自嘲/自尊」）",
+          "style": "quote_card",
+          "entryAnimation": "fade_up",
+          "placement": "lower_third"
+        },
+        {
+          "id": "verdict_equation_badge",
+          "description": "左右粗宋体概念 + 珊瑚橙立体 ≠ / = / → 纠偏公式（如「口无遮拦 ≠ 真诚」）",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "lower_third"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "gentle_warm_push",
+        "description": "开场定调、金句共情或温情收尾时的极轻缓推（1.0 -> 1.04），知性沉稳",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.04,
+        "easing": "ease_in_out"
+      },
+      {
+        "id": "blur_dialogue_backdrop",
+        "description": "切入章节卡或情景对话舞台时的柔和重度高斯模糊（blur 26px）与暖雾柔焦",
+        "type": "subtle_drift",
+        "scaleFrom": 1.06,
+        "scaleTo": 1.09,
+        "easing": "linear"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "soft_blur_dissolve",
+        "description": "实拍与模糊情景对话舞台之间的柔和淡入淡出过渡（0.25s），无刺眼闪白",
+        "type": "dim_focus",
+        "durationSec": 0.25,
+        "sfxHint": "sfx_18_book_page_flip"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "top_left_brush_pip",
+        "description": "模糊情景舞台左上角圆形实时博主画中画（细白边 + 底部手绘奶油笔触，自动按 faceFocusY 居中人脸）",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "top_left", "diameterPx": 210, "brushAccent": "#F3E8B8" }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "topic_corner_header",
+        "description": "顶部右上留白区双行常驻粗宋体主题栏（top: 7.4%, right: 6.8%，上行纯白 46px、下行香槟奶金 50px，无左上个人水印）",
+        "layoutType": "top_card_overlay",
+        "regionPct": { "x": 48, "y": 7.4, "w": 45, "h": 9 }
+      },
+      {
+        "id": "chapter_typewriter_card",
+        "description": "模糊底 + 左上圆框博主 + 金属银白大编号 01..N + 上下星芒发光细线 + 打字机双行标题",
+        "layoutType": "center_stat_card",
+        "regionPct": { "x": 8, "y": 32, "w": 84, "h": 34 }
+      },
+      {
+        "id": "dialogue_compare_stage",
+        "description": "模糊底 + 左上圆框博主 + 左侧提问气泡 + 右侧普通回答（红线划除下沉）+ 居中鎏金高情商回答打字机展开",
+        "layoutType": "split_compare",
+        "regionPct": { "x": 7, "y": 25, "w": 86, "h": 48 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_persistent_topic",
+      "triggerType": "hook_opening",
+      "when": "全片需要稳定传达单期主题（如「成年人一定要 / 落落大方说场面话」）",
+      "why": "信息流中途刷入的观众 1 秒即可看懂主题，提升停留与完播率",
+      "referenceExamples": [
+        {
+          "timecode": "00:00.00 - 04:41.20",
+          "spokenText": "全片常驻",
+          "observedEffect": "右上角双行粗宋体：上行白「成年人一定要」+ 下行香槟金「落落大方说场面话」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": "topic_corner_header",
+        "highlightKeywords": false,
+        "sfxHint": null
+      },
+      "pacingConstraints": { "minDurationSec": 10.0, "maxDurationSec": 300.0, "cooldownSec": 0 }
+    },
+    {
+      "ruleId": "rule_opening_hero_serif",
+      "triggerType": "hook_opening",
+      "when": "开场 1~4 秒说出受众身份或核心主题大词（如「成年人」「高情商」「做汇报」）",
+      "why": "胸前垂直渐变大宋体温柔定调，3 秒锁定目标人群而不显得躁动",
+      "referenceExamples": [
+        {
+          "timecode": "00:01.20 - 00:03.20",
+          "spokenText": "我觉得成年人一定要学会的，就是落落大方说场面话",
+          "observedEffect": "胸前超大白→透明渐变粗宋体「成年人」浮现"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "opening_gradient_serif",
+        "cameraPresetId": "gentle_warm_push",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "sfx_39_ui_line_slide"
+      },
+      "pacingConstraints": { "minDurationSec": 1.6, "maxDurationSec": 3.5, "cooldownSec": 30 }
+    },
+    {
+      "ruleId": "rule_truth_flank_depth",
+      "triggerType": "key_concept",
+      "when": "抛出反常识底层规律或核心洞察词（2 字最佳，如「真相」「本质」「底气」）",
+      "why": "两大香槟金渐变宋体分居人头左右两侧，零遮脸且赋予画面杂志大片景深感",
+      "referenceExamples": [
+        {
+          "timecode": "00:32.20 - 00:36.80",
+          "spokenText": "我发现一个真相，就是真正厉害的人从来不会觉得说场面话是逢场作戏",
+          "observedEffect": "头部左右出现超大香槟金渐变宋体「真 | 相」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "flank_depth_serif",
+        "cameraPresetId": "gentle_warm_push",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "sfx_13_cute_ding"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 5.0, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_chapter_typewriter",
+      "triggerType": "list_enumeration",
+      "when": "进入编号干货技巧或具体情景章节（第一/01、第二/02、第三/03...）",
+      "why": "模糊背景 + 左上圆框博主 + 金属渐变编号与发光细线打字机标题，建立清晰结构呼吸感",
+      "referenceExamples": [
+        {
+          "timecode": "00:51.50 - 00:54.80",
+          "spokenText": "第一个就是遇到夸奖，要把光环抛给对方",
+          "observedEffect": "模糊底 + 左上圆框博主 + 银白「01」+ 星芒双细线 + 打字机「遇到夸奖要把光环抛给对方」"
+        },
+        {
+          "timecode": "01:31.20 - 01:36.20",
+          "spokenText": "第二就是遇到推不掉的麻烦要给缓冲方案",
+          "observedEffect": "模糊底 + 左上圆框博主 + 银白「02」+ 打字机「遇到推不掉的麻烦要给缓冲方案」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "blur_dialogue_backdrop",
+        "transitionPresetId": "soft_blur_dissolve",
+        "portraitEffectId": "top_left_brush_pip",
+        "visualLayoutId": "chapter_typewriter_card",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_18_book_page_flip"
+      },
+      "pacingConstraints": { "minDurationSec": 2.2, "maxDurationSec": 5.5, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_dialogue_upgrade",
+      "triggerType": "case_example",
+      "when": "具体沟通/职场/社交场景中对比「对方的话 → 普通人错答 → 高情商示范回答」",
+      "why": "普通回答红线划掉下沉 + 高情商回答居中鎏金打字机展开，把长句口播变成一眼看懂的高收藏话术对比卡",
+      "referenceExamples": [
+        {
+          "timecode": "00:59.50 - 01:18.00",
+          "spokenText": "朋友夸你控场太棒了 -> 普通人说哪里哪里 -> 高情商说多亏你一直在台下冲我微笑",
+          "observedEffect": "左上圆框博主 + 左侧提问泡 + 右侧普通回答红线划掉下沉 + 中间鎏金边框高情商长泡打字机展开"
+        },
+        {
+          "timecode": "01:38.00 - 01:59.00",
+          "spokenText": "同事让改PPT -> 普通人说真没空 -> 让人舒服的话先肯定再给替代方案",
+          "observedEffect": "同款三泡升级舞台，红线划除「我今天会太满了真没空」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": "blur_dialogue_backdrop",
+        "transitionPresetId": "soft_blur_dissolve",
+        "portraitEffectId": "top_left_brush_pip",
+        "visualLayoutId": "dialogue_compare_stage",
+        "highlightKeywords": false,
+        "sfxHint": "sfx_37_correct_ding"
+      },
+      "pacingConstraints": { "minDurationSec": 4.0, "maxDurationSec": 22.0, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_psychology_quote",
+      "triggerType": "quote_takeaway",
+      "when": "场景示范后切回实拍，点破底层心理学关键词或对偶金句（如「失控感」「自嘲 vs 自尊」）",
+      "why": "在纯净实拍上用胸前大号香槟金宋体或错落双行高光金句直击情绪，强化记忆且不破坏知性气场",
+      "referenceExamples": [
+        {
+          "timecode": "02:04.00 - 02:05.60",
+          "spokenText": "而是带给对方的那种失控感",
+          "observedEffect": "胸前超大香槟金粗宋体「失控感」"
+        },
+        {
+          "timecode": "03:54.50 - 03:58.50",
+          "spokenText": "你接的是她的自嘲，伤的是她的自尊",
+          "observedEffect": "错落双行粗宋体，白字配香槟金高亮「自嘲」「自尊」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "warm_serif_quote",
+        "cameraPresetId": "gentle_warm_push",
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "sfx_22_fairy_dust_sparkle"
+      },
+      "pacingConstraints": { "minDurationSec": 1.4, "maxDurationSec": 4.5, "cooldownSec": 8 }
+    },
+    {
+      "ruleId": "rule_misconception_equation",
+      "triggerType": "contrast_turn",
+      "when": "纠正大众常见认知误区或一锤定音总结核心边界（「误把 A 当 B」「A ≠ B」「A → B」）",
+      "why": "用珊瑚橙立体符号连接两个粗宋体概念，一秒击碎误解并留下极强金句锚点",
+      "referenceExamples": [
+        {
+          "timecode": "04:21.50 - 04:23.80",
+          "spokenText": "就是误把口无遮拦当成了真诚",
+          "observedEffect": "胸前白粗宋体「口无遮拦」+ 立体珊瑚橙「≠」+「真诚」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "verdict_equation_badge",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": null,
+        "visualLayoutId": null,
+        "highlightKeywords": false,
+        "sfxHint": "sfx_30_text_impact_thud"
+      },
+      "pacingConstraints": { "minDurationSec": 1.5, "maxDurationSec": 3.5, "cooldownSec": 15 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 5.5,
+    "hookWindowSec": 4.0,
+    "maxSimultaneousOverlays": 2,
+    "notes": "温润知性陪伴节奏：55%~65% 纯净实拍（仅清透无底条粗宋体字幕 + 右上常驻双行主题）与 35%~45% 柔和模糊情景舞台（打字机章节卡 + 情景对话气泡升级对比）交替推进。片尾自然温情收束，不强加黑屏广告卡；大字金句与对话舞台激活时自动隐藏底部小字幕避免重复。"
+  }
+}

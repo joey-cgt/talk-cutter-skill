@@ -1,10 +1,18 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { BrollLayer } from '../components/BrollLayer';
 import { CalloutOverlay } from '../components/CalloutOverlay';
 import { CameraMotion } from '../components/CameraMotion';
 import { CreamStageRenderer } from '../components/CreamStageRenderer';
+import {
+  DialogueStageRenderer,
+  shouldHideMainSubtitleForDialogue,
+} from '../components/DialogueStageRenderer';
 import { EditorialStageRenderer } from '../components/EditorialStageRenderer';
+import {
+  LandscapeStudioRenderer,
+  shouldHideMainSubtitleForLandscape,
+} from '../components/LandscapeStudioRenderer';
 import { SfxTrack } from '../components/SfxTrack';
 import { SubtitleTrack } from '../components/SubtitleTrack';
 import { TransitionEffect } from '../components/TransitionEffect';
@@ -12,11 +20,17 @@ import { VisualCard } from '../components/VisualCard';
 import type { TimelinePlan } from '../types/plan';
 
 export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan }) => {
+  const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const nowSec = frame / fps;
   const hasVideo = Boolean(plan.video.src && plan.video.src.trim().length > 0);
   const mediaFrames = plan.video.sourceDurationSec
     ? Math.min(durationInFrames, Math.floor(plan.video.sourceDurationSec * fps))
     : durationInFrames;
+  const hideSubtitles =
+    shouldHideMainSubtitleForDialogue(plan.dialogueStages, nowSec) ||
+    shouldHideMainSubtitleForLandscape(plan.landscapeStages, nowSec);
+  const isLandscapeStudio = Boolean(plan.landscapeConfig);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000000', overflow: 'hidden' }}>
@@ -30,31 +44,43 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
       {/* 0.5. 多轨自动音效层（支持 start/peak 卡点对齐与防截断平滑淡出） */}
       {plan.sfxCues && plan.sfxCues.length > 0 ? <SfxTrack cues={plan.sfxCues} /> : null}
 
-      {/* 1. 主视频与运镜动效层 */}
-      <Sequence from={0} durationInFrames={mediaFrames}>
-        <CameraMotion motions={plan.cameraMotions ?? []}>
-          {hasVideo ? (
-            <OffthreadVideo
-              src={staticFile(plan.video.src)}
-              muted
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          ) : (
-            <AbsoluteFill
-              style={{
-                background: 'radial-gradient(circle at 50% 35%, #23283B 0%, #0B0D14 75%)',
-                justifyContent: 'center',
-                alignItems: 'center',
-                color: '#94A3B8',
-                fontFamily: plan.style.typography.fontFamily,
-                fontSize: 32,
-              }}
-            >
-              <div>TalkCutter Remotion Preview Canvas</div>
-            </AbsoluteFill>
-          )}
-        </CameraMotion>
-      </Sequence>
+      {/* 1. 主视频与运镜动效层（横屏竖装莫兰迪演播室模式由 LandscapeStudioRenderer 独占画布） */}
+      {isLandscapeStudio && plan.landscapeConfig ? (
+        <Sequence from={0} durationInFrames={mediaFrames}>
+          <LandscapeStudioRenderer
+            config={plan.landscapeConfig}
+            stages={plan.landscapeStages ?? []}
+            videoSrc={plan.video.src}
+            cameraMotions={plan.cameraMotions ?? []}
+            faceFocusY={plan.video.faceFocusY ?? 26}
+          />
+        </Sequence>
+      ) : (
+        <Sequence from={0} durationInFrames={mediaFrames}>
+          <CameraMotion motions={plan.cameraMotions ?? []}>
+            {hasVideo ? (
+              <OffthreadVideo
+                src={staticFile(plan.video.src)}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              <AbsoluteFill
+                style={{
+                  background: 'radial-gradient(circle at 50% 35%, #23283B 0%, #0B0D14 75%)',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  color: '#94A3B8',
+                  fontFamily: plan.style.typography.fontFamily,
+                  fontSize: 32,
+                }}
+              >
+                <div>TalkCutter Remotion Preview Canvas</div>
+              </AbsoluteFill>
+            )}
+          </CameraMotion>
+        </Sequence>
+      )}
 
       {/* 1.5. 自适应 B-roll 素材层（位于主口播之上，且严格位于安全区主字幕与左上常驻进度书签之下） */}
       {plan.brollClips && plan.brollClips.length > 0 ? (
@@ -83,14 +109,23 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
         />
       ) : null}
 
+      {/* 2C. 暖调知性对话流专属舞台层（右上双行主题 / 开场渐变大宋体 / 两侧景深大字 / 打字机章节卡 / 情景对话对比 / 胸前金句 / 概念不等式） */}
+      {plan.dialogueStages && plan.dialogueStages.length > 0 ? (
+        <DialogueStageRenderer
+          stages={plan.dialogueStages}
+          videoSrc={plan.video.src}
+          faceFocusY={plan.video.faceFocusY ?? 19}
+        />
+      ) : null}
+
       {/* 3. 通用图文排版卡片层 */}
       <VisualCard cards={plan.visualCards ?? []} styleSpec={plan.style} />
 
       {/* 4. 通用强调花字 / 标题卡 / 进度胶囊层 */}
       <CalloutOverlay callouts={plan.callouts ?? []} styleSpec={plan.style} />
 
-      {/* 5. 主字幕层（支持 bold_stroke 与 serif_glass_bar） */}
-      <SubtitleTrack subtitles={plan.subtitles ?? []} styleSpec={plan.style} />
+      {/* 5. 主字幕层（支持 bold_stroke、serif_glass_bar 与 serif_outline_warm；大字舞台激活时自动互斥隐藏） */}
+      <SubtitleTrack subtitles={plan.subtitles ?? []} styleSpec={plan.style} hidden={hideSubtitles} />
 
       {/* 6. 转场脉冲 / 闪白 / 擦除叠加层 */}
       <TransitionEffect transitions={plan.transitions ?? []} />

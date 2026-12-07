@@ -108,11 +108,11 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
     const cards = active.painCards ?? [];
     return (
       <AbsoluteFill style={{ backgroundColor: '#000000' }}>
-        {/* 居中大圆人物 + 顶缘左右弧形警示字 */}
+        {/* 居中大圆人物 + 顶缘左右弧形警示字（严守 9:16 顶部>=11% 与底部 bottom:25% 字幕安全区） */}
         <div
           style={{
             position: 'absolute',
-            top: '23%',
+            top: '20.5%',
             left: '50%',
             transform: `translateX(-50%) scale(${0.88 + 0.12 * circleEnter})`,
             opacity: circleEnter,
@@ -122,83 +122,83 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           }}
         >
           {/* 顶部左右双弧形奶黄大字 */}
-          <div style={{ position: 'absolute', top: -150, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', top: -124, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
             {cards[0] && nowSec >= cards[0].appearAtSec ? (
-              <div style={{ position: 'absolute', left: -330, top: 0 }}>
+              <div style={{ position: 'absolute', left: -310, top: 0 }}>
                 <ArcText
                   text={cards[0].arcText}
-                  radius={310}
-                  startAngleDeg={-138}
+                  radius={282}
+                  startAngleDeg={-152}
                   endAngleDeg={-96}
-                  fontSize={62}
+                  fontSize={44}
                   fill="#F6F4C8"
                   stroke="#111111"
                   strokeWidth={3}
-                  width={660}
-                  height={320}
+                  width={620}
+                  height={300}
                 />
               </div>
             ) : null}
             {cards[1] && nowSec >= cards[1].appearAtSec ? (
-              <div style={{ position: 'absolute', left: -330, top: 0 }}>
+              <div style={{ position: 'absolute', left: -310, top: 0 }}>
                 <ArcText
                   text={cards[1].arcText}
-                  radius={310}
+                  radius={282}
                   startAngleDeg={-84}
-                  endAngleDeg={-42}
-                  fontSize={62}
+                  endAngleDeg={-28}
+                  fontSize={44}
                   fill="#F6F4C8"
                   stroke="#111111"
                   strokeWidth={3}
-                  width={660}
-                  height={320}
+                  width={620}
+                  height={300}
                 />
               </div>
             ) : null}
           </div>
 
-          <CircularVideoPip videoSrc={videoSrc} diameter={600} faceFocusY={faceFocusY} zoom={1.45} />
+          <CircularVideoPip videoSrc={videoSrc} diameter={520} faceFocusY={faceFocusY} zoom={1.45} />
         </div>
 
-        {/* 下方双圆白底 Emoji 痛点卡 */}
+        {/* 下方双圆白底 Emoji 痛点卡（底边 Y<=1252px，与 bottom:25% 字幕零重叠） */}
         <div
           style={{
             position: 'absolute',
-            top: '60%',
-            left: '10%',
-            right: '10%',
+            top: '53.5%',
+            left: 0,
+            right: 0,
             display: 'flex',
             justifyContent: 'center',
-            gap: 64,
+            gap: 56,
           }}
         >
           {cards.map((card, idx) => {
-            if (nowSec < card.appearAtSec) return <div key={idx} style={{ width: 250, height: 250 }} />;
+            if (nowSec < card.appearAtSec) return <div key={idx} style={{ width: 224, height: 224 }} />;
             const cFrame = Math.max(0, frame - Math.round(card.appearAtSec * fps));
             const pop = spring({ frame: cFrame, fps, config: { damping: 14, stiffness: 250 } });
             return (
               <div
                 key={idx}
                 style={{
-                  width: 250,
-                  height: 250,
+                  width: 224,
+                  height: 224,
                   borderRadius: '50%',
                   backgroundColor: '#FFFFFF',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 10,
+                  gap: 8,
                   transform: `scale(${0.55 + 0.45 * pop})`,
                   opacity: pop,
                   boxShadow: '0 14px 34px rgba(255,255,255,0.14)',
                 }}
               >
-                <div style={{ fontSize: 104, lineHeight: 1 }}>{card.emoji}</div>
+                <div style={{ fontSize: 88, lineHeight: 1 }}>{card.emoji}</div>
                 <div
                   style={{
                     fontFamily: FONT_DISPLAY,
-                    fontSize: 32,
+                    fontSize: 28,
                     fontWeight: 900,
                     color: '#111111',
                     letterSpacing: '0.02em',
@@ -233,18 +233,18 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           <div
             style={{
               position: 'absolute',
-              top: '55%',
-              left: '8%',
-              right: '8%',
+              top: '48.5%',
+              left: 0,
+              right: 0,
               display: 'flex',
               justifyContent: 'center',
               opacity: Math.min(enter, exit),
-              transform: `translateY(${(1 - enter) * 28}px) scale(${0.92 + 0.08 * enter})`,
+              transform: `translateY(${(1 - enter) * 24}px) scale(${0.92 + 0.08 * enter})`,
             }}
           >
             <div
               style={{
-                padding: '20px 44px',
+                padding: '16px 38px',
                 borderRadius: 24,
                 backgroundColor: 'rgba(20, 18, 18, 0.50)',
                 backdropFilter: 'blur(10px)',
@@ -256,7 +256,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
               <div
                 style={{
                   fontFamily: FONT_DISPLAY,
-                  fontSize: 96,
+                  fontSize: 84,
                   fontWeight: 900,
                   letterSpacing: '0.06em',
                   background: 'linear-gradient(180deg, #FFFFFF 45%, #D6D3D1 100%)',
@@ -275,12 +275,12 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           <div
             style={{
               position: 'absolute',
-              top: '70%',
-              left: '8%',
-              right: '8%',
+              top: '59.2%',
+              left: 0,
+              right: 0,
               display: 'flex',
               justifyContent: 'center',
-              gap: 32,
+              gap: 28,
             }}
           >
             {pills.map((pill, idx) => {
@@ -293,12 +293,12 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                   style={{
                     transform: `scale(${0.78 + 0.22 * pPop})`,
                     opacity: Math.min(pPop, exit),
-                    backgroundColor: 'rgba(255, 252, 248, 0.86)',
+                    backgroundColor: 'rgba(255, 252, 248, 0.88)',
                     color: '#1E1E1E',
                     fontFamily: FONT_DISPLAY,
-                    fontSize: 44,
+                    fontSize: 40,
                     fontWeight: 900,
-                    padding: '14px 36px',
+                    padding: '12px 32px',
                     borderRadius: 18,
                     boxShadow: '0 10px 28px rgba(0, 0, 0, 0.28)',
                     border: '2px solid rgba(235, 186, 192, 0.9)',
@@ -352,32 +352,32 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           <AbsoluteFill style={{ backgroundColor: 'rgba(245, 240, 234, 0.14)' }} />
         </AbsoluteFill>
 
-        {/* 左上方超大圆角奶白半透明干货白板 */}
+        {/* 上方超大圆角奶白半透明干货白板（严格遵守顶部 >=11% 安全区，为下方圆形 PIP 与 bottom:25% 字幕留足空间） */}
         <div
           style={{
             position: 'absolute',
-            top: '7.5%',
+            top: '11.2%',
             left: '7.5%',
             right: '7.5%',
             opacity,
-            transform: `translateY(${(1 - enter) * -28}px) scale(${0.95 + 0.05 * enter})`,
-            backgroundColor: 'rgba(255, 252, 248, 0.84)',
-            borderRadius: 60,
-            padding: '38px 44px 40px',
+            transform: `translateY(${(1 - enter) * -24}px) scale(${0.95 + 0.05 * enter})`,
+            backgroundColor: 'rgba(255, 252, 248, 0.86)',
+            borderRadius: 52,
+            padding: '28px 36px 32px',
             boxShadow: '0 24px 64px rgba(38, 32, 28, 0.16)',
-            border: '2px solid rgba(255, 255, 255, 0.72)',
+            border: '2px solid rgba(255, 255, 255, 0.75)',
             fontFamily: FONT_DISPLAY,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             {active.headerBadge ? (
               <div
                 style={{
-                  backgroundColor: 'rgba(128, 125, 122, 0.80)',
+                  backgroundColor: 'rgba(128, 125, 122, 0.82)',
                   color: '#FFFFFF',
-                  fontSize: 38,
+                  fontSize: 34,
                   fontWeight: 800,
-                  padding: '10px 28px',
+                  padding: '8px 24px',
                   borderRadius: 14,
                   letterSpacing: '0.04em',
                 }}
@@ -385,18 +385,18 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                 {active.headerBadge}
               </div>
             ) : <div />}
-            {active.boardEmoji ? <div style={{ fontSize: 66, lineHeight: 1 }}>{active.boardEmoji}</div> : null}
+            {active.boardEmoji ? <div style={{ fontSize: 56, lineHeight: 1 }}>{active.boardEmoji}</div> : null}
           </div>
 
           {active.boardTitle ? (
             <div
               style={{
-                fontSize: 56,
+                fontSize: 50,
                 fontWeight: 900,
                 color: '#FFFFFF',
                 WebkitTextStroke: '3px #1E1E1E',
                 paintOrder: 'stroke fill',
-                marginBottom: 24,
+                marginBottom: 18,
               }}
             >
               {active.boardTitle}
@@ -405,7 +405,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
 
           {/* 胶囊要点逐条弹出 */}
           {bullets.length > 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {bullets.map((b, idx) => {
                 if (nowSec < b.appearAtSec) return null;
                 const bFrame = Math.max(0, frame - Math.round(b.appearAtSec * fps));
@@ -416,11 +416,11 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                     style={{
                       transform: `translateX(${(1 - bPop) * -28}px) scale(${0.9 + 0.1 * bPop})`,
                       opacity: bPop,
-                      backgroundColor: 'rgba(130, 128, 126, 0.82)',
+                      backgroundColor: 'rgba(130, 128, 126, 0.84)',
                       color: '#FFFFFF',
-                      fontSize: 44,
+                      fontSize: 40,
                       fontWeight: 800,
-                      padding: '11px 28px',
+                      padding: '9px 24px',
                       borderRadius: 16,
                       width: 'fit-content',
                       boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
@@ -435,14 +435,14 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
 
           {/* ❌ / ✅ 对错对比 */}
           {active.doDont ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 26, marginTop: 8 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginTop: 6 }}>
               {nowSec >= active.doDont.wrongAtSec ? (
                 <div
                   style={{
-                    fontSize: 50,
+                    fontSize: 44,
                     fontWeight: 900,
                     color: '#FFFFFF',
-                    WebkitTextStroke: '3px #1E1E1E',
+                    WebkitTextStroke: '2.5px #1E1E1E',
                     paintOrder: 'stroke fill',
                     opacity: spring({
                       frame: Math.max(0, frame - Math.round(active.doDont.wrongAtSec * fps)),
@@ -451,17 +451,17 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                     }),
                   }}
                 >
-                  <span style={{ color: '#EF4444', WebkitTextStroke: '0px', marginRight: 14 }}>❌</span>
+                  <span style={{ color: '#EF4444', WebkitTextStroke: '0px', marginRight: 12 }}>❌</span>
                   {active.doDont.wrong}
                 </div>
               ) : null}
               {nowSec >= active.doDont.rightAtSec ? (
                 <div
                   style={{
-                    fontSize: 50,
+                    fontSize: 44,
                     fontWeight: 900,
                     color: '#FFFFFF',
-                    WebkitTextStroke: '3px #1E1E1E',
+                    WebkitTextStroke: '2.5px #1E1E1E',
                     paintOrder: 'stroke fill',
                     opacity: spring({
                       frame: Math.max(0, frame - Math.round(active.doDont.rightAtSec * fps)),
@@ -470,7 +470,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                     }),
                   }}
                 >
-                  <span style={{ color: '#22C55E', WebkitTextStroke: '0px', marginRight: 14 }}>✅</span>
+                  <span style={{ color: '#22C55E', WebkitTextStroke: '0px', marginRight: 12 }}>✅</span>
                   {active.doDont.right}
                 </div>
               ) : null}
@@ -481,7 +481,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           {active.pinkHighlight && nowSec >= (active.pinkHighlightAtSec ?? active.startSec) ? (
             <div
               style={{
-                marginTop: 22,
+                marginTop: 16,
                 textAlign: 'center',
                 opacity: spring({
                   frame: Math.max(
@@ -494,16 +494,16 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
               }}
             >
               {active.showRedArrows ? (
-                <div style={{ color: '#E11D48', fontSize: 34, fontWeight: 900, letterSpacing: 10, marginBottom: 2 }}>
+                <div style={{ color: '#E11D48', fontSize: 32, fontWeight: 900, letterSpacing: 10, marginBottom: 2 }}>
                   ↘ ↓ ↙
                 </div>
               ) : null}
               <div
                 style={{
-                  fontSize: 54,
+                  fontSize: 48,
                   fontWeight: 900,
                   color: '#EBBAC0',
-                  WebkitTextStroke: '3px #1E1E1E',
+                  WebkitTextStroke: '2.5px #1E1E1E',
                   paintOrder: 'stroke fill',
                   letterSpacing: '0.04em',
                 }}
@@ -514,35 +514,35 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           ) : null}
         </div>
 
-        {/* 右下角虚线环圆形人物画中画（完美避开主字幕 Y=82% 与上方白板） */}
+        {/* 右下角虚线环圆形人物画中画（右侧留白 17% 避开抖音点赞栏，底边 Y=1282px 严格位于 bottom:25% 字幕之上） */}
         <div
           style={{
             position: 'absolute',
-            right: '8%',
-            top: '55.5%',
+            right: '17%',
+            top: '49.5%',
             opacity,
             transform: `scale(${0.86 + 0.14 * enter})`,
           }}
         >
           {active.pipArcLabel ? (
-            <div style={{ position: 'absolute', top: -102, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', top: -86, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
               <ArcText
                 text={active.pipArcLabel}
-                radius={220}
-                startAngleDeg={-130}
-                endAngleDeg={-50}
-                fontSize={42}
+                radius={188}
+                startAngleDeg={-136}
+                endAngleDeg={-44}
+                fontSize={36}
                 fill="#EBBAC0"
                 stroke="#1E1E1E"
                 strokeWidth={2.5}
-                width={460}
-                height={220}
+                width={400}
+                height={196}
               />
             </div>
           ) : null}
           <CircularVideoPip
             videoSrc={videoSrc}
-            diameter={396}
+            diameter={332}
             faceFocusY={faceFocusY}
             zoom={1.52}
             dashedRing
@@ -566,9 +566,9 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           <div
             style={{
               position: 'absolute',
-              top: '63%',
-              left: '8%',
-              right: '8%',
+              top: '55.5%',
+              left: 0,
+              right: 0,
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
@@ -581,19 +581,19 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
               style={{
                 backgroundColor: 'rgba(18, 18, 22, 0.72)',
                 border: '3px solid #EBBAC0',
-                padding: '16px 34px',
+                padding: '14px 32px',
                 borderRadius: 20,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 16,
+                gap: 14,
                 boxShadow: '0 14px 36px rgba(0,0,0,0.42)',
               }}
             >
-              <span style={{ fontSize: 52 }}>⚠️</span>
+              <span style={{ fontSize: 48 }}>⚠️</span>
               <span
                 style={{
                   fontFamily: FONT_DISPLAY,
-                  fontSize: 54,
+                  fontSize: 48,
                   fontWeight: 900,
                   color: '#EBBAC0',
                   WebkitTextStroke: '2.5px #1E1E1E',
@@ -621,7 +621,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                 key={idx}
                 style={{
                   position: 'absolute',
-                  top: `${2.5 + dm.row * 3.4}%`,
+                  top: `${11.5 + dm.row * 3.2}%`,
                   left: `${xPct}%`,
                   whiteSpace: 'nowrap',
                   fontFamily: FONT_DISPLAY,

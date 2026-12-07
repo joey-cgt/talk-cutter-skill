@@ -37,7 +37,7 @@ export interface SubtitlePreset {
   animation: 'pop' | 'karaoke' | 'fade_up' | 'slide' | 'none';
   keywordHighlightMode: 'color_scale' | 'bg_pill' | 'underline' | 'none';
   backgroundPill?: boolean;
-  visualStyle?: 'bold_stroke' | 'serif_glass_bar';
+  visualStyle?: 'bold_stroke' | 'serif_glass_bar' | 'serif_outline_warm' | 'morandi_clean_ink';
   fontWeight?: number;
 }
 
@@ -263,6 +263,165 @@ export interface SfxCueItem {
   reason?: string;
 }
 
+export type DialogueAvatarPreset = 'female_warm' | 'female_bob' | 'male_colleague' | 'host_reply';
+
+export interface DialogueQuoteLine {
+  text: string;
+  /** 本行中以香槟奶金 #F3E8B8 高亮的关键词（可多个） */
+  highlights?: string[];
+  appearAtSec?: number;
+}
+
+export interface DialogueStageItem {
+  id: string;
+  ruleId?: string;
+  reason?: string;
+  startSec: number;
+  endSec: number;
+  kind:
+    | 'topic_corner_header'
+    | 'opening_hero_serif'
+    | 'flank_backdrop_serif'
+    | 'chapter_typewriter'
+    | 'dialogue_compare_stage'
+    | 'serif_quote_callout'
+    | 'verdict_equation';
+  /** 是否在激活期间自动隐藏底部小号主字幕，防止大字/对话泡与小字幕重复（默认除 corner/hero/flank 外为 true） */
+  hideMainSubtitle?: boolean;
+  /** topic_corner_header（右上常驻双行主题） */
+  topLine?: string;
+  bottomLine?: string;
+  /** opening_hero_serif（开场胸前渐变大宋体） */
+  heroText?: string;
+  /** flank_backdrop_serif（人脸左右两侧香槟金景深大字，2字最佳） */
+  leftChar?: string;
+  rightChar?: string;
+  /** chapter_typewriter（模糊底+左上圆框博主+银白编号+发光细线打字机章节卡） */
+  chapterNum?: string;
+  line1?: string;
+  line2?: string;
+  /** 章节标题中以香槟奶金高亮的关键词 */
+  titleHighlights?: string[];
+  /** dialogue_compare_stage（情景对话对比舞台：提问泡 -> 普通回答红线划掉下沉 -> 高情商回答鎏金展开） */
+  promptText?: string;
+  promptAtSec?: number;
+  promptDurationSec?: number;
+  promptAvatar?: DialogueAvatarPreset;
+  ordinaryText?: string;
+  ordinaryAtSec?: number;
+  ordinaryDurationSec?: number;
+  /** 普通回答出现时的轻柔旁白提示，例如「普通人可能只会说」 */
+  ordinaryCaption?: string;
+  ordinaryCaptionAtSec?: number;
+  betterText?: string;
+  betterAtSec?: number;
+  betterDurationSec?: number;
+  /** 高情商回答切入前的旁白提示，例如「高情商的场面话会说」 */
+  betterCaption?: string;
+  betterCaptionAtSec?: number;
+  replyAvatar?: DialogueAvatarPreset;
+  /** serif_quote_callout（实拍胸前大宋体金句/错落双行高光金句） */
+  quoteLines?: DialogueQuoteLine[];
+  quoteSizeMode?: 'hero' | 'parallel';
+  /** verdict_equation（概念纠偏不等式，如 口无遮拦 ≠ 真诚） */
+  leftTerm?: string;
+  operator?: '≠' | '=' | '→';
+  rightTerm?: string;
+}
+
+export type MorandiPaletteId = 'slate_blush' | 'mist_blue_mint' | 'sage_cream';
+
+export interface LandscapeConfig {
+  /** 由 scripts/select_adaptive_palette.py 自动选出（或手动覆盖）的 3 套莫兰迪渐变配色之一 */
+  paletteId: MorandiPaletteId;
+  paletteReason?: string;
+  /** 原片实际宽高比（width / height，如 16:9=1.778、4:3=1.333、1:1=1.0），自动适配中窗尺寸与圆框缩放，防裁切防遮挡 */
+  sourceAspectRatio?: number;
+  /** 顶部默认常驻双行标题（第一行胶囊 + 第二行粗黑大字；可被 header_banner 随章节动态覆盖） */
+  defaultBadgeText?: string;
+  defaultTitleText?: string;
+  /** 可选轻副标（默认留空，杜绝原片个人水印） */
+  defaultSubline?: string;
+}
+
+export interface LandscapeFloatingTag {
+  text: string;
+  side: 'left' | 'right';
+  topPct: number;
+  appearAtSec: number;
+}
+
+export interface LandscapeThoughtRow {
+  quote: string;
+  englishSub?: string;
+  side: 'left' | 'right';
+  appearAtSec: number;
+}
+
+export interface LandscapeMemoCard {
+  title: string;
+  englishSub?: string;
+  icon?: 'record' | 'review' | 'focus' | 'repeat' | 'chat' | 'script' | 'spark';
+  appearAtSec: number;
+}
+
+export interface LandscapeStageItem {
+  id: string;
+  ruleId?: string;
+  reason?: string;
+  startSec: number;
+  endSec: number;
+  kind:
+    | 'header_banner'
+    | 'inframe_kinetic_hook'
+    | 'broll_stage'
+    | 'thought_bubbles_stage'
+    | 'memo_checklist_stage'
+    | 'chapter_blur_banner'
+    | 'inframe_blur_quote'
+    | 'dual_window_compare';
+  /** 激活时是否自动隐藏底部主字幕（默认 thought_bubbles_stage / memo_checklist_stage / chapter_blur_banner 为 true） */
+  hideMainSubtitle?: boolean;
+  /** header_banner */
+  badgeText?: string;
+  titleText?: string;
+  subline?: string;
+  /** inframe_kinetic_hook */
+  hookMode?: 'flank_keyword' | 'quote_ribbon' | 'floating_tags' | 'viewfinder_rec';
+  leftChar?: string;
+  rightChar?: string;
+  bubbleText?: string;
+  bubbleAtSec?: number;
+  ribbonLead?: string;
+  ribbonText?: string;
+  floatingTags?: LandscapeFloatingTag[];
+  /** broll_stage */
+  brollSrc?: string;
+  brollMediaType?: 'video' | 'image';
+  brollTrimStartSec?: number;
+  leftBadge?: string;
+  centerOverlayQuote?: string;
+  centerOverlayAtSec?: number;
+  /** thought_bubbles_stage */
+  thoughtRows?: LandscapeThoughtRow[];
+  /** memo_checklist_stage */
+  memoCards?: LandscapeMemoCard[];
+  /** chapter_blur_banner */
+  chapterLabel?: string;
+  chapterTitle?: string;
+  chapterSubPill?: string;
+  /** inframe_blur_quote */
+  quoteText?: string;
+  quoteEnglish?: string;
+  /** dual_window_compare */
+  topWindowLabel?: string;
+  topWindowSrc?: string;
+  topWindowMediaType?: 'video' | 'image';
+  bottomWindowLabel?: string;
+  bottomWindowSrc?: string;
+  bottomWindowMediaType?: 'video' | 'image';
+}
+
 export interface TimelinePlan {
   planVersion: string;
   templateId: string;
@@ -283,6 +442,9 @@ export interface TimelinePlan {
   transitions?: TransitionItem[];
   creamStages?: CreamStageItem[];
   editorialStages?: EditorialStageItem[];
+  dialogueStages?: DialogueStageItem[];
+  landscapeConfig?: LandscapeConfig;
+  landscapeStages?: LandscapeStageItem[];
   brollClips?: BrollClipItem[];
   sfxCues?: SfxCueItem[];
 }

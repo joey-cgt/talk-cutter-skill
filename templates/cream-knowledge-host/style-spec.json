@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "templateId": "cream-knowledge-host",
-  "name": "奶油知性干货口播流",
+  "name": "奶油知性干货口播流（参考视频5）",
   "summary": "低饱和奶油暖灰高级干货口播风格：克制宋体半透明底条字幕 + 高斯模糊白板板书 + 人物虚线抠像/圆形画中画 + 场景拟物 UI + 张弛有度的实拍留白节奏。",
   "sourceReference": {
-    "origin": "builtin-reference-cream-host",
+    "origin": "参考视频5.mp4 (workspace/refs/ref-05)",
     "orientation": "portrait",
     "durationSec": 96.2,
     "styleTags": [

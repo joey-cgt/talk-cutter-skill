@@ -39,6 +39,30 @@ def collect_qa_timestamps(plan: dict) -> list[tuple[float, str]]:
         e = to_sec(item["endSec"])
         points.append((round(s + (e - s) * 0.68, 3), f"ed_{idx}_{item.get('kind', '')[:10]}"))
 
+    for idx, item in enumerate(plan.get("dialogueStages", []), start=1):
+        kind = item.get("kind", "")
+        if kind == "topic_corner_header":
+            continue
+        s = to_sec(item["startSec"])
+        e = to_sec(item["endSec"])
+        if kind == "dialogue_compare_stage":
+            # 既抽普通回答出现点，也抽高情商替换+红线划除完成点
+            better_at = item.get("betterAtSec")
+            ord_at = item.get("ordinaryAtSec")
+            if ord_at is not None and better_at is not None:
+                points.append((round(min(e - 0.1, float(ord_at) + (float(better_at) - float(ord_at)) * 0.55), 3), f"dlg_{idx}_ord"))
+            points.append((round(s + (e - s) * 0.84, 3), f"dlg_{idx}_better"))
+        else:
+            points.append((round(s + (e - s) * 0.72, 3), f"dlg_{idx}_{kind[:10]}"))
+
+    for idx, item in enumerate(plan.get("landscapeStages", []), start=1):
+        kind = item.get("kind", "")
+        if kind == "header_banner":
+            continue
+        s = to_sec(item["startSec"])
+        e = to_sec(item["endSec"])
+        points.append((round(s + (e - s) * 0.72, 3), f"land_{idx}_{kind[:10]}"))
+
     for idx, item in enumerate(plan.get("brollClips", []), start=1):
         s = to_sec(item["startSec"])
         e = to_sec(item["endSec"])

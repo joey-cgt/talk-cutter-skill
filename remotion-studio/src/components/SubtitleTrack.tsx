@@ -5,6 +5,7 @@ import type { PlanStyle, SubtitleItem } from '../types/plan';
 interface SubtitleTrackProps {
   subtitles: SubtitleItem[];
   styleSpec: PlanStyle;
+  hidden?: boolean;
 }
 
 function splitHighlightedText(text: string, highlights: string[] = []): Array<{ text: string; hit: boolean }> {
@@ -28,10 +29,14 @@ function splitHighlightedText(text: string, highlights: string[] = []): Array<{ 
     }));
 }
 
-export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSpec }) => {
+export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSpec, hidden = false }) => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
   const nowSec = frame / fps;
+
+  if (hidden) {
+    return null;
+  }
 
   const active = subtitles.find((s) => nowSec >= s.startSec && nowSec <= s.endSec);
   if (!active) {
@@ -47,7 +52,14 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
 
   const { palette, typography, subtitlePreset, safeZone } = styleSpec;
   const isSerifBar = subtitlePreset.visualStyle === 'serif_glass_bar';
-  const strokeW = isSerifBar ? 0 : (typography.strokeWidthPx ?? 5);
+  const isWarmSerif = subtitlePreset.visualStyle === 'serif_outline_warm';
+  const isMorandiInk = subtitlePreset.visualStyle === 'morandi_clean_ink';
+  const strokeW =
+    isSerifBar || isMorandiInk
+      ? 0
+      : isWarmSerif
+        ? (typography.strokeWidthPx ?? 2)
+        : (typography.strokeWidthPx ?? 5);
   const animType = subtitlePreset.animation;
 
   let transform = 'none';
@@ -101,22 +113,29 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
           style={{
             maxWidth: finalMaxWidthPx,
             textAlign: 'center',
-            lineHeight: isSerifBar ? 1.38 : 1.32,
+            lineHeight: isSerifBar ? 1.38 : isWarmSerif ? 1.36 : isMorandiInk ? 1.34 : 1.32,
             whiteSpace: 'pre-wrap',
             wordBreak: 'keep-all',
             fontFamily: typography.fontFamily,
             fontSize: typography.subtitleSizePx,
-            fontWeight: subtitlePreset.fontWeight ?? (isSerifBar ? 500 : 900),
-            letterSpacing: isSerifBar ? '0.08em' : '0.02em',
+            fontWeight:
+              subtitlePreset.fontWeight ?? (isSerifBar ? 500 : isWarmSerif ? 700 : isMorandiInk ? 800 : 900),
+            letterSpacing: isSerifBar ? '0.08em' : isWarmSerif ? '0.05em' : isMorandiInk ? '0.04em' : '0.02em',
             padding: isSerifBar
               ? '8px 20px'
-              : subtitlePreset.backgroundPill
+              : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill
                 ? '12px 26px'
                 : '4px 12px',
-            borderRadius: isSerifBar ? 4 : subtitlePreset.backgroundPill ? 18 : 0,
+            borderRadius: isSerifBar ? 4 : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill ? 18 : 0,
             backgroundColor:
-              isSerifBar || subtitlePreset.backgroundPill ? palette.surfaceDark : 'transparent',
-            textShadow: typography.shadowCss ?? '0 5px 18px rgba(0, 0, 0, 0.7)',
+              !isWarmSerif && !isMorandiInk && (isSerifBar || subtitlePreset.backgroundPill)
+                ? palette.surfaceDark
+                : 'transparent',
+            textShadow: isMorandiInk
+              ? '0 2px 10px rgba(255, 255, 255, 0.55)'
+              : isWarmSerif
+                ? '0 4px 16px rgba(24, 18, 14, 0.56), 0 1px 4px rgba(0, 0, 0, 0.72)'
+                : (typography.shadowCss ?? '0 5px 18px rgba(0, 0, 0, 0.7)'),
             WebkitTextStroke: strokeW > 0 ? `${strokeW}px ${palette.stroke}` : '0px transparent',
             paintOrder: 'stroke fill',
           }}
@@ -152,7 +171,7 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
                 key={idx}
                 style={{
                   color: palette.accent,
-                  fontSize: Math.round(typography.subtitleSizePx * 1.12),
+                  fontSize: Math.round(typography.subtitleSizePx * (isWarmSerif ? 1.05 : 1.12)),
                   display: 'inline-block',
                   margin: '0 2px',
                 }}

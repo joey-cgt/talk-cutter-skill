@@ -167,6 +167,76 @@
           "reason": { "type": "string" }
         }
       }
+    },
+    "dialogueStages": {
+      "type": "array",
+      "description": "暖调知性对话流（warm-dialogue-serif）专属舞台轨道（常驻右上主题、渐变开场字、两侧景深字、打字机章节卡、红线划除情景对话对比、胸前金句与概念不等式）",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "topic_corner_header",
+              "opening_hero_serif",
+              "flank_backdrop_serif",
+              "chapter_typewriter",
+              "dialogue_compare_stage",
+              "serif_quote_callout",
+              "verdict_equation"
+            ]
+          },
+          "hideMainSubtitle": { "type": "boolean" }
+        }
+      }
+    },
+    "landscapeConfig": {
+      "type": "object",
+      "description": "莫兰迪高级灰·横屏竖装演播室（landscape-morandi-studio）全局自适应配色与顶部默认标题配置",
+      "required": ["paletteId"],
+      "properties": {
+        "paletteId": { "type": "string", "enum": ["slate_blush", "mist_blue_mint", "sage_cream"] },
+        "paletteReason": { "type": "string" },
+        "sourceAspectRatio": { "type": "number", "minimum": 0.75, "maximum": 2.4 },
+        "defaultBadgeText": { "type": "string" },
+        "defaultTitleText": { "type": "string" },
+        "defaultSubline": { "type": "string" }
+      }
+    },
+    "landscapeStages": {
+      "type": "array",
+      "description": "莫兰迪高级灰·横屏竖装演播室（landscape-morandi-studio）专属舞台轨道",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" },
+          "startSec": { "type": "number" },
+          "endSec": { "type": "number" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "header_banner",
+              "inframe_kinetic_hook",
+              "broll_stage",
+              "thought_bubbles_stage",
+              "memo_checklist_stage",
+              "chapter_blur_banner",
+              "inframe_blur_quote",
+              "dual_window_compare"
+            ]
+          },
+          "hideMainSubtitle": { "type": "boolean" }
+        }
+      }
     }
   }
 }

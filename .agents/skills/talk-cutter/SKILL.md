@@ -31,6 +31,8 @@ description: >-
 - **已有正式模板库目录**：`templates/<template-id>/`（每次执行前先列出该目录确认当前可用模板），目前已验收正式模板：
   1. `cream-knowledge-host`（参考视频5）：奶油知性“小黑板课件流”——细宋体底条字幕 + 高斯模糊奶白板书 + 圆形/虚线人物 PIP + 拟物 UI + 黑底头像片尾卡，适合结构化笔记/避坑清单口播。
   2. `editorial-kinetic-serif`（参考视频3）：高定杂志“动态排版流”——95% 保留实拍手势 + 左上角常驻荧光黄笔刷书签 + 超大斜体衬线序号 + 无底条鹅黄高亮动效字幕 + 双肩 `*标签` + 右侧柔雾大数字 + 反义词字形变形 + 无黑屏互动轻收尾，适合多招数快节奏教学口播。
+  3. `warm-dialogue-serif`（参考视频7）：暖调知性“情景对话流”——华文中宋粗宋体 + 香槟奶金体系 + 无底条细描边主字幕 + 右上双行常驻主题栏（`top: 7.4%`）+ 发光星芒细线打字机章节卡 + 模糊底左上奶油笔触圆形 PIP 情景对话气泡对比（普通回答红线划除下沉 ↔ 高情商回答鎏金展开）+ 胸前大宋体金句/珊瑚橙概念不等式 + 温情自然收尾，适合高情商沟通、职场话术、人际心理与认知口播。
+  4. `landscape-morandi-studio`（参考视频8，**统一用于横屏及近方形 `16:9 / 3:2 / 4:3 / 5:4 / 1:1` 原片**）：莫兰迪高级灰“横屏竖装演播室”——自动按原片宽高比 `sourceAspectRatio` 适配中窗构图（16:9 满宽 / 4:3 高窗 / 1:1 居中圆角画框，零暴裁）+ 内置 3 套莫兰迪高级灰渐变配色（`slate_blush` 灰蓝暖杏 / `mist_blue_mint` 雾霾蓝薄荷 / `sage_cream` 青灰松绿奶油）并通过 `scripts/select_adaptive_palette.py` 根据原片画面色温与主色自动匹配 + 动态章节标题 + 视窗夹框大字/浮动气泡/`● REC` 取景框 + B-roll 左标右圆框 + 全画布内心独白圆框 + 磨砂虚线清单卡与底部圆角浮窗 + 上下双虚线对比视窗，无个人水印。
 
 ---
 
@@ -70,7 +72,7 @@ description: >-
 每当用户提供**原始口播素材**并指定 `templates/<template-id>/` 时，严格执行以下 7 步：
 
 1. **读取目标模板与原片诊断**
-   - 先完整阅读 `templates/<template-id>/template.md` 与 `style-spec.json`。
+   - 先完整阅读 `templates/<template-id>/template.md` 与 `style-spec.json`。若选用 `landscape-morandi-studio`（横屏/4:3/近1:1 统一自适应竖装模板），还需运行 `.venv\Scripts\python.exe scripts\select_adaptive_palette.py --video "<原片路径>"` 自动探测原片宽高比与最和谐的莫兰迪渐变配色，并将 `recommendedPaletteId` 与 `sourceAspectRatio` 同步写入 `plan.landscapeConfig`。
    - 运行 `ingest_video.py` 探测原片分辨率、帧率、编码（`video_codec`）并抽取 16kHz WAV。
    - 抽取 6~16 张原片构图检查图（`extract_frames.py --interval 8.0`）并**目视测量人物面部坐标 `faceFocusY` 及手部活动区**，确保后续排版零遮脸。
 2. **编码归一化（硬约束）**
