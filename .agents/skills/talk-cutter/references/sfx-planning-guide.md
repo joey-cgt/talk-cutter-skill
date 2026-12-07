@@ -25,7 +25,8 @@
 3. **硬间距与节奏留白**：
    - 相邻两条音效的 `atSec` 间隔原则上 **`≥ 2.0s`**（仅 `❌/✅` 连续对比这类成对视觉事件允许缩短至 `≥ 1.2s`）。
    - **禁止同时叠加 2 条及以上响亮音效**；保留纯净口播对话呼吸区，全片平均密度建议 **每 3~5 秒 1 条**。
-   - **防机械重复**：同一 `sfxId` 避免连续两次出现；同类事件（如多次切入知识点/B-roll）在候选池内轮换（如 `sfx_19_quick_whoosh_shua` / `sfx_28_deep_whoosh_hu` / `sfx_18_book_page_flip`）。
+   - **相邻音效严禁重复（红线）**：按时间顺序排列的相邻两条音效，**严禁使用同一个 `sfxId`**（仅 `3-2-1` 这类连续同拍倒数序列允许音量递进复用）；同类事件（如多次切入知识点、金句卡或 B-roll）必须在候选池内错开轮换（如 `sfx_39_ui_line_slide` / `sfx_37_correct_ding` / `sfx_22_fairy_dust_sparkle` / `sfx_19_quick_whoosh_shua` / `sfx_28_deep_whoosh_hu` / `sfx_18_book_page_flip`），并在输出 `props.json` 时自检确认零相邻重复。
+   - **人物定格出场（`freezeIntro`）标准三段配音**：入场定格瞬间配 `sfx_40_camera_shutter`（快门） → `+0.18s` 文字展开配 `sfx_22_fairy_dust_sparkle`（轻星光） → 结束前最后 12 帧（`freezeAtSec + durationSec - 0.40s`）收回归位瞬间配 `sfx_19_quick_whoosh_shua`（`0.384s`「唰」转场，与收回动画 1:1 严丝合缝）。
 
 ---
 

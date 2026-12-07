@@ -54,20 +54,30 @@ def infer_alpha(model: torch.nn.Module, rgb: np.ndarray, input_size: tuple[int, 
     return np.clip(alpha, 0.0, 1.0).astype(np.float32)
 
 
-def keep_primary_subject(alpha: np.ndarray, threshold: float = 0.45) -> np.ndarray:
-    """保留最大连通人物主体，剔除背景角落孤立噪点。"""
-    binary = (alpha >= threshold).astype(np.uint8)
+def keep_primary_subject(
+    alpha: np.ndarray,
+    threshold: float = 0.45,
+    roi_x_min: float = 0.0,
+    roi_x_max: float = 1.0,
+) -> np.ndarray:
+    """保留指定水平 ROI 区间内的最大连通人物主体，剔除背景角落或其他同框人物。"""
+    h, w = alpha.shape
+    roi_mask = np.zeros((h, w), dtype=np.float32)
+    x0 = max(0, min(w, int(round(w * roi_x_min))))
+    x1 = max(x0 + 1, min(w, int(round(w * roi_x_max))))
+    roi_mask[:, x0:x1] = 1.0
+    scoped = alpha * roi_mask
+
+    binary = (scoped >= threshold).astype(np.uint8)
     num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
     if num_labels <= 1:
-        return alpha
-    # 找到最大前景连通域
+        return scoped
     areas = stats[1:, cv2.CC_STAT_AREA]
     main_label = int(np.argmax(areas)) + 1
     keep = (labels == main_label).astype(np.uint8)
-    # 适度向外扩张 14px 保留发丝和耳坠半透明区域
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (29, 29))
     keep_dilated = cv2.dilate(keep, kernel, iterations=1)
-    return alpha * keep_dilated.astype(np.float32)
+    return scoped * keep_dilated.astype(np.float32)
 
 
 def build_white_outlined_rgba(
@@ -125,6 +135,8 @@ def main() -> None:
     parser.add_argument("--image", help="Or directly specify an image path")
     parser.add_argument("--out-dir", required=True, help="Output directory for bg JPG & outlined PNG")
     parser.add_argument("--outline-px", type=float, default=11.0, help="White outline thickness in source pixels")
+    parser.add_argument("--roi-x-min", type=float, default=0.0, help="Horizontal ROI min ratio [0..1] for multi-person frames")
+    parser.add_argument("--roi-x-max", type=float, default=1.0, help="Horizontal ROI max ratio [0..1] for multi-person frames")
     parser.add_argument("--cache-dir", default=str(DEFAULT_CACHE_DIR), help="ModelScope cache directory")
     args = parser.parse_args()
 
@@ -151,7 +163,7 @@ def main() -> None:
 
     model = load_rmbg_model(Path(args.cache_dir))
     alpha = infer_alpha(model, rgb)
-    alpha = keep_primary_subject(alpha)
+    alpha = keep_primary_subject(alpha, roi_x_min=args.roi_x_min, roi_x_max=args.roi_x_max)
     rgba = build_white_outlined_rgba(rgb, alpha, outline_px=args.outline_px)
 
     out_png = out_dir / "freeze_portrait_outlined.png"

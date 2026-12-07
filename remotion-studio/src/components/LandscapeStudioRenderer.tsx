@@ -1080,8 +1080,8 @@ export const LandscapeStudioRenderer: React.FC<LandscapeStudioRendererProps> = (
           style={{
             position: 'absolute',
             top: 256,
-            left: 72,
-            right: 72,
+            left: 96,
+            right: 96,
             bottom: 490,
             display: 'flex',
             flexDirection: 'column',
@@ -1177,8 +1177,8 @@ export const LandscapeStudioRenderer: React.FC<LandscapeStudioRendererProps> = (
             style={{
               position: 'absolute',
               top: 228,
-              left: 72,
-              right: 72,
+              left: 96,
+              right: 96,
               display: 'flex',
               flexDirection: 'column',
               gap: (activeMemo.memoCards?.length ?? 0) >= 4 ? 22 : 34,

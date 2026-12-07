@@ -257,20 +257,20 @@ export const PortraitFreezeIntroLayer: React.FC<PortraitFreezeIntroLayerProps> =
         }}
       />
 
-      {/* 4. 右侧人物介绍文字卡（竖屏模式采用安全区玻璃浮卡护字，避开右侧互动栏与上下危险区） */}
+      {/* 4. 右侧人物介绍文字卡（左右严守 96px 小红书防裁安全区，避免全面屏边缘文字被切） */}
       <div
         style={{
           position: 'absolute',
           ...(isPortrait
             ? {
                 left: '43%',
-                right: '8.5%',
+                right: 96,
                 top: '22%',
                 bottom: '28%',
               }
             : {
-                left: '47.5%',
-                right: '4.5%',
+                left: '46.5%',
+                right: 96,
                 top: 0,
                 bottom: 0,
               }),
@@ -324,7 +324,7 @@ export const PortraitFreezeIntroLayer: React.FC<PortraitFreezeIntroLayerProps> =
             <div
               style={{
                 fontFamily: FONT_SERIF,
-                fontSize: isPortrait ? 58 : 56,
+                fontSize: isPortrait ? 54 : 52,
                 fontWeight: 700,
                 lineHeight: 1.12,
                 letterSpacing: '0.06em',
@@ -387,10 +387,10 @@ export const PortraitFreezeIntroLayer: React.FC<PortraitFreezeIntroLayerProps> =
                   <span
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: isPortrait ? 28 : 27,
+                      fontSize: isPortrait ? 26 : 25,
                       fontWeight: 600,
                       color: 'rgba(255, 253, 248, 0.96)',
-                      letterSpacing: '0.04em',
+                      letterSpacing: '0.035em',
                       lineHeight: 1.32,
                       textShadow: '0 2px 10px rgba(2, 8, 22, 0.8)',
                       whiteSpace: isPortrait ? 'normal' : 'nowrap',
@@ -407,9 +407,9 @@ export const PortraitFreezeIntroLayer: React.FC<PortraitFreezeIntroLayerProps> =
           {fi.highlightCredential ? (
             <div
               style={{
-                marginTop: isPortrait ? 24 : 20,
+                marginTop: isPortrait ? 22 : 18,
                 display: 'inline-block',
-                padding: isPortrait ? '11px 22px' : '10px 22px',
+                padding: isPortrait ? '10px 18px' : '9px 18px',
                 borderRadius: 10,
                 background: theme.badgeBg,
                 border: `1.5px solid ${theme.accentBorder}`,
@@ -421,10 +421,10 @@ export const PortraitFreezeIntroLayer: React.FC<PortraitFreezeIntroLayerProps> =
               <span
                 style={{
                   fontFamily: FONT_SANS,
-                  fontSize: isPortrait ? 27 : 27,
+                  fontSize: isPortrait ? 25 : 24,
                   fontWeight: 800,
                   color: theme.accentText,
-                  letterSpacing: '0.05em',
+                  letterSpacing: '0.04em',
                   whiteSpace: 'nowrap',
                 }}
               >

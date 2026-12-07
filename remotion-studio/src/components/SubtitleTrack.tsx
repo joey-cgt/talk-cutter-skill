@@ -80,12 +80,13 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
 
   const useBottomAnchor = typeof subtitlePreset.bottomAnchorPct === 'number';
   const maxWidthPx = subtitlePreset.maxWidthPx ?? 680;
-  // 严格以画布中轴（X = 50%）视觉居中，同时按右侧最大安全留白对称约束最大宽度，确保右缘永不侵入右侧互动栏
+  // 严格以画布中轴（X = 50%）视觉居中：同时受小红书全面屏左右各 96px 防裁线（宽 <= 888px）与安全区对称约束
+  const xhsSafeMaxWidth = Math.max(360, width - 192);
   const symmetricSafeMaxWidth = Math.max(
     360,
     Math.round(width * (1 - (2 * Math.max(safeZone.leftPct, safeZone.rightPct)) / 100))
   );
-  const finalMaxWidthPx = Math.min(maxWidthPx, symmetricSafeMaxWidth);
+  const finalMaxWidthPx = Math.min(maxWidthPx, symmetricSafeMaxWidth, xhsSafeMaxWidth);
 
   return (
     <AbsoluteFill

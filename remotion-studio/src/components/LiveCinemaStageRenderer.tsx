@@ -430,13 +430,16 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
 
   const activeStages = stages.filter((s) => nowSec >= s.startSec && nowSec < s.endSec);
   const totalStepsFormatted = String(steps.length).padStart(2, '0');
-  const sideInset = geom.isInsetCard ? 22 : 34;
+  // 小红书全面屏 9:16 放大裁切防线：左右各留至少 96px 安全边距（核心区宽度 <= 888px）
+  const XHS_SAFE_MARGIN_X = 96;
+  const sideInset = geom.isInsetCard ? Math.max(24, XHS_SAFE_MARGIN_X - geom.winLeft) : XHS_SAFE_MARGIN_X;
   const maxTitleChars = Math.max(
     (config.titleLine1 ?? '').length,
     (config.titleLine2 ?? '').length
   );
-  // 12字以内用 68px 大气饱满，13~14字 62px，15字及以上 56px，确保永不意外折行
-  const titleFontSize = maxTitleChars <= 12 ? 68 : maxTitleChars <= 14 ? 62 : 56;
+  // 严格控制在 888px 核心宽度内：<=11字 68px，12字 64px，13~14字 58px，>=15字 52px
+  const titleFontSize =
+    maxTitleChars <= 11 ? 68 : maxTitleChars <= 12 ? 64 : maxTitleChars <= 14 ? 58 : 52;
 
   return (
     <AbsoluteFill
@@ -453,13 +456,13 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
         }}
       />
 
-      {/* ==================== 1. 顶部场景眉标 + 双行高定粗宋体主标题（上移至 148px 黄金视觉重心） ==================== */}
+      {/* ==================== 1. 顶部场景眉标 + 双行高定粗宋体主标题（左右各留 96px 防小红书裁切） ==================== */}
       <div
         style={{
           position: 'absolute',
           top: geom.headerTop,
-          left: 44,
-          right: 44,
+          left: XHS_SAFE_MARGIN_X,
+          right: XHS_SAFE_MARGIN_X,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -470,17 +473,18 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 16,
-            padding: '8px 32px',
+            gap: 14,
+            padding: '8px 26px',
             borderRadius: 999,
             border: `1.4px solid ${theme.eyebrowBorder}`,
             backgroundColor: theme.eyebrowBg,
             fontFamily: FONT_SANS,
-            fontSize: 28,
+            fontSize: 26,
             fontWeight: 600,
-            letterSpacing: '0.12em',
+            letterSpacing: '0.10em',
             color: theme.eyebrowText,
             boxShadow: '0 6px 20px rgba(0, 0, 0, 0.28)',
+            maxWidth: '100%',
           }}
         >
           <span style={{ color: theme.eyebrowStar }}>✦</span>
@@ -524,21 +528,21 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
         ) : null}
       </div>
 
-      {/* ==================== 2. 实时上帝视角拆解 / 现场导览批注卡（可选，steps 为空自动隐藏） ==================== */}
+      {/* ==================== 2. 实时上帝视角拆解 / 现场导览批注卡（左右各留 96px，宽 888px 防小红书裁切） ==================== */}
       {currentStep ? (
         <div
           style={{
             position: 'absolute',
             top: geom.cardTop,
-            left: 56,
-            right: 56,
+            left: XHS_SAFE_MARGIN_X,
+            right: XHS_SAFE_MARGIN_X,
             height: 136,
             borderRadius: 18,
             background: theme.cardBg,
             border: `1.5px solid ${theme.cardBorder}`,
             boxShadow:
               '0 14px 36px rgba(2, 8, 20, 0.46), inset 0 1px 0 rgba(255, 244, 214, 0.16)',
-            padding: '16px 28px 16px 32px',
+            padding: '15px 24px 15px 28px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -575,11 +579,11 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
                   background: theme.stepBadgeGradient,
                   color: theme.stepBadgeText,
                   fontFamily: FONT_SANS,
-                  fontSize: 22,
+                  fontSize: 21,
                   fontWeight: 900,
-                  padding: '3px 14px',
+                  padding: '3px 12px',
                   borderRadius: 6,
-                  letterSpacing: '0.06em',
+                  letterSpacing: '0.05em',
                 }}
               >
                 {badgePrefix ? `${badgePrefix} ` : ''}
@@ -588,10 +592,10 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
               <span
                 style={{
                   fontFamily: FONT_SANS,
-                  fontSize: 28,
+                  fontSize: 26,
                   fontWeight: 800,
                   color: theme.stepTagColor,
-                  letterSpacing: '0.05em',
+                  letterSpacing: '0.04em',
                 }}
               >
                 {currentStep.tag}
@@ -622,14 +626,14 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
             </div>
           </div>
 
-          {/* 卡片底行：拆解/导览正文（绝不截断省略号） */}
+          {/* 卡片底行：拆解/导览正文（888px 安全宽内单行清晰不折行） */}
           <div
             style={{
               fontFamily: FONT_SANS,
-              fontSize: 28,
+              fontSize: 25,
               fontWeight: 600,
               color: theme.insightColor,
-              letterSpacing: '0.025em',
+              letterSpacing: '0.02em',
               lineHeight: 1.34,
             }}
           >
@@ -846,9 +850,9 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
                         position: 'absolute',
                         top: `${tag.topPct}%`,
                         ...(tag.side === 'left'
-                          ? { left: Math.round(42 * geom.overlayScale) }
-                          : { right: Math.round(42 * geom.overlayScale) }),
-                        padding: '10px 22px',
+                          ? { left: sideInset }
+                          : { right: sideInset }),
+                        padding: '10px 20px',
                         borderRadius: 10,
                         backgroundColor: theme.overlayBg,
                         border: `1.5px solid ${theme.cardBorder}`,
