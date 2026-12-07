@@ -14,6 +14,11 @@ import {
   LandscapeStudioRenderer,
   shouldHideMainSubtitleForLandscape,
 } from '../components/LandscapeStudioRenderer';
+import {
+  PortraitFreezeIntroLayer,
+  getPortraitFreezeTiming,
+  isInPortraitFreeze,
+} from '../components/PortraitFreezeIntroLayer';
 import { SfxTrack } from '../components/SfxTrack';
 import { SubtitleTrack } from '../components/SubtitleTrack';
 import { TransitionEffect } from '../components/TransitionEffect';
@@ -28,27 +33,47 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
   const mediaFrames = plan.video.sourceDurationSec
     ? Math.min(durationInFrames, Math.floor(plan.video.sourceDurationSec * fps))
     : durationInFrames;
-  const hideSubtitles =
-    shouldHideMainSubtitleForDialogue(plan.dialogueStages, nowSec) ||
-    shouldHideMainSubtitleForLandscape(plan.landscapeStages, nowSec);
   const isLandscapeStudio = Boolean(plan.landscapeConfig);
   const liveCinemaConfig = plan.liveCinemaConfig ?? plan.galaConfig;
   const liveCinemaStages = plan.liveCinemaStages ?? plan.galaStages ?? [];
   const isLiveCinema = Boolean(liveCinemaConfig);
+  const globalFreezeConfig = plan.freezeIntro ?? liveCinemaConfig?.freezeIntro;
+  const globalFreeze = getPortraitFreezeTiming(globalFreezeConfig, fps);
+  const inGlobalFreeze = isInPortraitFreeze(globalFreeze, frame);
+  const useFullscreenFreezeOverlay = Boolean(globalFreeze && !isLiveCinema);
+  const hideSubtitles =
+    inGlobalFreeze ||
+    shouldHideMainSubtitleForDialogue(plan.dialogueStages, nowSec) ||
+    shouldHideMainSubtitleForLandscape(plan.landscapeStages, nowSec);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000000', overflow: 'hidden' }}>
-      {/* 0. 唯一全局主音轨（所有画面视频层均 muted，杜绝重音/切换爆音） */}
+      {/* 0. 唯一全局主音轨（所有画面视频层均 muted，杜绝重音/切换爆音；支持横竖屏定格插帧双段无缝拼接） */}
       {hasVideo ? (
-        <Sequence from={0} durationInFrames={mediaFrames}>
-          <Audio src={staticFile(plan.video.src)} />
-        </Sequence>
+        globalFreeze ? (
+          <>
+            {globalFreeze.startFrame > 0 ? (
+              <Sequence from={0} durationInFrames={globalFreeze.startFrame}>
+                <Audio src={staticFile(plan.video.src)} />
+              </Sequence>
+            ) : null}
+            {mediaFrames > globalFreeze.endFrame ? (
+              <Sequence from={globalFreeze.endFrame} durationInFrames={mediaFrames - globalFreeze.endFrame}>
+                <Audio src={staticFile(plan.video.src)} startFrom={globalFreeze.startFrame} />
+              </Sequence>
+            ) : null}
+          </>
+        ) : (
+          <Sequence from={0} durationInFrames={mediaFrames}>
+            <Audio src={staticFile(plan.video.src)} />
+          </Sequence>
+        )
       ) : null}
 
       {/* 0.5. 多轨自动音效层（支持 start/peak 卡点对齐与防截断平滑淡出） */}
       {plan.sfxCues && plan.sfxCues.length > 0 ? <SfxTrack cues={plan.sfxCues} /> : null}
 
-      {/* 1. 主视频与运镜动效层（现场实拍影院宽银幕 / 横屏竖装演播室独占画布） */}
+      {/* 1. 主视频与运镜动效层（现场实拍影院宽银幕 / 横屏竖装演播室 / 9:16 竖屏全屏均支持真定格无缝续播） */}
       {isLiveCinema && liveCinemaConfig ? (
         <Sequence from={0} durationInFrames={mediaFrames}>
           <LiveCinemaStageRenderer
@@ -56,6 +81,7 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
             stages={liveCinemaStages}
             videoSrc={plan.video.src}
             cameraMotions={plan.cameraMotions ?? []}
+            freezeIntro={globalFreezeConfig}
           />
         </Sequence>
       ) : isLandscapeStudio && plan.landscapeConfig ? (
@@ -68,6 +94,32 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
             faceFocusY={plan.video.faceFocusY ?? 26}
           />
         </Sequence>
+      ) : globalFreeze && hasVideo ? (
+        <>
+          {globalFreeze.startFrame > 0 ? (
+            <Sequence from={0} durationInFrames={globalFreeze.startFrame}>
+              <CameraMotion motions={plan.cameraMotions ?? []}>
+                <OffthreadVideo
+                  src={staticFile(plan.video.src)}
+                  muted
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </CameraMotion>
+            </Sequence>
+          ) : null}
+          {mediaFrames > globalFreeze.endFrame ? (
+            <Sequence from={globalFreeze.endFrame} durationInFrames={mediaFrames - globalFreeze.endFrame}>
+              <CameraMotion motions={plan.cameraMotions ?? []}>
+                <OffthreadVideo
+                  src={staticFile(plan.video.src)}
+                  startFrom={globalFreeze.startFrame}
+                  muted
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </CameraMotion>
+            </Sequence>
+          ) : null}
+        </>
       ) : (
         <Sequence from={0} durationInFrames={mediaFrames}>
           <CameraMotion motions={plan.cameraMotions ?? []}>
@@ -137,8 +189,17 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
       {/* 4. 通用强调花字 / 标题卡 / 进度胶囊层 */}
       <CalloutOverlay callouts={plan.callouts ?? []} styleSpec={plan.style} />
 
-      {/* 5. 主字幕层（支持 bold_stroke、serif_glass_bar 与 serif_outline_warm；大字舞台激活时自动互斥隐藏） */}
+      {/* 5. 主字幕层（支持 bold_stroke、serif_glass_bar 与 serif_outline_warm；大字舞台/定格激活时自动互斥隐藏） */}
       <SubtitleTrack subtitles={plan.subtitles ?? []} styleSpec={plan.style} hidden={hideSubtitles} />
+
+      {/* 5.5. 非 live-cinema 模板（含全部 9:16 竖屏模板与莫兰迪横屏模板）的全局真定格人物白描边介绍动画层 */}
+      {useFullscreenFreezeOverlay && globalFreeze && inGlobalFreeze ? (
+        <PortraitFreezeIntroLayer
+          freezeTiming={globalFreeze}
+          mode="fullscreen_portrait"
+          defaultThemePreset="warm_editorial"
+        />
+      ) : null}
 
       {/* 6. 转场脉冲 / 闪白 / 擦除叠加层 */}
       <TransitionEffect transitions={plan.transitions ?? []} />

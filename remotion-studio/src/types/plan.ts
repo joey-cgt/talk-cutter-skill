@@ -437,6 +437,43 @@ export interface GalaBreakdownStep {
   insight: string;
 }
 
+export type FreezeIntroThemePreset =
+  | 'sapphire_gold'
+  | 'obsidian_gold'
+  | 'champagne_ivory'
+  | 'emerald_slate'
+  | 'titanium_ice'
+  | 'warm_editorial';
+
+export interface PortraitFreezeIntro {
+  /** 在原视频中触发定格的时间点（秒） */
+  freezeAtSec: number;
+  /** 原视频精确帧号（优先使用整数帧确保 0 帧误差无缝衔接） */
+  freezeFrame?: number;
+  /** 定格介绍动画持续时长（秒，建议 3.0~3.4s） */
+  durationSec: number;
+  /** 定格原画背景帧（Remotion public/ 相对路径） */
+  bgSrc: string;
+  /** 同分辨率透明底纯白描边人物抠图 PNG（Remotion public/ 相对路径） */
+  portraitSrc: string;
+  /** 人物向左平滑位移的百分比（相对容器宽度，横屏默认 -30，竖屏默认 -24） */
+  shiftLeftPct?: number;
+  /** 人物定格期间的轻缩放系数（默认 0.99） */
+  portraitScale?: number;
+  /** 可选主题预设（默认跟随 liveCinemaConfig.themeId 或 warm_editorial） */
+  themePreset?: FreezeIntroThemePreset;
+  /** 右侧介绍主名称（如「主讲老师 / 嘉宾姓名」） */
+  name: string;
+  /** 可选顶部轻副标 */
+  eyebrow?: string;
+  /** 右侧逐行展示的头衔列表 */
+  credentials: string[];
+  /** 压轴高亮资历徽章（如「主持15余年、1500多场」） */
+  highlightCredential?: string;
+}
+
+export type LiveCinemaFreezeIntro = PortraitFreezeIntro;
+
 export interface LiveCinemaConfig {
   /** 5 套影院级现场装裱配色（可由 scripts/select_live_theme.py 自动推荐，默认 sapphire_gold） */
   themeId?: LiveCinemaThemeId;
@@ -451,6 +488,8 @@ export interface LiveCinemaConfig {
   titleLine2?: string;
   /** 拆解/导览卡步骤前缀，默认「拆解」，也可设为「看点」「现场」「观点」「幕后」 */
   stepBadgePrefix?: string;
+  /** 可选：真定格人物抠图白描边介绍动画（在 freezeAtSec 冻结时间轴并在动画后无缝续播） */
+  freezeIntro?: LiveCinemaFreezeIntro;
   /** 实时导览/拆解步骤列表；若为空数组则自动切换为无卡片纯享宽银幕布局 */
   steps: GalaBreakdownStep[];
 }
@@ -532,6 +571,8 @@ export interface TimelinePlan {
   liveCinemaStages?: LiveCinemaStageItem[];
   galaConfig?: GalaConfig;
   galaStages?: GalaStageItem[];
+  /** 跨模板全局通用：真定格人物抠图白描边出场介绍动画（支持竖屏 9:16 全屏与横屏视窗） */
+  freezeIntro?: PortraitFreezeIntro;
   brollClips?: BrollClipItem[];
   sfxCues?: SfxCueItem[];
 }

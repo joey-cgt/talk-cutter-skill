@@ -8,9 +8,9 @@
 1. **大文件不走聊天上传**：超过 20MB 的视频直接读取本机绝对路径，或让用户放入 `workspace/projects/` / `workspace/refs/`；在线链接通过 `yt-dlp` 下载最佳 `mp4`。
 2. **HEVC / VFR 必须转码再进 Remotion**：
    - 手机直出或剪映导出的 `.mp4` 常为 `hevc (H.265)` 或含残缺 VPS/SPS 帧，在 Remotion / Chromium Headless Shell 中随机寻帧极易报黑屏或帧错位。
-   - **硬约束**：`ingest_video.py` 探测 `video_codec != "h264"` 或帧率非标准整数 CFR（如 `26.824fps` VFR 手机录屏）时，必须先执行（注意 FFmpeg 9+ 使用 `-fps_mode cfr`，勿用已废弃的 `-vsync cfr`）：
+   - **硬约束**：`ingest_video.py` 探测 `video_codec != "h264"` 或帧率非标准整数 CFR（如 `26.824fps` VFR 手机录屏），或本片启用 `freezeIntro` 跨段 `startFrom` 续播时，必须先执行（注意 FFmpeg 9+ 使用 `-fps_mode cfr`，勿用已废弃的 `-vsync cfr`；加 `-g 30 -keyint_min 30 -sc_threshold 0` 保证每 1 秒 1 个 I 帧，彻底杜绝 Remotion 跨段并发 seek 报 `No frame found at position`）：
      ```powershell
-     ffmpeg -y -i "<原片>" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -r 30 -fps_mode cfr -c:a aac -b:a 192k -movflags +faststart "remotion-studio/public/media/<name>.mp4"
+     ffmpeg -y -i "<原片>" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -r 30 -fps_mode cfr -g 30 -keyint_min 30 -sc_threshold 0 -c:a aac -b:a 192k -ar 44100 -movflags +faststart "remotion-studio/public/media/<name>.mp4"
      ```
 
 ---
@@ -40,3 +40,7 @@
 2. **渲染前 Preflight 静帧预检**：全量渲染 MP4 前，先执行一次 `npx remotion bundle src/index.ts --out-dir=build` 复用静态 bundle（避免每张静帧重复拷贝 `public/` 大视频），再用 `npx remotion still build TalkingHeadVideo ...` 渲染 **3~5 张核心状态静帧**（痛点圆框、总纲、最满板书/书签+字幕、片尾卡），用 `read_file` 逐帧目视确认无遮脸、无重叠、双行字幕未掉出安全区，再启动全量渲染。
 3. **渲染后全片自动 QA 巡检**：成片渲染完毕后，必须运行 `scripts/verify_render.py` 生成全部包装触发点的 QA 网格图并用 `read_file` 逐张核验；凡发现间距触碰（如白板下缘靠近 PIP 弧形字、弹幕擦过发顶）、浅色/白色服装叠白字对比度不足（需补深炭黑描边与柔和暗雾背衬），必须微调重渲并二次核验通过后再交付。
 4. **语义列举禁放“空数字”（导演排表硬规则）**：在 `editorial-kinetic-serif` 中调用 `vertical_numerals`（`VerticalNumeralColumn`）时，若口播是在列举排比短语、方法要点或维度（而非逐字念出“一、二、三、四”），每个 `numeralItems` **必须同时提供 `label`（如 `01`）与 2~4 字精炼 `text` 关键词（如 `汗水`、`收获`）**，通过逐拍鹅黄高亮强化语义承接，绝不能在非报数语境下只弹裸数字 `1 / 2 / 3 / 4`。
+5. **人物真定格出场动画（`freezeIntro`）硬约束**：
+   - **选帧铁律**：必须围绕目标定格区（如提问完准备开口的静音间隙）以 `0.10s` 步长高密度抽帧，并用 `read_file` **亲眼挑选眼神明亮不闭眼、嘴型自然、姿态端庄的黄金帧**，绝不盲选时间点导致闭眼或翻白眼定格。
+   - **抠图与描边**：统一运行 `scripts/cutout_portrait.py`（基于 `RMBG-1.4` + 欧几里得距离变换抗锯齿纯白描边，底边自动 pad 防多余白线，模型默认缓存至工作区 `workspace/.cache/modelscope` 不占 C 盘），生成后必须 `read_file` 核验 `preview_check.jpg` 边缘无毛刺。
+   - **时间轴零错位**：启用 `freezeIntro` 后，总时长设为 `origDurationSec + freezeDurationSec`，定格点之后所有字幕、步骤、视窗动效与 SFX 时间戳统一顺延 `+freezeDurationSec`，并确保源视频使用 `-g 30` 1 秒关键帧编码。

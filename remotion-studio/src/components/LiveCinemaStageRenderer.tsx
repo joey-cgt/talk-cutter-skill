@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AbsoluteFill,
   OffthreadVideo,
+  Sequence,
   interpolate,
   spring,
   staticFile,
@@ -9,18 +10,37 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { CameraMotion } from './CameraMotion';
+import {
+  PortraitFreezeIntroLayer,
+  getPortraitFreezeTiming,
+  isInPortraitFreeze,
+} from './PortraitFreezeIntroLayer';
 import type {
   CameraMotionItem,
   LiveCinemaConfig,
   LiveCinemaStageItem,
   LiveCinemaThemeId,
+  PortraitFreezeIntro,
 } from '../types/plan';
+
+export function getLiveCinemaFreezeTiming(config: LiveCinemaConfig | undefined, fps: number) {
+  return getPortraitFreezeTiming(config?.freezeIntro, fps);
+}
+
+export function shouldHideMainSubtitleForLiveCinema(
+  config: LiveCinemaConfig | undefined,
+  frame: number,
+  fps: number
+): boolean {
+  return isInPortraitFreeze(getPortraitFreezeTiming(config?.freezeIntro, fps), frame);
+}
 
 export interface LiveCinemaStageRendererProps {
   config: LiveCinemaConfig;
   stages: LiveCinemaStageItem[];
   videoSrc: string;
   cameraMotions: CameraMotionItem[];
+  freezeIntro?: PortraitFreezeIntro;
 }
 
 interface LiveCinemaThemeTokens {
@@ -379,10 +399,14 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
   stages,
   videoSrc,
   cameraMotions,
+  freezeIntro,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const nowSec = frame / fps;
+  const resolvedFreeze = freezeIntro ?? config.freezeIntro;
+  const freezeTiming = getPortraitFreezeTiming(resolvedFreeze, fps);
+  const inFreeze = isInPortraitFreeze(freezeTiming, frame);
 
   const theme = LIVE_CINEMA_THEMES[config.themeId ?? 'sapphire_gold'] ?? LIVE_CINEMA_THEMES.sapphire_gold;
   const steps = config.steps ?? [];
@@ -614,7 +638,7 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
         </div>
       ) : null}
 
-      {/* ==================== 3. 中部自适应宽银幕现场实拍视窗（零暴裁原画） ==================== */}
+      {/* ==================== 3. 中部自适应宽银幕现场实拍视窗（零暴裁原画 + 可选真定格人物介绍动画） ==================== */}
       <div
         style={{
           position: 'absolute',
@@ -629,15 +653,51 @@ export const LiveCinemaStageRenderer: React.FC<LiveCinemaStageRendererProps> = (
           boxShadow: '0 22px 54px rgba(0, 0, 0, 0.52), 0 -12px 34px rgba(0, 0, 0, 0.34)',
         }}
       >
-        <CameraMotion motions={cameraMotions}>
+        <CameraMotion motions={inFreeze ? [] : cameraMotions}>
           {videoSrc ? (
-            <OffthreadVideo
-              src={staticFile(videoSrc)}
-              muted
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+            freezeTiming ? (
+              <>
+                {freezeTiming.startFrame > 0 ? (
+                  <Sequence from={0} durationInFrames={freezeTiming.startFrame}>
+                    <OffthreadVideo
+                      src={staticFile(videoSrc)}
+                      muted
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </Sequence>
+                ) : null}
+                {durationInFrames > freezeTiming.endFrame ? (
+                  <Sequence
+                    from={freezeTiming.endFrame}
+                    durationInFrames={durationInFrames - freezeTiming.endFrame}
+                  >
+                    <OffthreadVideo
+                      src={staticFile(videoSrc)}
+                      startFrom={freezeTiming.startFrame}
+                      muted
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </Sequence>
+                ) : null}
+              </>
+            ) : (
+              <OffthreadVideo
+                src={staticFile(videoSrc)}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )
           ) : null}
         </CameraMotion>
+
+        {/* 真定格人物抠图白描边介绍动画层（复用跨模板通用的 PortraitFreezeIntroLayer） */}
+        {inFreeze && freezeTiming ? (
+          <PortraitFreezeIntroLayer
+            freezeTiming={freezeTiming}
+            mode="window"
+            defaultThemePreset={config.themeId ?? 'sapphire_gold'}
+          />
+        ) : null}
 
         {/* 视窗内 5 种克制点睛动效（仅落在人物两侧空旷区或角标安全位，绝不遮挡人物面部） */}
         {activeStages.map((st) => {

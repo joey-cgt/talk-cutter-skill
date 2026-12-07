@@ -302,6 +302,28 @@
     "galaStages": {
       "type": "array",
       "description": "liveCinemaStages 的向后兼容别名"
+    },
+    "freezeIntro": {
+      "type": "object",
+      "description": "跨模板通用：真定格人物抠图白描边出场介绍动画（支持竖屏 9:16 全屏与横屏视窗，由 scripts/cutout_portrait.py 生成素材）",
+      "required": ["freezeAtSec", "durationSec", "bgSrc", "portraitSrc", "name", "credentials"],
+      "properties": {
+        "freezeAtSec": { "type": "number" },
+        "freezeFrame": { "type": "integer" },
+        "durationSec": { "type": "number", "minimum": 1.0, "maximum": 8.0 },
+        "bgSrc": { "type": "string" },
+        "portraitSrc": { "type": "string" },
+        "shiftLeftPct": { "type": "number" },
+        "portraitScale": { "type": "number" },
+        "themePreset": {
+          "type": "string",
+          "enum": ["sapphire_gold", "obsidian_gold", "champagne_ivory", "emerald_slate", "titanium_ice", "warm_editorial"]
+        },
+        "name": { "type": "string" },
+        "eyebrow": { "type": "string" },
+        "credentials": { "type": "array", "items": { "type": "string" } },
+        "highlightCredential": { "type": "string" }
+      }
     }
   }
 }

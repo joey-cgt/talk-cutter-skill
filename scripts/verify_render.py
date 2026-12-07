@@ -64,6 +64,11 @@ def collect_qa_timestamps(plan: dict) -> list[tuple[float, str]]:
         points.append((round(s + (e - s) * 0.72, 3), f"land_{idx}_{kind[:10]}"))
 
     live_cfg = plan.get("liveCinemaConfig") or plan.get("galaConfig") or {}
+    freeze_intro = plan.get("freezeIntro") or live_cfg.get("freezeIntro")
+    if isinstance(freeze_intro, dict) and freeze_intro.get("durationSec"):
+        fs = to_sec(freeze_intro.get("freezeAtSec", 0))
+        fd = float(freeze_intro.get("durationSec", 0))
+        points.append((round(fs + fd * 0.62, 3), "portrait_freeze_intro"))
     for idx, st in enumerate(live_cfg.get("steps", []), start=1):
         s = to_sec(st["startSec"])
         e = to_sec(st["endSec"])

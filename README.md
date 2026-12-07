@@ -42,6 +42,9 @@ flowchart LR
   - **内置 41 条标准化口播音效**：[remotion-studio/public/sfx](./remotion-studio/public/sfx/sfx-catalog.md) 随仓附带 41 条已完成静音裁剪、活跃 RMS 归一化（`-16 dBFS` / 峰值 `-1.5 dBFS`）与 `5ms` 防爆音淡入淡出的 44.1kHz 16-bit WAV 音效，涵盖转场、UI 弹出、重点强调、悬疑痛点、疑问、正反反馈、综艺梗音、镜头快门 9 大类，克隆仓库后无需另找素材即可自动配声。
   - **支持随时增量添加个人新音效**：`scripts/build_sfx_library.py` 支持单条增量入库（`add`）、散装文件夹批量导入（`import-dir`）及合集按波形自动切分（`split`），自动归一化并同步更新 `sfx-index.json` 与 `sfx-catalog.md`。
   - **Remotion 精准卡点 + 标准克制档**：`SfxTrack` 支持 `start` / `peak`（按 `peakOffsetSec` 自动前移起播）双卡点模式与 `80ms` 防截断淡出；默认遵循 [sfx-planning-guide.md](./.agents/skills/talk-cutter/references/sfx-planning-guide.md)（视觉事件优先 + 情绪点缀、间距 `≥ 2s`、按模板气质选声，并在 `storyboard.md` 输出音效时间表）。
+- **跨模板通用「人物真定格抠图白描边出场介绍动画」（横竖屏全支持 · NEW）**
+  - 遇到访谈、对话、问答、嘉宾分享等需要介绍主讲者/嘉宾的视频（无论 9:16 竖屏还是横屏），Agent 会主动询问是否添加人物定格出场动画并收集文案。
+  - 通过 `scripts/cutout_portrait.py`（本地 `RMBG-1.4` 发丝级抠图 + 欧几里得距离变换抗锯齿纯白描边，自动避让底边白线），在静音不闭眼黄金帧处冻结音画、背景柔焦暗化、人物白描边平滑左移、右侧阶梯展示姓名/头衔/高亮资历徽章，尾声丝滑归位无缝续播原声与画面。
 - **内置抖音 / 小红书 9:16（1080×1920）双平台安全区规范**
   - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：主字幕采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏），单行优先（≤ 13 字），双行上限且禁止孤儿字。
 - **纯本地 CPU 即可运行**：无 NVIDIA 独显环境下也可本地运行 `Qwen3-ASR-0.6B` + `Qwen3-ForcedAligner-0.6B`（默认走 ModelScope 国内高速源并自动缓存，提供逐字稿/SRT 时约 25 秒完成 1 分钟音频精准对齐）。
@@ -163,6 +166,7 @@ Agent 会自动执行：HEVC/VFR 自动转 CFR H.264 → 原片人物构图人�
 | [scripts/build_sfx_library.py](./scripts/build_sfx_library.py) | 音效合集波形切分（`split`）、单条新增（`add`）、目录批量导入（`import-dir`）与检索（`search`） | `python scripts/build_sfx_library.py add --file "pop.mp3" --name "气泡音" --category "ui_pop"` |
 | [scripts/select_adaptive_palette.py](./scripts/select_adaptive_palette.py) | 采样原片色彩与宽高比，为 `landscape-morandi-studio` 自动匹配 3 套莫兰迪渐变配色与 `sourceAspectRatio` | `python scripts/select_adaptive_palette.py --video input.mp4` |
 | [scripts/select_live_theme.py](./scripts/select_live_theme.py) | 采样横屏/非口播/现场实拍原片光色与宽高比，为 `live-cinema-breakdown` 自动匹配 5 套影院色板与字幕配色 | `python scripts/select_live_theme.py --video live_footage.mp4` |
+| [scripts/cutout_portrait.py](./scripts/cutout_portrait.py) | 本地 `RMBG-1.4` 发丝级人像抠图 + 抗锯齿纯白外描边生成，用于横竖屏通用人物定格出场介绍动画 | `python scripts/cutout_portrait.py --video input.mp4 --frame 103 --out-dir out` |
 | [scripts/verify_render.py](./scripts/verify_render.py) | 按 `props.json` 所有包装与 B-roll 触发点自动抽取成片 QA 网格图 | `python scripts/verify_render.py --video out/final.mp4 --plan props.json --out-dir qa` |
 
 ---

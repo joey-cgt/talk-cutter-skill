@@ -78,6 +78,11 @@ description: >-
    - **横屏/近方形、非口播、现场实拍原片**（主持/演讲/发布会/访谈/活动/纪实）选用 `live-cinema-breakdown` 时，运行 `.venv\Scripts\python.exe scripts\select_live_theme.py --video "<原片路径>"` 自动探测宽高比、最契合的 5 套影院主题色板与字幕配色写入 `plan.liveCinemaConfig`；同时按 `templates/live-cinema-breakdown/template.md` 执行非口播专项规范（决策全片保留或精华串剪 → 选择拆解/现场/看点/观点/纯享视角 → **严格单行字幕 `<= 12~13` 字无换行** → 视窗克制动效与机位水印巧遮 → 现场低音量克制混音 `0.18~0.32`）。
    - 运行 `ingest_video.py` 探测原片分辨率、帧率、编码（`video_codec`）并抽取 16kHz WAV。
    - 抽取 6~16 张原片构图检查图（`extract_frames.py --interval 8.0`）并**目视测量人物面部坐标 `faceFocusY` 及手部/主体活动区（及机位角标水印位置）**，确保后续排版零遮脸。
+   - **跨模板通用「人物定格出场介绍」主动询问门禁（横竖屏全适用，必检！）**：
+     - 凡遇到**访谈类、对话类、问答类、主持/教学示范类、嘉宾分享类**等需要介绍主讲者或嘉宾的视频，**无论原片是竖屏 9:16 还是横屏/近方形、无论选用哪套模板**，只要用户未提前说明，Agent **必须在正式策划分镜前主动询问用户**：
+       1. 是否需要添加「**人物真定格抠图白描边出场介绍动画**（`freezeIntro`：画面瞬间定格 + 发丝级抠图纯白外描边平滑左移 + 右侧阶梯头衔与资历徽章 + 动画结束后音画无缝续播）」，并给出建议的最佳静音定格时间点；
+       2. 如需要，请用户提供右侧展示的人物姓名、头衔列表与核心资历文案。
+     - 若用户确认添加：先围绕目标节点以 `0.10s` 步长高密度抽帧并用 `read_file` **目视精选双眸睁开不闭眼、表情自然微笑的黄金帧**，再运行 `.venv\Scripts\python.exe scripts\cutout_portrait.py --video "<CFR视频>" --frame <帧号> --outline-px 12 --out-dir "remotion-studio/public/media/<proj>-freeze"` 生成透明白描边抠图与定格底图，并在 `plan.freezeIntro` 中配置（同时将定格点之后所有字幕、步骤、动效与 SFX 时间顺延 `+durationSec`）。
 2. **编码归一化（硬约束）**
    - 检查 `meta.json`：若 `video_codec` 非 `h264`（如 `hevc` / `prores`）或帧率非整数 CFR，**必须**用 FFmpeg 转为 CFR `h264 + yuv420p + faststart` 放入 `remotion-studio/public/media/<project>.mp4`。详见 [references/production-constraints.md](./references/production-constraints.md)。
 3. **高精度字词级对齐**
