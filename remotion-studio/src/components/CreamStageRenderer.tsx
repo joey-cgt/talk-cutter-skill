@@ -331,6 +331,30 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
     const exit = interpolate(framesLeft, [0, 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
     const opacity = Math.min(enter, exit);
     const bullets = active.bullets ?? [];
+    const phoneticWord = active.phoneticWord;
+    const recapGrid = active.recapGrid ?? [];
+
+    // 若为拼音跟读卡且配置了多遍跟读时间段，计算当前轮次（1..N）与当前正在领读的字索引（0..len-1）
+    let activeRoundIdx = -1;
+    let activeCharIdx = -1;
+    const rounds = phoneticWord?.rounds ?? [];
+    if (phoneticWord && rounds.length > 0) {
+      rounds.forEach((rd, rIdx) => {
+        if (nowSec >= rd.startSec) {
+          activeRoundIdx = rIdx;
+        }
+        if (nowSec >= rd.startSec && nowSec <= rd.endSec) {
+          const progress = (nowSec - rd.startSec) / Math.max(0.1, rd.endSec - rd.startSec);
+          activeCharIdx = Math.min(
+            phoneticWord.chars.length - 1,
+            Math.max(0, Math.floor(progress * phoneticWord.chars.length))
+          );
+        }
+      });
+    }
+
+    const pipDiameter = active.pipDiameter ?? (recapGrid.length > 0 ? 286 : phoneticWord ? 344 : 332);
+    const pipTopPct = active.pipTopPct ?? (recapGrid.length > 0 ? 53.5 : phoneticWord ? 48.0 : 49.5);
 
     return (
       <AbsoluteFill>
@@ -349,35 +373,35 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
               }}
             />
           ) : null}
-          <AbsoluteFill style={{ backgroundColor: 'rgba(245, 240, 234, 0.14)' }} />
+          <AbsoluteFill style={{ backgroundColor: 'rgba(245, 240, 234, 0.16)' }} />
         </AbsoluteFill>
 
-        {/* 上方超大圆角奶白半透明干货白板（严格遵守顶部 >=11% 安全区，为下方圆形 PIP 与 bottom:25% 字幕留足空间） */}
+        {/* 上方超大圆角奶白半透明干货白板（严格遵守顶部 >=11% 与小红书左右 96px 防裁线） */}
         <div
           style={{
             position: 'absolute',
             top: '11.2%',
-            left: '7.5%',
-            right: '7.5%',
+            left: 96,
+            right: 96,
             opacity,
             transform: `translateY(${(1 - enter) * -24}px) scale(${0.95 + 0.05 * enter})`,
-            backgroundColor: 'rgba(255, 252, 248, 0.86)',
-            borderRadius: 52,
-            padding: '28px 36px 32px',
-            boxShadow: '0 24px 64px rgba(38, 32, 28, 0.16)',
-            border: '2px solid rgba(255, 255, 255, 0.75)',
+            backgroundColor: 'rgba(255, 252, 247, 0.90)',
+            borderRadius: 44,
+            padding: recapGrid.length > 0 ? '24px 30px 26px' : '26px 32px 30px',
+            boxShadow: '0 24px 64px rgba(38, 32, 28, 0.18)',
+            border: '2px solid rgba(255, 255, 255, 0.85)',
             fontFamily: FONT_DISPLAY,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: recapGrid.length > 0 ? 14 : 18 }}>
             {active.headerBadge ? (
               <div
                 style={{
-                  backgroundColor: 'rgba(128, 125, 122, 0.82)',
-                  color: '#FFFFFF',
-                  fontSize: 34,
+                  backgroundColor: 'rgba(56, 52, 49, 0.88)',
+                  color: '#FFFDF9',
+                  fontSize: 30,
                   fontWeight: 800,
-                  padding: '8px 24px',
+                  padding: '8px 22px',
                   borderRadius: 14,
                   letterSpacing: '0.04em',
                 }}
@@ -385,21 +409,250 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
                 {active.headerBadge}
               </div>
             ) : <div />}
-            {active.boardEmoji ? <div style={{ fontSize: 56, lineHeight: 1 }}>{active.boardEmoji}</div> : null}
+
+            {phoneticWord && rounds.length > 0 ? (
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  backgroundColor: 'rgba(200, 62, 82, 0.12)',
+                  border: '1.5px solid rgba(200, 62, 82, 0.35)',
+                  padding: '7px 18px',
+                  borderRadius: 999,
+                }}
+              >
+                <span style={{ fontSize: 25, fontWeight: 800, color: '#B43348', letterSpacing: '0.04em' }}>
+                  跟读 {Math.max(1, activeRoundIdx + 1)} / {rounds.length}
+                </span>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  {rounds.map((_, rIdx) => (
+                    <span
+                      key={rIdx}
+                      style={{
+                        width: 11,
+                        height: 11,
+                        borderRadius: '50%',
+                        backgroundColor: rIdx <= activeRoundIdx ? '#C83E52' : 'rgba(200, 62, 82, 0.25)',
+                        transform: rIdx === activeRoundIdx ? 'scale(1.18)' : 'scale(1)',
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : active.boardEmoji ? (
+              <div style={{ fontSize: 48, lineHeight: 1 }}>{active.boardEmoji}</div>
+            ) : null}
           </div>
 
           {active.boardTitle ? (
             <div
               style={{
-                fontSize: 50,
+                fontSize: 46,
                 fontWeight: 900,
                 color: '#FFFFFF',
                 WebkitTextStroke: '3px #1E1E1E',
                 paintOrder: 'stroke fill',
-                marginBottom: 18,
+                marginBottom: 16,
               }}
             >
               {active.boardTitle}
+            </div>
+          ) : null}
+
+          {/* 四字/多字拼音跟读教学卡（超大字 + 带调拼音 + 音位色标 + 逐字领读高亮） */}
+          {phoneticWord ? (
+            <div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: `repeat(${phoneticWord.chars.length}, 1fr)`,
+                  gap: 14,
+                }}
+              >
+                {phoneticWord.chars.map((c, idx) => {
+                  const tilePop = spring({
+                    frame: Math.max(0, localFrame - idx * 2),
+                    fps,
+                    config: { damping: 16, stiffness: 230 },
+                  });
+                  const isReading = idx === activeCharIdx;
+                  const tone = c.tone ?? 'neutral';
+                  const accentColor =
+                    tone === 'primary' ? '#C83E52' : tone === 'secondary' ? '#2A7B76' : '#3E3834';
+                  const tagBg =
+                    tone === 'primary'
+                      ? 'rgba(200, 62, 82, 0.14)'
+                      : tone === 'secondary'
+                        ? 'rgba(42, 123, 118, 0.14)'
+                        : 'rgba(62, 56, 52, 0.09)';
+
+                  return (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '16px 8px 14px',
+                        borderRadius: 24,
+                        backgroundColor: isReading ? '#FFF7E6' : '#FFFFFF',
+                        border: isReading
+                          ? `3.5px solid ${accentColor}`
+                          : tone !== 'neutral'
+                            ? `2px solid ${tone === 'primary' ? 'rgba(200,62,82,0.34)' : 'rgba(42,123,118,0.34)'}`
+                            : '2px solid rgba(30,27,24,0.10)',
+                        boxShadow: isReading
+                          ? '0 12px 26px rgba(200, 62, 82, 0.22)'
+                          : '0 8px 20px rgba(38, 32, 28, 0.07)',
+                        transform: `translateY(${(1 - tilePop) * 18}px) scale(${isReading ? 1.045 : 0.96 + 0.04 * tilePop})`,
+                        opacity: tilePop,
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontFamily: "'Segoe UI', 'Microsoft YaHei', Arial, sans-serif",
+                          fontSize: 34,
+                          fontWeight: 800,
+                          color: accentColor,
+                          letterSpacing: '0.01em',
+                          lineHeight: 1.15,
+                        }}
+                      >
+                        {c.pinyin}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: "'FZCuJinLJW', 'STZhongsong', 'Songti SC', serif",
+                          fontSize: 94,
+                          fontWeight: 400,
+                          color: isReading ? accentColor : '#1E1B18',
+                          lineHeight: 1.1,
+                          margin: '6px 0 10px',
+                          textShadow: isReading ? '0 4px 12px rgba(200,62,82,0.18)' : 'none',
+                        }}
+                      >
+                        {c.char}
+                      </div>
+                      {c.tag ? (
+                        <div
+                          style={{
+                            fontSize: 22,
+                            fontWeight: 800,
+                            color: accentColor,
+                            backgroundColor: tagBg,
+                            padding: '4px 12px',
+                            borderRadius: 999,
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {c.tag}
+                        </div>
+                      ) : (
+                        <div style={{ height: 30 }} />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {phoneticWord.tip ? (
+                <div
+                  style={{
+                    marginTop: 18,
+                    padding: '11px 22px',
+                    borderRadius: 16,
+                    backgroundColor: 'rgba(62, 56, 52, 0.07)',
+                    textAlign: 'center',
+                    fontSize: 28,
+                    fontWeight: 800,
+                    color: '#443B36',
+                    letterSpacing: '0.03em',
+                  }}
+                >
+                  {phoneticWord.tip}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {/* 每日多词汇总打卡存图卡（高收藏复习笔记） */}
+          {recapGrid.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {recapGrid.map((row, idx) => {
+                if (nowSec < row.appearAtSec) return null;
+                const rFrame = Math.max(0, frame - Math.round(row.appearAtSec * fps));
+                const rPop = spring({ frame: rFrame, fps, config: { damping: 16, stiffness: 240 } });
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 20px',
+                      borderRadius: 18,
+                      backgroundColor: '#FFFFFF',
+                      border: '1.5px solid rgba(56, 52, 49, 0.10)',
+                      boxShadow: '0 4px 14px rgba(38, 32, 28, 0.06)',
+                      opacity: rPop,
+                      transform: `translateX(${(1 - rPop) * -22}px)`,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <span
+                        style={{
+                          fontFamily: 'Georgia, serif',
+                          fontStyle: 'italic',
+                          fontWeight: 700,
+                          fontSize: 30,
+                          color: '#C83E52',
+                          minWidth: 38,
+                        }}
+                      >
+                        {row.num}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 24,
+                          fontWeight: 800,
+                          color: '#FFFDF9',
+                          backgroundColor: '#57514C',
+                          padding: '4px 12px',
+                          borderRadius: 10,
+                          minWidth: 108,
+                          textAlign: 'center',
+                        }}
+                      >
+                        {row.focus}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "'FZCuJinLJW', 'STZhongsong', 'Songti SC', serif",
+                          fontSize: 38,
+                          fontWeight: 400,
+                          color: '#1E1B18',
+                          letterSpacing: '0.06em',
+                        }}
+                      >
+                        {row.word}
+                      </span>
+                    </div>
+                    <span
+                      style={{
+                        fontFamily: "'Segoe UI', 'Microsoft YaHei', Arial, sans-serif",
+                        fontSize: 23,
+                        fontWeight: 700,
+                        color: '#7A6E67',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {row.pinyin}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           ) : null}
 
@@ -481,7 +734,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           {active.pinkHighlight && nowSec >= (active.pinkHighlightAtSec ?? active.startSec) ? (
             <div
               style={{
-                marginTop: 16,
+                marginTop: recapGrid.length > 0 ? 14 : 16,
                 textAlign: 'center',
                 opacity: spring({
                   frame: Math.max(
@@ -494,13 +747,13 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
               }}
             >
               {active.showRedArrows ? (
-                <div style={{ color: '#E11D48', fontSize: 32, fontWeight: 900, letterSpacing: 10, marginBottom: 2 }}>
+                <div style={{ color: '#E11D48', fontSize: 30, fontWeight: 900, letterSpacing: 10, marginBottom: 2 }}>
                   ↘ ↓ ↙
                 </div>
               ) : null}
               <div
                 style={{
-                  fontSize: 48,
+                  fontSize: recapGrid.length > 0 ? 38 : 44,
                   fontWeight: 900,
                   color: '#EBBAC0',
                   WebkitTextStroke: '2.5px #1E1E1E',
@@ -514,24 +767,24 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           ) : null}
         </div>
 
-        {/* 右下角虚线环圆形人物画中画（右侧留白 17% 避开抖音点赞栏，底边 Y=1282px 严格位于 bottom:25% 字幕之上） */}
+        {/* 右下角虚线环圆形人物画中画（右侧留白 17% 避开抖音点赞栏与小红书96px裁切，底边严格位于 bottom:25% 字幕之上） */}
         <div
           style={{
             position: 'absolute',
             right: '17%',
-            top: '49.5%',
+            top: `${pipTopPct}%`,
             opacity,
             transform: `scale(${0.86 + 0.14 * enter})`,
           }}
         >
           {active.pipArcLabel ? (
-            <div style={{ position: 'absolute', top: -86, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', top: -82, left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>
               <ArcText
                 text={active.pipArcLabel}
-                radius={188}
+                radius={Math.round(pipDiameter * 0.57)}
                 startAngleDeg={-136}
                 endAngleDeg={-44}
-                fontSize={36}
+                fontSize={34}
                 fill="#EBBAC0"
                 stroke="#1E1E1E"
                 strokeWidth={2.5}
@@ -542,7 +795,7 @@ export const CreamStageRenderer: React.FC<CreamStageRendererProps> = ({
           ) : null}
           <CircularVideoPip
             videoSrc={videoSrc}
-            diameter={332}
+            diameter={pipDiameter}
             faceFocusY={faceFocusY}
             zoom={1.52}
             dashedRing

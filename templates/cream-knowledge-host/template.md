@@ -87,6 +87,6 @@
 2. **字幕零干扰原则**：主字幕固定为小巧细宋体 + 半透明灰底条，**不做五颜六色超大跳动花字**；所有视觉重点交给上方的奶白板书、弧形字和拟物 UI。
 3. **同屏元素上限**：除主字幕外，同屏最多出现 **1 组主包装模块**（如 1 块奶白板 + 1 处人物形态变化），严禁板书与弹幕/大花字打架。
 4. **Remotion 复刻说明**：
-   - 字幕样式直接启用 `subtitlePreset.visualStyle = "serif_glass_bar"`。
-   - 章节模糊过场、奶白知识板书、对错对比卡、弧形文字、REC 取景框、动态音量条、局部聚光灯均已在 [CreamStyleComponents.tsx](../../remotion-studio/src/components/CreamStyleComponents.tsx) 中实现。
+   - 字幕样式直接启用 `subtitlePreset.visualStyle = "serif_glass_bar"`（全局自动启用 `FZCuJinLJW` 方正粗金陵简体 + 双层立体阴影；片尾 `outro_follow_cta` 自动隐藏底部主字幕）。
+   - 章节模糊过场、奶白知识板书（已全面守住小红书左右 `96px` 安全区，并扩展支持**四字拼音跟读教学卡 `phoneticWord`** 与**多词汇总打卡存图卡 `recapGrid`**）、对错对比卡、弧形文字、REC 取景框、动态音量条（已抬升避让字幕并守住右侧 `96px`）、局部聚光灯均已在 [CreamStyleComponents.tsx](../../remotion-studio/src/components/CreamStyleComponents.tsx) 与 [CreamStageRenderer.tsx](../../remotion-studio/src/components/CreamStageRenderer.tsx) 中实现。
    - 若复刻“人物抠像虚线/实线描边”或“人物后置立体大字”，可通过本地人像分割预处理输出前景透明序列/Alpha Mask 叠加到 Remotion；若不启用人像抠像，自动优雅降级为**圆形人物画中画（PIP）+ 模糊背景**（本参考片中本身也高频使用该形态）。

@@ -43,8 +43,12 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
   const globalFreeze = getPortraitFreezeTiming(globalFreezeConfig, fps);
   const inGlobalFreeze = isInPortraitFreeze(globalFreeze, frame);
   const useFullscreenFreezeOverlay = Boolean(globalFreeze && !isLiveCinema);
+  const inCreamOutro = Boolean(
+    plan.creamStages?.some((s) => s.kind === 'outro_follow_cta' && nowSec >= s.startSec && nowSec < s.endSec)
+  );
   const hideSubtitles =
     inGlobalFreeze ||
+    inCreamOutro ||
     shouldHideMainSubtitleForDialogue(plan.dialogueStages, nowSec) ||
     shouldHideMainSubtitleForLandscape(plan.landscapeStages, nowSec);
 

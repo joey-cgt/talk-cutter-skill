@@ -29,7 +29,7 @@ description: >-
 - **轻量动效原型辅助**：`hyperframes-lab/`（需要快速验证纯 HTML/CSS/GSAP 局部动效草图时，可用 `npx hyperframes` 原型验证后再沉淀为 Remotion 组件）。
 - **大视频素材接收原则**：聊天附件有 20MB 限制；超过 20MB 的原视频或参考视频，请引导用户直接提供**本机文件路径**或放入 `workspace/projects/` / `workspace/refs/`，或直接提供视频链接由 `yt-dlp` 下载。
 - **已有正式模板库目录**：`templates/<template-id>/`（每次执行前先列出该目录确认当前可用模板），目前已验收正式模板：
-  1. `cream-knowledge-host`（参考视频5）：奶油知性“小黑板课件流”——细宋体底条字幕 + 高斯模糊奶白板书 + 圆形/虚线人物 PIP + 拟物 UI + 黑底头像片尾卡，适合结构化笔记/避坑清单口播。
+  1. `cream-knowledge-host`（参考视频5）：奶油知性“小黑板课件流”——细宋体/粗金陵底条字幕 + 高斯模糊奶白板书（支持胶囊要点、对错对比、**四字拼音跟读卡 `phoneticWord`** 与**多词打卡存图卡 `recapGrid`**）+ 圆形/虚线人物 PIP + 拟物 UI + 黑底头像片尾卡，适合结构化笔记、普通话/口播跟读课件与避坑清单。
   2. `editorial-kinetic-serif`（参考视频3）：高定杂志“动态排版流”——95% 保留实拍手势 + 左上角常驻荧光黄笔刷书签 + 超大斜体衬线序号 + 无底条鹅黄高亮动效字幕 + 双肩 `*标签` + 右侧柔雾大数字 + 反义词字形变形 + 无黑屏互动轻收尾，适合多招数快节奏教学口播。
   3. `warm-dialogue-serif`（参考视频7）：暖调知性“情景对话流”——华文中宋粗宋体 + 香槟奶金体系 + 无底条细描边主字幕 + 右上双行常驻主题栏（`top: 7.4%`）+ 发光星芒细线打字机章节卡 + 模糊底左上奶油笔触圆形 PIP 情景对话气泡对比（普通回答红线划除下沉 ↔ 高情商回答鎏金展开）+ 胸前大宋体金句/珊瑚橙概念不等式 + 温情自然收尾，适合高情商沟通、职场话术、人际心理与认知口播。
   4. `landscape-morandi-studio`（参考视频8，**统一用于横屏及近方形 `16:9 / 3:2 / 4:3 / 5:4 / 1:1` 口播原片**）：莫兰迪高级灰“横屏竖装演播室”——自动按原片宽高比 `sourceAspectRatio` 适配中窗构图（16:9 满宽 / 4:3 高窗 / 1:1 居中圆角画框，零暴裁）+ 内置 3 套莫兰迪高级灰渐变配色（`slate_blush` 灰蓝暖杏 / `mist_blue_mint` 雾霾蓝薄荷 / `sage_cream` 青灰松绿奶油）并通过 `scripts/select_adaptive_palette.py` 根据原片画面色温与主色自动匹配 + 动态章节标题 + 视窗夹框大字/浮动气泡/`● REC` 取景框 + B-roll 左标右圆框 + 全画布内心独白圆框 + 磨砂虚线清单卡与底部圆角浮窗 + 上下双虚线对比视窗，无个人水印。
@@ -97,16 +97,15 @@ description: >-
    - 当用户同时指定了 B-roll 素材文件夹路径时，按 [references/broll-planning-guide.md](./references/broll-planning-guide.md) 执行：
      - 运行 `index_broll.py --broll-dir "<路径>"` 增量扫描并复用持久化缓存；对未打标素材浏览网格图并用 `--apply-tags` 写入语义标签。
      - 结合口播文稿与模板规则策划 `brollClips`（遵循互斥优先、混合自适应呈现、单段 `1.5~4s` / 全片 `20%~35%` / 单片防重 / 静音卡词边界 / 宁缺毋滥+缺口清单）。
-5. **生成分镜导演表与 `props.json`（默认含自动音效轨；含 B-roll 时默认先审批）**
-   - 严格遵循模板的 `semanticRules`（When & Why）与 `rhythmProfile`（高密包装与纯净实拍留白交替），并强制执行 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的**抖音/小红书安全区与单/双行字幕规范**。
-   - **自动配音效（默认启用，内置 41 条默认音效 + 支持增量扩充）**：除非用户明确要求关闭音效，查阅 `remotion-studio/public/sfx/sfx-catalog.md` 与 `sfx-index.json`（若不存在则置空 `sfxCues` 跳过），严格按 [references/sfx-planning-guide.md](./references/sfx-planning-guide.md) 的“标准克制档（视觉优先 + 情绪点缀、间距 ≥ 2s、**相邻音效严禁重复**、按模板气质选声、`peak`/`start` 精准卡点；`freezeIntro` 收回最后 12 帧默认配「唰」音效 `sfx_19_quick_whoosh_shua`）”编排 `plan.sfxCues`。若用户提供了新音效文件或文件夹，先用 `scripts/build_sfx_library.py add` / `import-dir` 增量入库后再选声。
+5. **生成分镜导演表、渲染分镜效果图并交付用户审核（默认硬门禁，未审批不渲全片）**
+   - 严格遵循模板的 `semanticRules`（When & Why）与 `rhythmProfile`（高密包装与纯净实拍留白交替），并强制执行 [references/safe-zone-spec.md](./references/safe-zone-spec.md) 的**抖音/小红书安全区与单/双行字幕规范**（小红书全面屏左右各留 `≥ 96px`）。
+   - **自动配音效（默认启用，内置 41 条默认音效 + 支持增量扩充）**：除非用户明确要求关闭音效，查阅 `remotion-studio/public/sfx/sfx-catalog.md` 与 `sfx-index.json`（若不存在则置空 `sfxCues` 跳过），严格按 [references/sfx-planning-guide.md](./references/sfx-planning-guide.md) 的“标准克制档（视觉优先 + 情绪点缀、间距 ≥ 2s、**相邻音效严禁重复**、**无知识卡片纯文字禁用翻页声**、按模板气质选声、`peak`/`start` 精准卡点；`freezeIntro` 收回最后 12 帧默认配「唰」音效 `sfx_19_quick_whoosh_shua`）”编排 `plan.sfxCues`。若用户提供了新音效文件或文件夹，先用 `scripts/build_sfx_library.py add` / `import-dir` 增量入库后再选声。
    - 输出人类可读的 `workspace/projects/<proj>/storyboard.md`（含**音效编排时间表**；若含 B-roll 则一并列出选片理由、缩略图路径与缺口清单）与 `workspace/projects/<proj>/props.json`。
-   - **审批门禁**：若本次含 B-roll 混剪且用户未明确要求“直接出片”，先展示分镜表供用户确认或微调选片，确认后再执行按需预处理与渲染。
-   - 若含 B-roll，运行 `prepare_broll.py --props ... --project-slug <proj>` 仅对最终选中的几段素材按需裁剪静音并转为 CFR H.264。
-   - 若模板含片尾头像关注卡且用户未单独给头像，可自动从原片微笑正脸帧裁切 `512×512` 头像至 `remotion-studio/public/media/` 并目视核验。
-6. **Preflight 关键帧预检（全量渲染前必做）**
-   - 先在 `remotion-studio/` 运行 `npm run typecheck` 与单次 `npx remotion bundle src/index.ts --out-dir=build`，再使用 `npx remotion still build` 渲染 **3~5 张最具代表性的状态静帧**（含至少 1~2 张 B-roll 呈现帧、核心板书/书签+双行字幕帧、片尾卡）。
-   - 用 `read_file` 逐张目视检查：人脸是否居中、文字是否遮脸/撞边、B-roll 横竖屏是否无损裁切且不挡字幕、双行字幕是否掉入底部 25% 危险区、右侧是否撞进点赞栏。发现问题立刻调样式，**预检全过再全量渲染**。
+   - 若含 B-roll，运行 `prepare_broll.py --props ... --project-slug <proj>` 仅对最终选中的几段素材按需裁剪静音并转为 CFR H.264；若模板含片尾头像关注卡且用户未单独给头像，可自动从原片微笑正脸帧裁切 `512×512` 头像至 `remotion-studio/public/media/` 并目视核验。
+6. **Preflight 分镜效果图渲染与用户审核门禁（全量渲染前必做）**
+   - 先在 `remotion-studio/` 运行 `npm run typecheck` 与单次 `npx remotion bundle src/index.ts --out-dir=build`，再使用 `npx remotion still build` 渲染 **6~8 张覆盖全片所有核心视觉状态的分镜效果图**（开场、主标题/总纲、代表性板书/课件/B-roll、总结/打卡卡、片尾卡），合成带小红书左右 `96px` 绿线与底部 `25%` 黄线的 `storyboard_preview_grid.jpg` 并保留关键状态高清特写。
+   - Agent 先用 `read_file` 逐张目视自检：人脸是否居中、文字是否遮脸/越过 96px 绿线、B-roll 横竖屏是否无损裁切且不挡字幕、单/双行字幕是否守住底部 25% 安全区。发现问题立即修复并复检。
+   - **用户可视化分镜审批门禁（永久强制）**：除非用户明确指令“免审分镜直接出片”，否则必须将**文本分镜表 + 渲染好的分镜效果图（总览网格 + 关键高清特写，通过可视化 Artifact 呈现）**一并交由用户审核；**待用户确认满意后再启动第 7 步全量渲染**。
 7. **全量渲染成片与全片自动视觉 QA 终检**
    ```powershell
    Set-Location remotion-studio

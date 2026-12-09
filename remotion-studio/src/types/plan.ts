@@ -130,6 +130,36 @@ export interface CreamStageBullet {
   appearAtSec: number;
 }
 
+export interface CreamPhoneticChar {
+  char: string;
+  pinyin: string;
+  /** 发音重点分类标签（如「平舌 s」「翘舌 sh」「后鼻 eng」「双唇 b」） */
+  tag?: string;
+  /** 语义色标：primary=玫瑰红高亮点，secondary=青黛对比点，neutral=常规暖炭 */
+  tone?: 'primary' | 'secondary' | 'neutral';
+}
+
+export interface CreamPhoneticRound {
+  startSec: number;
+  endSec: number;
+}
+
+export interface CreamPhoneticWord {
+  chars: CreamPhoneticChar[];
+  /** 可选多遍领读时间窗（如跟读 3 遍），驱动逐字扫光与「跟读 1/3→3/3」进度胶囊 */
+  rounds?: CreamPhoneticRound[];
+  /** 底部发力/口型要点口诀 */
+  tip?: string;
+}
+
+export interface CreamRecapRow {
+  num: string;
+  focus: string;
+  word: string;
+  pinyin: string;
+  appearAtSec: number;
+}
+
 export interface CreamStageItem {
   id: string;
   ruleId?: string;
@@ -155,6 +185,13 @@ export interface CreamStageItem {
   boardTitle?: string;
   boardEmoji?: string;
   bullets?: CreamStageBullet[];
+  /** 四字/多字拼音跟读课件卡（带调拼音 + 发音部位色标 + 逐遍跟读高亮） */
+  phoneticWord?: CreamPhoneticWord;
+  /** 多词汇总打卡存图卡（适合片尾高收藏复盘笔记） */
+  recapGrid?: CreamRecapRow[];
+  /** 右下圆形人物画中画尺寸与垂直位置微调 */
+  pipDiameter?: number;
+  pipTopPct?: number;
   doDont?: {
     wrong: string;
     wrongAtSec: number;

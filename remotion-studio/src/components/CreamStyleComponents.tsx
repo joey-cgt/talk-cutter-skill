@@ -369,11 +369,11 @@ export const DiegeticUiOverlay: React.FC<{
     );
     return (
       <AbsoluteFill style={{ pointerEvents: 'none' }}>
-        {/* 底部居中跳动声波 */}
+        {/* 底部居中跳动声波（位于 bottom:25% 字幕上方安全区） */}
         <div
           style={{
             position: 'absolute',
-            bottom: '24%',
+            bottom: '31.5%',
             left: '50%',
             transform: 'translateX(-50%)',
             display: 'flex',
@@ -390,24 +390,26 @@ export const DiegeticUiOverlay: React.FC<{
                 height: h,
                 borderRadius: 999,
                 backgroundColor: 'rgba(255,255,255,0.92)',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
               }}
             />
           ))}
         </div>
-        {/* 右侧竖向胶囊音量滑块 */}
+        {/* 右侧竖向胶囊音量滑块（守住小红书右侧 96px 防裁线） */}
         <div
           style={{
             position: 'absolute',
-            right: '14%',
-            bottom: '22%',
-            width: 86,
-            height: 290,
-            borderRadius: 43,
+            right: 112,
+            bottom: '30%',
+            width: 78,
+            height: 268,
+            borderRadius: 39,
             border: '4px solid rgba(255,255,255,0.92)',
-            backgroundColor: 'rgba(20,20,24,0.28)',
+            backgroundColor: 'rgba(20,20,24,0.34)',
             overflow: 'hidden',
             display: 'flex',
             alignItems: 'flex-end',
+            boxShadow: '0 10px 24px rgba(0,0,0,0.28)',
           }}
         >
           <div
