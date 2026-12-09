@@ -83,8 +83,13 @@ description: >-
        1. 是否需要添加「**人物真定格抠图白描边出场介绍动画**（`freezeIntro`：画面瞬间定格 + 发丝级抠图纯白外描边平滑左移 + 右侧阶梯头衔与资历徽章 + 动画结束后音画无缝续播）」，并给出建议的最佳静音定格时间点；
        2. 如需要，请用户提供右侧展示的人物姓名、头衔列表与核心资历文案。
      - 若用户确认添加：先围绕目标节点以 `0.10s` 步长高密度抽帧并用 `read_file` **目视精选双眸睁开不闭眼、表情自然微笑的黄金帧**，再运行 `.venv\Scripts\python.exe scripts\cutout_portrait.py --video "<CFR视频>" --frame <帧号> --outline-px 12 --out-dir "remotion-studio/public/media/<proj>-freeze"` 生成透明白描边抠图与定格底图，并在 `plan.freezeIntro` 中配置（同时将定格点之后所有字幕、步骤、动效与 SFX 时间顺延 `+durationSec`）。
-2. **编码归一化（硬约束）**
-   - 检查 `meta.json`：若 `video_codec` 非 `h264`（如 `hevc` / `prores`）或帧率非整数 CFR，**必须**用 FFmpeg 转为 CFR `h264 + yuv420p + faststart` 放入 `remotion-studio/public/media/<project>.mp4`。详见 [references/production-constraints.md](./references/production-constraints.md)。
+2. **头尾录制空段智能精剪 + 编码归一化（默认启用，硬约束）**
+   - 包装任意原片时，**默认先检测并裁剪开头与结尾的无效录制空段**（如按录制键走位、清嗓前长时间沉默、说完后伸手关镜头等），一步输出 Remotion 友好的 CFR H.264（`-fps_mode cfr -g 30`）：
+     ```powershell
+     .venv\Scripts\python.exe scripts\trim_bookends.py --video "<原片>" [--srt "<字幕.srt>"] --out-video "remotion-studio/public/media/<project>.mp4" [--out-srt "workspace/projects/<proj>/source/trimmed.srt"] --preview-jpg "workspace/projects/<proj>/qa/trim_check.jpg"
+     ```
+   - **安全规则**：仅当开头空段 `≥ 0.80s` 或结尾空段 `≥ 1.00s` 时触发裁剪，默认保留开头 `0.25s` 进场气口与结尾 `0.45s` 收声余韵；内置环境声保护（若空段含现场掌声/欢呼/入场音乐，自动跳过该侧裁剪并输出提醒）；裁剪后务必 `read_file` 过目 `trim_check.jpg` 确认未误切有效动作，后续字幕对齐与分镜均基于裁剪后的视频与同步平移后的 `trimmed.srt` 进行。
+   - 若本片未触发裁剪且 `meta.json` 中 `video_codec` 非 `h264`（如 `hevc` / `prores`）或帧率非整数 CFR，仍由上述命令直接完成 CFR `h264 + yuv420p + -g 30 + faststart` 归一化。详见 [references/production-constraints.md](./references/production-constraints.md)。
 3. **高精度字词级对齐**
    - 若用户提供 `字幕.srt` 或逐字稿：先提取纯净文本，再运行 `align_audio.py --text-file ... --model-source modelscope`，实现**零错别字 + 毫秒级对齐**。
    - 若无文稿：先跑 `Qwen3-ASR + Qwen3-ForcedAligner`，**务必人工或语义复核一遍专业名词同音字**后再锁死字幕文本。

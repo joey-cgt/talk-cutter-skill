@@ -25,7 +25,7 @@ flowchart LR
 
 - **双阶段闭环工作流（持续可扩展模板库）**
   - **模式 A（新增参考视频模板）**：传入任意参考视频（本地大文件或在线链接），自动抽帧生成时间码网格图 + `Qwen3-ForcedAligner` 字词级对齐，拆解 **文字动画、画面动效、转场特效、人物特效、图文排版** 五大维度与每处效果的 **`When & Why`** 语义触发规则，测试验收后沉淀为正式模板。
-  - **模式 B（指定模板一键复刻）**：传入新口播素材并指定模板，自动完成编码归一化（HEVC/VFR → CFR H.264）、字词对齐、人脸避让排版、Preflight 静帧预检、Remotion 全量渲染与全片视觉 QA 巡检。
+  - **模式 B（指定模板一键复刻）**：传入新口播素材并指定模板，自动完成**头尾录制空段智能精剪**（`scripts/trim_bookends.py`：SRT/VAD 双信号判定 + 现场掌声/氛围声保护 + 保留自然气口 + 同步平移字幕 + 2×2 裁切前后帧目检）与编码归一化（HEVC/VFR → CFR H.264）、字词对齐、人脸避让排版、Preflight 静帧预检、Remotion 全量渲染与全片视觉 QA 巡检。
 - **开箱即用内置 5 套已验收实战模板（覆盖竖屏口播、横屏口播与非口播现场实拍全场景）**
   | 模板 ID | 风格定位 | 标志性视觉特征 | 适用场景 |
   | :--- | :--- | :--- | :--- |
@@ -41,12 +41,12 @@ flowchart LR
 - **开箱即用内置 41 条默认音效库 + 多轨自动配音（NEW）**
   - **内置 41 条标准化口播音效**：[remotion-studio/public/sfx](./remotion-studio/public/sfx/sfx-catalog.md) 随仓附带 41 条已完成静音裁剪、活跃 RMS 归一化（`-16 dBFS` / 峰值 `-1.5 dBFS`）与 `5ms` 防爆音淡入淡出的 44.1kHz 16-bit WAV 音效，涵盖转场、UI 弹出、重点强调、悬疑痛点、疑问、正反反馈、综艺梗音、镜头快门 9 大类，克隆仓库后无需另找素材即可自动配声。
   - **支持随时增量添加个人新音效**：`scripts/build_sfx_library.py` 支持单条增量入库（`add`）、散装文件夹批量导入（`import-dir`）及合集按波形自动切分（`split`），自动归一化并同步更新 `sfx-index.json` 与 `sfx-catalog.md`。
-  - **Remotion 精准卡点 + 标准克制档**：`SfxTrack` 支持 `start` / `peak`（按 `peakOffsetSec` 自动前移起播）双卡点模式与 `80ms` 防截断淡出；默认遵循 [sfx-planning-guide.md](./.agents/skills/talk-cutter/references/sfx-planning-guide.md)（视觉事件优先 + 情绪点缀、间距 `≥ 2s`、**相邻音效严禁重复**、按模板气质选声，并在 `storyboard.md` 输出音效时间表）。
+  - **Remotion 精准卡点 + 标准克制档**：`SfxTrack` 支持 `start` / `peak`（按 `peakOffsetSec` 自动前移起播）双卡点模式与 `80ms` 防截断淡出；默认遵循 [sfx-planning-guide.md](./.agents/skills/talk-cutter/references/sfx-planning-guide.md)（视觉事件优先 + 情绪点缀、间距 `≥ 2s`、**相邻音效严禁重复**、**无知识卡片的纯文字弹出禁用翻页声**、按模板气质选声，并在 `storyboard.md` 输出音效时间表）。
 - **跨模板通用「人物真定格抠图白描边出场介绍动画」（横竖屏全支持 · NEW）**
   - 遇到访谈、对话、问答、嘉宾分享等需要介绍主讲者/嘉宾的视频（无论 9:16 竖屏还是横屏），Agent 会主动询问是否添加人物定格出场动画并收集文案。
   - 通过 `scripts/cutout_portrait.py`（本地 `RMBG-1.4` 发丝级抠图 + 欧几里得距离变换抗锯齿纯白描边，自动避让底边白线，支持 `--roi-x-min`/`--roi-x-max` 多人同框单人隔离），在静音不闭眼黄金帧处冻结音画、背景柔焦暗化、人物白描边平滑左移、右侧阶梯展示姓名/头衔/高亮资历徽章，尾声最后 12 帧配「唰」转场音效丝滑归位无缝续播原声与画面。
-- **内置抖音 / 小红书 9:16（1080×1920）双平台安全区与全面屏防裁切规范**
-  - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：针对小红书全面屏 9:16 放大裁切左右 5%～8%（55～85px）的实机特性，所有标题、拆解卡、人物定格介绍、视窗叠层与字幕左右统一保留 **≥ 96px 安全边距（核心区宽 ≤ 888px）**；主字幕采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏），单行优先（≤ 13 字），双行上限且禁止孤儿字。
+- **内置抖音 / 小红书 9:16（1080×1920）双平台安全区、全面屏防裁切与统一金陵体字幕**
+  - 详见 [safe-zone-spec.md](./.agents/skills/talk-cutter/references/safe-zone-spec.md)：针对小红书全面屏 9:16 放大裁切左右 5%～8%（55～85px）的实机特性，所有标题、拆解卡、人物定格介绍、视窗叠层与字幕左右统一保留 **≥ 96px 安全边距（核心区宽 ≤ 888px）**；普通主字幕全局内置**方正粗金陵简体**（`remotion-studio/public/fonts/FZCuJinLJW.TTF`，通过 `FontFace + delayRender` 阻塞加载防回退）与双层立体暗影，采用**底边锚定向上生长（`bottom: 25%`，距底 `480px`）**、`maxWidth ≤ 680px`（右侧留白 `≥ 200px` 避让点赞收藏栏）。
 - **纯本地 CPU 即可运行**：无 NVIDIA 独显环境下也可本地运行 `Qwen3-ASR-0.6B` + `Qwen3-ForcedAligner-0.6B`（默认走 ModelScope 国内高速源并自动缓存，提供逐字稿/SRT 时约 25 秒完成 1 分钟音频精准对齐）。
 - **双层视觉 QA 防翻车**：全量渲染前强制先跑 3~5 张 Preflight 静帧预检，渲染后自动抽取全片所有特效触发点拼装 QA 网格图目视巡检。
 

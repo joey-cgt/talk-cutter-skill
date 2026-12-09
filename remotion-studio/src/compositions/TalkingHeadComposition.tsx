@@ -24,8 +24,10 @@ import { SubtitleTrack } from '../components/SubtitleTrack';
 import { TransitionEffect } from '../components/TransitionEffect';
 import { VisualCard } from '../components/VisualCard';
 import type { TimelinePlan } from '../types/plan';
+import { useEnsureProjectFonts } from '../utils/fonts';
 
 export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan }) => {
+  useEnsureProjectFonts();
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const nowSec = frame / fps;

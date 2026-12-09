@@ -22,7 +22,7 @@ import { ArcText } from './CreamStyleComponents';
 const FONT_SERIF = "'Songti SC', 'SimSun', 'STSong', 'Noto Serif SC', Georgia, serif";
 const FONT_SANS = "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif";
 
-/** 1. 左上角常驻荧光黄笔刷底纹章节书签（适配 9:16 顶部安全区 Y >= 11%） */
+/** 1. 左上角常驻荧光黄笔刷底纹章节书签（适配 9:16 顶部安全区 Y >= 11% 与小红书左侧 96px 防裁线） */
 export const PersistentChapterBookmark: React.FC<{
   label: string;
   startSec: number;
@@ -35,30 +35,36 @@ export const PersistentChapterBookmark: React.FC<{
 
   const localFrame = Math.max(0, frame - Math.round(startSec * fps));
   const enter = spring({ frame: localFrame, fps, config: { damping: 18, stiffness: 220 } });
+  const charLen = label.trim().length;
+  // 手机端高冲击力大书签：短标题（如「04 转舌」「03 弹舌」）112px，6字（「01 气泡音」）104px，7~8字（「02 嘿哈练习」）94px，更长 82px
+  const fontSize = charLen <= 5 ? 112 : charLen <= 6 ? 104 : charLen <= 8 ? 94 : 82;
+  const brushHeight = Math.round(fontSize * 0.48);
+  const strokeWidth = Math.max(5, Math.round(fontSize * 0.058));
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: '11.2%',
-        left: '6%',
+        top: '10.6%',
+        left: 96,
+        maxWidth: 888,
         opacity: enter,
         transform: `translateX(${(1 - enter) * -36}px)`,
         pointerEvents: 'none',
       }}
     >
-      <div style={{ position: 'relative', display: 'inline-block', padding: '0 14px 4px 10px' }}>
+      <div style={{ position: 'relative', display: 'inline-block', padding: '0 26px 8px 16px' }}>
         {/* 奶油荧光黄粗笔刷底条 */}
         <div
           style={{
             position: 'absolute',
             left: 0,
-            right: -6,
-            bottom: 4,
-            height: 22,
+            right: -8,
+            bottom: 8,
+            height: brushHeight,
             borderRadius: 999,
             backgroundColor: '#F8E378',
-            boxShadow: '0 4px 14px rgba(248, 227, 120, 0.45)',
+            boxShadow: '0 8px 24px rgba(248, 227, 120, 0.56)',
             transform: `scaleX(${enter})`,
             transformOrigin: 'left center',
           }}
@@ -69,12 +75,14 @@ export const PersistentChapterBookmark: React.FC<{
             fontFamily: FONT_SANS,
             fontStyle: 'italic',
             fontWeight: 900,
-            fontSize: 44,
+            fontSize,
+            lineHeight: 1.12,
             color: '#FFFFFF',
-            WebkitTextStroke: '3px #1C1917',
+            WebkitTextStroke: `${strokeWidth}px #1C1917`,
             paintOrder: 'stroke fill',
-            textShadow: '0 4px 12px rgba(0, 0, 0, 0.35)',
-            letterSpacing: '0.03em',
+            textShadow: '0 8px 20px rgba(0, 0, 0, 0.48)',
+            letterSpacing: '0.025em',
+            whiteSpace: 'nowrap',
           }}
         >
           {label}
@@ -279,7 +287,7 @@ export const BackdropEditorialText: React.FC<{
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', top: '18%', left: '6%', opacity: enter, ...colStyle }}>
+      <div style={{ position: 'absolute', top: '18%', left: 96, opacity: enter, ...colStyle }}>
         {text}
       </div>
       {rightText ? (
@@ -344,7 +352,7 @@ export const VerticalNumeralColumn: React.FC<{
           position: 'absolute',
           top: hasKeywords ? '16.5%' : '18%',
           height: hasKeywords ? '50.5%' : '52%',
-          right: hasKeywords ? '4.2%' : '10%',
+          right: 96,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -492,7 +500,7 @@ export const ContrastMorphPair: React.FC<{
         style={{
           position: 'absolute',
           top: '44%',
-          left: '7%',
+          left: 96,
           fontFamily: FONT_SANS,
           fontWeight: 900,
           fontSize: 120,

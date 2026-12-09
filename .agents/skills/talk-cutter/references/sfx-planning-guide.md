@@ -25,7 +25,8 @@
 3. **硬间距与节奏留白**：
    - 相邻两条音效的 `atSec` 间隔原则上 **`≥ 2.0s`**（仅 `❌/✅` 连续对比这类成对视觉事件允许缩短至 `≥ 1.2s`）。
    - **禁止同时叠加 2 条及以上响亮音效**；保留纯净口播对话呼吸区，全片平均密度建议 **每 3~5 秒 1 条**。
-   - **相邻音效严禁重复（红线）**：按时间顺序排列的相邻两条音效，**严禁使用同一个 `sfxId`**（仅 `3-2-1` 这类连续同拍倒数序列允许音量递进复用）；同类事件（如多次切入知识点、金句卡或 B-roll）必须在候选池内错开轮换（如 `sfx_39_ui_line_slide` / `sfx_37_correct_ding` / `sfx_22_fairy_dust_sparkle` / `sfx_19_quick_whoosh_shua` / `sfx_28_deep_whoosh_hu` / `sfx_18_book_page_flip`），并在输出 `props.json` 时自检确认零相邻重复。
+   - **相邻音效严禁重复（红线）**：按时间顺序排列的相邻两条音效，**严禁使用同一个 `sfxId`**（仅 `3-2-1` 这类连续同拍倒数序列允许音量递进复用）；同类事件（如多次切入知识点、金句卡或 B-roll）必须在候选池内错开轮换，并在输出 `props.json` 时自检确认零相邻重复。
+   - **翻页音效严控边界（红线）**：`sfx_18_book_page_flip`（书本翻页声）**仅限实体知识卡片、奶白板书或大画页切换时使用**；当画面没有知识卡片、只是简单文字/序号/标题/标签弹出（如 `editorial-kinetic-serif` 纯文字章节序号）时，**严禁使用翻页声**，应改用干脆的文字/镜切类音效（如 `sfx_30_text_impact_thud`、`sfx_39_ui_line_slide`、`sfx_19_quick_whoosh_shua`、`sfx_29_finger_snap`、`sfx_20_bubble_pop_bo`、`sfx_13_cute_ding`、`sfx_27_dudong_prompt`）。
    - **人物定格出场（`freezeIntro`）标准三段配音**：入场定格瞬间配 `sfx_40_camera_shutter`（快门） → `+0.18s` 文字展开配 `sfx_22_fairy_dust_sparkle`（轻星光） → 结束前最后 12 帧（`freezeAtSec + durationSec - 0.40s`）收回归位瞬间配 `sfx_19_quick_whoosh_shua`（`0.384s`「唰」转场，与收回动画 1:1 严丝合缝）。
 
 ---

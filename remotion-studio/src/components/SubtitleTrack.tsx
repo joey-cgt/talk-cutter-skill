@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { PlanStyle, SubtitleItem } from '../types/plan';
+import { DEFAULT_SUBTITLE_SHADOW_CSS, JINLING_FONT_FAMILY } from '../utils/fonts';
 
 interface SubtitleTrackProps {
   subtitles: SubtitleItem[];
@@ -88,6 +89,15 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
   );
   const finalMaxWidthPx = Math.min(maxWidthPx, symmetricSafeMaxWidth, xhsSafeMaxWidth);
 
+  const fontFamilyWithJinling = typography.fontFamily?.includes(JINLING_FONT_FAMILY)
+    ? typography.fontFamily
+    : `'${JINLING_FONT_FAMILY}', ${typography.fontFamily || "'STZhongsong', 'Songti SC', serif"}`;
+  const subtitleShadow = isMorandiInk
+    ? '0 3px 10px rgba(18, 28, 36, 0.30), 0 1px 3px rgba(255, 255, 255, 0.45)'
+    : isWarmSerif
+      ? '0 4px 12px rgba(0, 0, 0, 0.86), 0 8px 22px rgba(10, 8, 6, 0.62), 0 1px 3px rgba(0, 0, 0, 0.92)'
+      : (typography.shadowCss || DEFAULT_SUBTITLE_SHADOW_CSS);
+
   return (
     <AbsoluteFill
       style={{
@@ -114,14 +124,13 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
           style={{
             maxWidth: finalMaxWidthPx,
             textAlign: 'center',
-            lineHeight: isSerifBar ? 1.38 : isWarmSerif ? 1.36 : isMorandiInk ? 1.34 : 1.32,
+            lineHeight: isSerifBar ? 1.38 : isWarmSerif ? 1.36 : isMorandiInk ? 1.34 : 1.34,
             whiteSpace: 'pre-wrap',
             wordBreak: 'keep-all',
-            fontFamily: typography.fontFamily,
+            fontFamily: fontFamilyWithJinling,
             fontSize: typography.subtitleSizePx,
-            fontWeight:
-              subtitlePreset.fontWeight ?? (isSerifBar ? 500 : isWarmSerif ? 700 : isMorandiInk ? 800 : 900),
-            letterSpacing: isSerifBar ? '0.08em' : isWarmSerif ? '0.05em' : isMorandiInk ? '0.04em' : '0.02em',
+            fontWeight: 400,
+            letterSpacing: isSerifBar ? '0.07em' : isWarmSerif ? '0.045em' : isMorandiInk ? '0.04em' : '0.03em',
             padding: isSerifBar
               ? '8px 20px'
               : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill
@@ -132,11 +141,7 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
               !isWarmSerif && !isMorandiInk && (isSerifBar || subtitlePreset.backgroundPill)
                 ? palette.surfaceDark
                 : 'transparent',
-            textShadow: isMorandiInk
-              ? '0 2px 10px rgba(255, 255, 255, 0.55)'
-              : isWarmSerif
-                ? '0 4px 16px rgba(24, 18, 14, 0.56), 0 1px 4px rgba(0, 0, 0, 0.72)'
-                : (typography.shadowCss ?? '0 5px 18px rgba(0, 0, 0, 0.7)'),
+            textShadow: subtitleShadow,
             WebkitTextStroke: strokeW > 0 ? `${strokeW}px ${palette.stroke}` : '0px transparent',
             paintOrder: 'stroke fill',
           }}

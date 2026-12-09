@@ -13,6 +13,11 @@
      ffmpeg -y -i "<原片>" -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -r 30 -fps_mode cfr -g 30 -keyint_min 30 -sc_threshold 0 -c:a aac -b:a 192k -ar 44100 -movflags +faststart "remotion-studio/public/media/<name>.mp4"
      ```
 
+3. **头尾录制空段智能精剪（`scripts/trim_bookends.py`，默认启用）**：
+   - **双信号防误切**：优先用用户提供的 `.srt` 或 `alignment.json` 首尾说话时间，无文稿时自动回退至 16kHz 音频自适应噪声门限 VAD；同时检测待裁区间是否存在显著环境声（峰值 `≥ -22 dBFS` 且持续 `≥ 0.40s`，如现场掌声/欢呼/入场 BGM），触发氛围保护自动保留该侧并提醒复检。
+   - **触发阈值与自然气口**：仅当开头可裁空段 `≥ 0.80s` 或结尾可裁空段 `≥ 1.00s` 时裁剪，默认保留开头 `0.25s` 气口、结尾 `0.45s` 收声余韵；若需精确自定义，可传 `--force-trim-start` / `--force-trim-end`。
+   - **帧级裁剪 + SRT 联动平移 + 视觉复检**：`-ss` 置于 `-i` 后精确解码裁剪并一步输出 `-fps_mode cfr -r 30 -g 30 -keyint_min 30 -sc_threshold 0`；传入 `--out-srt` 时自动将全部字幕时间减去实际 `trimStartSec`；执行后必须用 `read_file` 过目生成的 `trim_check.jpg`（2×2 裁切前后首尾帧对比图），确认已去掉录制空段且未误切有效动作。
+
 ---
 
 ## 二、Qwen3-ASR 与 Qwen3-ForcedAligner 约束
@@ -44,4 +49,6 @@
    - **选帧铁律**：必须围绕目标定格区（如提问完准备开口的静音间隙）以 `0.10s` 步长高密度抽帧，并用 `read_file` **亲眼挑选眼神明亮不闭眼、嘴型自然、姿态端庄的黄金帧**，绝不盲选时间点导致闭眼或翻白眼定格。
    - **抠图与描边**：统一运行 `scripts/cutout_portrait.py`（基于 `RMBG-1.4` + 欧几里得距离变换抗锯齿纯白描边，底边自动 pad 防多余白线，模型默认缓存至工作区 `workspace/.cache/modelscope` 不占 C 盘），生成后必须 `read_file` 核验 `preview_check.jpg` 边缘无毛刺。
    - **时间轴零错位与收回音效**：启用 `freezeIntro` 后，总时长设为 `origDurationSec + freezeDurationSec`，定格点之后所有字幕、步骤、视窗动效与 SFX 时间戳统一顺延 `+freezeDurationSec`，并确保源视频使用 `-g 30` 1 秒关键帧编码；定格介绍结束前最后 12 帧（`freezeAtSec + durationSec - 0.40s`）默认配 `sfx_19_quick_whoosh_shua`（「唰」）完成丝滑收回。
-6. **相邻音效严禁重复（听感门禁）**：编排 `plan.sfxCues` 后必须按 `atSec` 排序自检，除 `3-2-1` 连续倒数节拍序列外，**任意相邻两条音效禁止使用相同 `sfxId`**，确保转场、金句与高潮点之间听感富有层次、绝不撞声。
+6. **音效选声双红线（听感门禁）**：
+   - **相邻音效严禁重复**：编排 `plan.sfxCues` 后必须按 `atSec` 排序自检，除 `3-2-1` 连续倒数节拍序列外，**任意相邻两条音效禁止使用相同 `sfxId`**，确保转场、金句与高潮点之间听感富有层次、绝不撞声。
+   - **纯文字禁用翻页声**：`sfx_18_book_page_flip`（翻页声）仅用于知识卡片/奶白板书/画页切换；无实体卡片、仅简单文字/序号/标签出现时严禁使用翻页声。
