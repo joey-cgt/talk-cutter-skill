@@ -10,6 +10,7 @@ import {
 } from '../components/DialogueStageRenderer';
 import { EditorialStageRenderer } from '../components/EditorialStageRenderer';
 import { LiveCinemaStageRenderer } from '../components/LiveCinemaStageRenderer';
+import { MatchaDeckRenderer } from '../components/MatchaDeckRenderer';
 import {
   LandscapeStudioRenderer,
   shouldHideMainSubtitleForLandscape,
@@ -177,6 +178,16 @@ export const TalkingHeadComposition: React.FC<{ plan: TimelinePlan }> = ({ plan 
           stages={plan.editorialStages}
           videoSrc={plan.video.src}
           faceFocusY={plan.video.faceFocusY ?? 19}
+        />
+      ) : null}
+
+      {/* 2B-2. 森系抹茶动态科普画报流专属舞台层（浅抹茶网格纸/深森绿黑板双主题 + 实拍浮贴 + 滚动数据/证言叠卡/价格类比/折线时间线/翻页日历/2x2矩阵 + 生长嫩芽PIP） */}
+      {plan.matchaStages && plan.matchaStages.length > 0 ? (
+        <MatchaDeckRenderer
+          config={plan.matchaConfig}
+          stages={plan.matchaStages}
+          videoSrc={plan.video.src}
+          faceFocusY={plan.video.faceFocusY ?? 26}
         />
       ) : null}
 

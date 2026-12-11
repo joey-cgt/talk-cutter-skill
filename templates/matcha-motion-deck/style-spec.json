@@ -1,0 +1,404 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "matcha-motion-deck",
+  "name": "森系抹茶·动态科普画报流（参考视频9）",
+  "summary": "浅抹茶网格纸与深森绿黑板双主题交替的现代科普画报口播风：融合实拍倾斜便利贴/红叉胶囊、滚动数据大字、暗纹私信证言叠卡、价格类比双卡、阶梯编号要点、折线成长时间线、翻页日历、2×2 机会矩阵、发光抹茶定论横幅、右下角圆框人物 PIP 与随全片进度生长的小嫩芽进度标；原生自适应 4:3/16:9 横屏与 9:16 竖屏。",
+  "sourceReference": {
+    "origin": "ref-09 (workspace/refs/ref-09)",
+    "orientation": "landscape",
+    "durationSec": 164.139,
+    "styleTags": [
+      "森系抹茶",
+      "动态画报",
+      "双主题网格",
+      "荧光嫩芽绿",
+      "数据指标",
+      "时间线图表",
+      "圆框画中画",
+      "嫩芽进度标",
+      "AI商业科普"
+    ]
+  },
+  "designTokens": {
+    "canvas": {
+      "width": 1440,
+      "height": 1080,
+      "fps": 30,
+      "safeZone": {
+        "topPct": 8,
+        "bottomPct": 16,
+        "leftPct": 6,
+        "rightPct": 6,
+        "speakerFaceBoxPct": { "x": 32, "y": 14, "w": 36, "h": 54 }
+      }
+    },
+    "palette": {
+      "primary": "#123122",
+      "accent": "#BDE94E",
+      "emphasis": "#E8F5AF",
+      "textMain": "#FFFFFF",
+      "textMuted": "#6B7E72",
+      "stroke": "#10281C",
+      "surfaceDark": "rgba(16, 40, 28, 0.92)",
+      "surfaceLight": "#ECEDDB"
+    },
+    "typography": {
+      "fontFamily": "'FZCuJinLJW', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "displayFontFamily": "'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif",
+      "subtitleSizePx": 38,
+      "calloutSizePx": 64,
+      "cardTitleSizePx": 46,
+      "strokeWidthPx": 0,
+      "shadowCss": "0 8px 24px rgba(10, 28, 18, 0.36)"
+    }
+  },
+  "featureLibrary": {
+    "textAnimations": {
+      "subtitlePreset": {
+        "positionY_Pct": 88,
+        "maxCharsPerLine": 16,
+        "animation": "fade_up",
+        "keywordHighlightMode": "color_scale",
+        "backgroundPill": true
+      },
+      "calloutPresets": [
+        {
+          "id": "matcha_sticky_note",
+          "description": "微倾斜浅米白/深墨绿便利贴，带顶部眉标与荧光嫩芽绿下划线",
+          "style": "hook_banner",
+          "entryAnimation": "spring_pop",
+          "placement": "side_left"
+        },
+        {
+          "id": "matcha_status_pills",
+          "description": "深墨绿状态胶囊（✓/✗/↑）或浅纸红叉三连否认卡 / 红线划除误区标签",
+          "style": "badge_pill",
+          "entryAnimation": "slide_left",
+          "placement": "side_right"
+        },
+        {
+          "id": "matcha_stat_counter",
+          "description": "深森绿网格黑板超大号滚动数字 + #BDE94E 加号 + 双环圆形印章",
+          "style": "impact_center",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        },
+        {
+          "id": "matcha_step_strip",
+          "description": "浅抹茶网格纸倾斜奶油步骤条，配 #D3EAA4 圆角 01/02/03 编号徽标",
+          "style": "step_counter",
+          "entryAnimation": "fade_up",
+          "placement": "upper_third"
+        },
+        {
+          "id": "matcha_verdict_banner",
+          "description": "居中发光抹茶绿渐变横幅 + 四芒星 + 深墨绿粗体核心结论",
+          "style": "quote_card",
+          "entryAnimation": "spring_pop",
+          "placement": "center"
+        }
+      ]
+    },
+    "cameraAndMotionEffects": [
+      {
+        "id": "gentle_thesis_push",
+        "description": "实拍观点句柔和缓推（1.00 -> 1.05）增强讲述张力",
+        "type": "zoom_in",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.05,
+        "easing": "ease_out"
+      },
+      {
+        "id": "subtle_live_drift",
+        "description": "真人讲述过渡段微幅呼吸感缓动",
+        "type": "subtle_drift",
+        "scaleFrom": 1.0,
+        "scaleTo": 1.02,
+        "easing": "linear"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "pip_morph_deck",
+        "description": "全屏实拍平滑缩放圆角化落入右下角圆框 PIP 切入画报舞台",
+        "type": "zoom_pulse",
+        "durationSec": 0.35,
+        "sfxHint": "whoosh_crisp"
+      },
+      {
+        "id": "theme_grid_swap",
+        "description": "浅抹茶纸与深森绿网格黑板干脆明暗切换，强化章节反差",
+        "type": "hard_cut",
+        "durationSec": 0.12,
+        "sfxHint": "ui_slide"
+      }
+    ],
+    "portraitEffects": [
+      {
+        "id": "corner_circle_pip_sprout",
+        "description": "画报讲解态人物退至右下角白边圆形画中画，左侧伴随全片进度生长的小嫩芽 SVG",
+        "type": "pip_shrink",
+        "params": { "shape": "circle", "anchor": "bottom_right", "sproutProgressMeter": true }
+      },
+      {
+        "id": "live_action_with_float_cards",
+        "description": "全屏实拍保留眼神交流，左右背景空白区叠加微倾便利贴与状态胶囊",
+        "type": "none",
+        "params": { "preserveFaceClearance": true }
+      }
+    ],
+    "visualLayouts": [
+      {
+        "id": "dark_quote_watermark_stack",
+        "description": "深森绿网格 + 斜向低透明词水印墙 + 2~3 张荧光绿边倾斜证言/私信卡片",
+        "layoutType": "bullet_list_card",
+        "regionPct": { "x": 8, "y": 12, "w": 68, "h": 68 }
+      },
+      {
+        "id": "dark_price_analogy_cards",
+        "description": "深森绿网格 + 左侧刻度尺大价签 + 右侧倾斜生活类比卡",
+        "layoutType": "split_compare",
+        "regionPct": { "x": 8, "y": 24, "w": 76, "h": 46 }
+      },
+      {
+        "id": "light_growth_timeline",
+        "description": "浅抹茶网格 + 左上起点便签 + 动画上升折线 + 3 色节点胶囊 + 右侧成果卡",
+        "layoutType": "highlight_box",
+        "regionPct": { "x": 8, "y": 14, "w": 74, "h": 54 }
+      },
+      {
+        "id": "light_calendar_output",
+        "description": "浅抹茶网格 + 翻页日历（Mon->Sun）+ 右侧倾斜产出数字卡",
+        "layoutType": "center_stat_card",
+        "regionPct": { "x": 12, "y": 16, "w": 64, "h": 56 }
+      },
+      {
+        "id": "light_scenario_2x2_grid",
+        "description": "浅抹茶网格 + 2x2 微倾斜浅抹茶机会场景卡依次弹入",
+        "layoutType": "bullet_list_card",
+        "regionPct": { "x": 8, "y": 20, "w": 68, "h": 50 }
+      },
+      {
+        "id": "deck_media_showcase",
+        "description": "浅/深网格舞台 + 圆角截图/插画画框 + 悬浮标签胶囊 + 右下圆框 PIP",
+        "layoutType": "broll_with_pip",
+        "regionPct": { "x": 6, "y": 10, "w": 70, "h": 66 }
+      }
+    ]
+  },
+  "semanticRules": [
+    {
+      "ruleId": "rule_live_sticky_hook",
+      "triggerType": "hook_opening",
+      "when": "开场或段落拐点抛出核心背景或新旧方法论主张（如「从零开始发了一周」「拿 AI 换掉老形式」）",
+      "why": "保留真人直视镜头的信任感，用倾斜便利贴与荧光划线 1 秒钉住核心论点",
+      "referenceExamples": [
+        {
+          "timecode": "00:01.80 / 00:25.20 - 00:28.80",
+          "spokenText": "从零开始发了一周的视频 / 拼的已经不是谁更努力了，而是谁先拿AI换掉老形式",
+          "observedEffect": "实拍左上浮出浅米白/深墨绿倾斜便利贴 + 嫩芽绿下划线 + 右侧三枚状态胶囊"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "matcha_sticky_note",
+        "cameraPresetId": "gentle_thesis_push",
+        "transitionPresetId": null,
+        "portraitEffectId": "live_action_with_float_cards",
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "ui_pop"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 5.5, "cooldownSec": 6 }
+    },
+    {
+      "ruleId": "rule_dark_social_proof_stack",
+      "triggerType": "case_example",
+      "when": "展示真实用户反馈、客户咨询、合作邀约或同行证言",
+      "why": "切入深森绿暗纹词墙拉高视觉反差，逐张叠放荧光绿边真实对话卡片建立强信任背书",
+      "referenceExamples": [
+        {
+          "timecode": "00:07.20 - 00:09.60",
+          "spokenText": "第一周就已经有人来找我做付费咨询了，还有商单开始找我",
+          "observedEffect": "深森绿网格 + 斜向词水印墙 + 3 张倾斜深灰荧光边私信卡逐张叠放"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "theme_grid_swap",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": "dark_quote_watermark_stack",
+        "highlightKeywords": true,
+        "sfxHint": "pop_sequence"
+      },
+      "pacingConstraints": { "minDurationSec": 2.5, "maxDurationSec": 6.0, "cooldownSec": 15 }
+    },
+    {
+      "ruleId": "rule_dark_stat_counter",
+      "triggerType": "number_stat",
+      "when": "抛出核心量化战绩、增长数字或用户规模（如「活跃用户 150 多个人」）",
+      "why": "滚动数字动画 + 荧光绿加号与圆形双环印章瞬间放大量化说服力",
+      "referenceExamples": [
+        {
+          "timecode": "00:10.80 - 00:12.96",
+          "spokenText": "活跃用户也有 150 多个人了",
+          "observedEffect": "深森绿网格 + 000 滚动至 157+ 大数字 + 荧光绿双环圆形印章"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "matcha_stat_counter",
+        "cameraPresetId": null,
+        "transitionPresetId": "theme_grid_swap",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "ding_reward"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 5.0, "cooldownSec": 12 }
+    },
+    {
+      "ruleId": "rule_dark_price_analogy",
+      "triggerType": "contrast_turn",
+      "when": "披露低成本/低门槛数字并用日常消费类比（如「20 块一小时 = 一杯奶茶钱」）",
+      "why": "刻度尺价签建立理性锚点，重叠类比卡直观消解门槛心理障碍",
+      "referenceExamples": [
+        {
+          "timecode": "01:55.20 - 02:02.40",
+          "spokenText": "也就一个小时 20 块钱左右，对普通商家来说一杯奶茶钱试播一小时",
+          "observedEffect": "深森绿网格 + 左侧刻度尺 ≈¥20/小时卡 + 右侧倾斜「一杯奶茶钱」叠加卡"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "theme_grid_swap",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": "dark_price_analogy_cards",
+        "highlightKeywords": true,
+        "sfxHint": "ui_slide"
+      },
+      "pacingConstraints": { "minDurationSec": 3.0, "maxDurationSec": 8.0, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_light_numbered_steps",
+      "triggerType": "list_enumeration",
+      "when": "化繁为简，提炼 2~3 条清晰认知要点或行动准则（如「其实不需要，只需了解 01 / 02」）",
+      "why": "清爽浅抹茶纸面给观众降噪减压，编号倾斜纸条让核心框架一目了然",
+      "referenceExamples": [
+        {
+          "timecode": "01:37.20 - 01:40.88",
+          "spokenText": "其实不需要，你只需要了解到它现在进化到哪一步了，对你的行业有什么启发就够了",
+          "observedEffect": "浅抹茶网格 + 大标题「其实不需要」+ 倾斜 01 / 02 纸条逐条弹入"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "matcha_step_strip",
+        "cameraPresetId": null,
+        "transitionPresetId": "pip_morph_deck",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "ui_pop"
+      },
+      "pacingConstraints": { "minDurationSec": 2.5, "maxDurationSec": 6.5, "cooldownSec": 12 }
+    },
+    {
+      "ruleId": "rule_live_myth_reject",
+      "triggerType": "pain_point",
+      "when": "澄清误解或列举过去失败的旧路径（如「不是装完就爆单」「做 Vlog/测评/图文都没成功」）",
+      "why": "在实拍画面用红叉三连卡或红线斜划除直接否定误区，坦诚又有节奏爽感",
+      "referenceExamples": [
+        {
+          "timecode": "02:06.00 - 02:07.80 / 02:16.80 - 02:18.60",
+          "spokenText": "不是明天装了个工具就能爆单 / Vlog、测评、图文没有一个是成功的",
+          "observedEffect": "实拍左侧红线划除「装完就爆单 ✕」或 3 张浅纸卡逐条亮起柔和红叉"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "matcha_status_pills",
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "live_action_with_float_cards",
+        "visualLayoutId": null,
+        "highlightKeywords": true,
+        "sfxHint": "snap_cut"
+      },
+      "pacingConstraints": { "minDurationSec": 1.8, "maxDurationSec": 4.5, "cooldownSec": 10 }
+    },
+    {
+      "ruleId": "rule_light_growth_timeline",
+      "triggerType": "key_concept",
+      "when": "复盘从 0 到 1 的成长曲线、关键转折方法与阶段性战绩",
+      "why": "起点便签 → 动画上升绿折线 → 多色节点胶囊 → 成果卡，3 秒讲清逆袭因果链",
+      "referenceExamples": [
+        {
+          "timecode": "02:20.40 - 02:25.80",
+          "spokenText": "一个多月前甚至连 AI 都没深度使用过，现在借着新工具达到了这样的成绩",
+          "observedEffect": "浅抹茶网格 + 左上起点便签 + 动画绿折线 + 新工具/AI口播/AI工作流三色胶囊 + 战报卡"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": "pip_morph_deck",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": "light_growth_timeline",
+        "highlightKeywords": true,
+        "sfxHint": "whoosh_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 3.5, "maxDurationSec": 7.0, "cooldownSec": 25 }
+    },
+    {
+      "ruleId": "rule_light_calendar_output",
+      "triggerType": "number_stat",
+      "when": "强调高频率更新、持续打卡或单位时间产出效率（如「一周更新十几条」）",
+      "why": "动态翻页日历 + 倾斜结果白卡让“效率翻倍”变得肉眼可见",
+      "referenceExamples": [
+        {
+          "timecode": "02:27.60 - 02:29.40",
+          "spokenText": "我从没想到以前的我一周多可以更新十几条视频",
+          "observedEffect": "浅抹茶网格 + 翻页日历快速翻至 Sun + 右侧倾斜「一周 10+ 条」卡片"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": null,
+        "cameraPresetId": null,
+        "transitionPresetId": null,
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": "light_calendar_output",
+        "highlightKeywords": true,
+        "sfxHint": "page_flip"
+      },
+      "pacingConstraints": { "minDurationSec": 2.0, "maxDurationSec": 4.5, "cooldownSec": 20 }
+    },
+    {
+      "ruleId": "rule_light_scenario_grid_to_verdict",
+      "triggerType": "quote_takeaway",
+      "when": "结尾汇总 3~4 个落地方向并收束成一句高能量核心定论",
+      "why": "2×2 卡片矩阵展现广阔落地空间，紧接发光抹茶星芒横幅完成情绪与记忆点双定格",
+      "referenceExamples": [
+        {
+          "timecode": "02:33.00 - 02:41.00",
+          "spokenText": "做自媒体、短视频带货、电商直播、PPT视频接单都可以，现在真的是最好的时机",
+          "observedEffect": "浅抹茶网格 2x2 卡片依次弹出 -> 切换为发光嫩芽绿渐变星芒横幅「现在是最好的时机」"
+        }
+      ],
+      "effects": {
+        "calloutPresetId": "matcha_verdict_banner",
+        "cameraPresetId": null,
+        "transitionPresetId": "pip_morph_deck",
+        "portraitEffectId": "corner_circle_pip_sprout",
+        "visualLayoutId": "light_scenario_2x2_grid",
+        "highlightKeywords": true,
+        "sfxHint": "sparkle_soft"
+      },
+      "pacingConstraints": { "minDurationSec": 3.0, "maxDurationSec": 9.0, "cooldownSec": 25 }
+    }
+  ],
+  "rhythmProfile": {
+    "visualBeatIntervalSec": 2.8,
+    "hookWindowSec": 4.0,
+    "maxSimultaneousOverlays": 2,
+    "notes": "全程在真人实拍（~25%）、浅抹茶网格纸（~40%）与深森绿黑板（~35%）三态间明暗交替呼吸；画报态由右下圆框人物 PIP 与伴随全片进度生长的小嫩芽微标稳定串联，开场与片尾各留 1.8~3 秒纯净实拍强化真诚信任感。"
+  }
+}

@@ -55,8 +55,9 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
   const isSerifBar = subtitlePreset.visualStyle === 'serif_glass_bar';
   const isWarmSerif = subtitlePreset.visualStyle === 'serif_outline_warm';
   const isMorandiInk = subtitlePreset.visualStyle === 'morandi_clean_ink';
+  const isMatchaPill = subtitlePreset.visualStyle === 'matcha_pill_lime';
   const strokeW =
-    isSerifBar || isMorandiInk
+    isSerifBar || isMorandiInk || isMatchaPill
       ? 0
       : isWarmSerif
         ? (typography.strokeWidthPx ?? 2)
@@ -131,16 +132,27 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
             fontSize: typography.subtitleSizePx,
             fontWeight: 400,
             letterSpacing: isSerifBar ? '0.07em' : isWarmSerif ? '0.045em' : isMorandiInk ? '0.04em' : '0.03em',
-            padding: isSerifBar
-              ? '8px 20px'
-              : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill
-                ? '12px 26px'
-                : '4px 12px',
-            borderRadius: isSerifBar ? 4 : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill ? 18 : 0,
-            backgroundColor:
-              !isWarmSerif && !isMorandiInk && (isSerifBar || subtitlePreset.backgroundPill)
+            padding: isMatchaPill
+              ? '10px 26px'
+              : isSerifBar
+                ? '8px 20px'
+                : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill
+                  ? '12px 26px'
+                  : '4px 12px',
+            borderRadius: isMatchaPill
+              ? 16
+              : isSerifBar
+                ? 4
+                : !isWarmSerif && !isMorandiInk && subtitlePreset.backgroundPill
+                  ? 18
+                  : 0,
+            backgroundColor: isMatchaPill
+              ? 'rgba(16, 40, 28, 0.92)'
+              : !isWarmSerif && !isMorandiInk && (isSerifBar || subtitlePreset.backgroundPill)
                 ? palette.surfaceDark
                 : 'transparent',
+            border: isMatchaPill ? '1.5px solid rgba(189, 233, 78, 0.18)' : 'none',
+            boxShadow: isMatchaPill ? '0 10px 26px rgba(8, 22, 15, 0.34)' : 'none',
             textShadow: subtitleShadow,
             WebkitTextStroke: strokeW > 0 ? `${strokeW}px ${palette.stroke}` : '0px transparent',
             paintOrder: 'stroke fill',
@@ -176,10 +188,12 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({ subtitles, styleSp
               <span
                 key={idx}
                 style={{
-                  color: palette.accent,
-                  fontSize: Math.round(typography.subtitleSizePx * (isWarmSerif ? 1.05 : 1.12)),
+                  color: isMatchaPill ? '#BDE94E' : palette.accent,
+                  fontSize: Math.round(
+                    typography.subtitleSizePx * (isMatchaPill ? 1.0 : isWarmSerif ? 1.05 : 1.12)
+                  ),
                   display: 'inline-block',
-                  margin: '0 2px',
+                  margin: isMatchaPill ? '0 1px' : '0 2px',
                 }}
               >
                 {part.text}

@@ -37,7 +37,7 @@ export interface SubtitlePreset {
   animation: 'pop' | 'karaoke' | 'fade_up' | 'slide' | 'none';
   keywordHighlightMode: 'color_scale' | 'bg_pill' | 'underline' | 'none';
   backgroundPill?: boolean;
-  visualStyle?: 'bold_stroke' | 'serif_glass_bar' | 'serif_outline_warm' | 'morandi_clean_ink';
+  visualStyle?: 'bold_stroke' | 'serif_glass_bar' | 'serif_outline_warm' | 'morandi_clean_ink' | 'matcha_pill_lime';
   fontWeight?: number;
 }
 
@@ -581,6 +581,106 @@ export interface LiveCinemaStageItem {
 
 export type GalaStageItem = LiveCinemaStageItem;
 
+export interface MatchaDeckConfig {
+  /** 是否在画报态圆框旁显示随全片进度生长的小嫩芽微标（默认 true） */
+  showSproutProgress?: boolean;
+  /** 圆框 PIP 人脸纵向焦点百分比（默认 22，确保完整包含头顶） */
+  faceFocusY?: number;
+  /** 圆框 PIP 水平对齐方式（按画面留白评估：center / right，竖屏上方卡片布局默认 center） */
+  pipAlign?: 'center' | 'right';
+  /** 圆框 PIP 直径（像素，竖屏推荐 360~390，横屏推荐 210~240） */
+  pipDiameter?: number;
+  /** 圆框内人物缩放系数（默认 1.06，防止切头顶） */
+  pipZoom?: number;
+  /** 若原片底部深色区已有旧内嵌字幕，在实拍态开启底部黑幕羽化遮罩避免双字幕重影（默认 false） */
+  maskBurnedInSubtitle?: boolean;
+}
+
+export interface MatchaStageItem {
+  id: string;
+  ruleId?: string;
+  reason?: string;
+  startSec: number;
+  endSec: number;
+  kind:
+    | 'live_sticky_tags'
+    | 'stat_counter_board'
+    | 'quote_stack_dark'
+    | 'step_checklist_light'
+    | 'price_compare_dark'
+    | 'growth_timeline_light'
+    | 'calendar_flip_light'
+    | 'mindmap_orbit_light'
+    | 'card_grid_light'
+    | 'hero_verdict_banner'
+    | 'media_showcase_board'
+    | 'phonetic_word_deck';
+  /** 画报底色主题（实拍浮贴模式自动忽略） */
+  theme?: 'light_matcha' | 'dark_forest';
+  /** 单幕级圆框位置/尺寸覆盖（根据本幕实际构图留白按需指定） */
+  pipAlign?: 'center' | 'right';
+  pipDiameter?: number;
+  pipBottomPct?: number;
+  pipZoom?: number;
+  /** live_sticky_tags：全屏实拍上的倾斜便利贴 + 状态胶囊 / 否定红叉 / 红线划除 */
+  stickyTheme?: 'light' | 'dark';
+  stickyEyebrow?: string;
+  stickyTitle?: string;
+  stickyUnderline?: boolean;
+  stickyBottomPill?: string;
+  /** 竖屏实拍浮贴垂直起点微调（默认 46.5，若人物下巴偏低可设为 50.5~51.5 绝不触碰下巴） */
+  liveTopPct?: number;
+  sidePills?: Array<{ text: string; tone?: 'dark' | 'light'; mark?: 'check' | 'cross' | 'up' | 'none'; appearAtSec?: number }>;
+  rejectStack?: Array<{ text: string; appearAtSec?: number; crossAtSec?: number }>;
+  strikeMyth?: { text: string; strikeAtSec?: number };
+  /** stat_counter_board：深森绿滚动数字指标 + 双环圆形印章 */
+  metricLabel?: string;
+  metricTarget?: number;
+  metricSuffix?: string;
+  topMetrics?: Array<{ label: string; value: string; active?: boolean }>;
+  stampLine1?: string;
+  stampLine2?: string;
+  /** quote_stack_dark：深森绿斜向词墙 + 倾斜私信/证言叠卡 */
+  watermarkWords?: string[];
+  quotes?: Array<{ badge?: string; text: string; highlight?: string; appearAtSec?: number }>;
+  /** step_checklist_light：浅抹茶纸大标题 + 倾斜 01/02/03 编号步骤条 */
+  headline?: string;
+  steps?: Array<{ num: string; text: string; appearAtSec?: number }>;
+  /** price_compare_dark：刻度尺荧光绿大价签 + 倾斜生活类比卡 */
+  priceLabel?: string;
+  pricePrefix?: string;
+  priceValue?: string;
+  priceUnit?: string;
+  analogyEyebrow?: string;
+  analogyTitle?: string;
+  analogySub?: string;
+  analogyAtSec?: number;
+  /** growth_timeline_light：起点便签 + 动画上升折线 + 彩色节点胶囊 + 结果卡 */
+  originTop?: string;
+  originTitle?: string;
+  milestones?: Array<{ text: string; color?: 'lime' | 'peach' | 'sky'; appearAtSec?: number }>;
+  outcomeTitle?: string;
+  outcomeSub?: string;
+  outcomeAtSec?: number;
+  /** calendar_flip_light：翻页桌面日历 + 右侧产出成果卡 */
+  calendarDays?: string[];
+  outputBadge?: string;
+  outputAtSec?: number;
+  /** mindmap_orbit_light：有机曲线发散思维导图 */
+  mindmapTitle?: string;
+  mindmapNodes?: string[];
+  /** card_grid_light：2x2 倾斜场景卡片矩阵 */
+  gridCards?: Array<{ text: string; appearAtSec?: number }>;
+  /** hero_verdict_banner：居中发光抹茶星芒定论横幅 */
+  verdictText?: string;
+  /** media_showcase_board：网格舞台截图/插画画框 + 悬浮标签 */
+  mediaSrc?: string;
+  mediaTags?: Array<{ text: string; tone?: 'dark' | 'lime' | 'red'; appearAtSec?: number }>;
+  /** phonetic_word_deck：森系抹茶/深森绿双主题四字拼音跟读卡（带多遍跟读扫光） */
+  phoneticBadge?: string;
+  phoneticWord?: CreamPhoneticWord;
+}
+
 export interface TimelinePlan {
   planVersion: string;
   templateId: string;
@@ -608,6 +708,8 @@ export interface TimelinePlan {
   liveCinemaStages?: LiveCinemaStageItem[];
   galaConfig?: GalaConfig;
   galaStages?: GalaStageItem[];
+  matchaConfig?: MatchaDeckConfig;
+  matchaStages?: MatchaStageItem[];
   /** 跨模板全局通用：真定格人物抠图白描边出场介绍动画（支持竖屏 9:16 全屏与横屏视窗） */
   freezeIntro?: PortraitFreezeIntro;
   brollClips?: BrollClipItem[];
